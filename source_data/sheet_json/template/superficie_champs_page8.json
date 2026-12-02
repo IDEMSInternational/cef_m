@@ -9,18 +9,22 @@
     },
     {
       "name": "attempt_submit_p9",
-      "value": "@fields.attempt_submit_p9"
+      "value": "@fields.attempt_submit_p9",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_qte",
-      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@fields.quantite_semence) && Number(@fields.quantite_semence) >= 0)"
+      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@fields.quantite_semence) && Number(@fields.quantite_semence) >= 0)",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_p9",
-      "value": "@calc(!!@fields.date_semence && !!@fields.quantite_semence && @local.valid_qte)"
+      "value": "@calc(!!@fields.date_semence && !!@fields.quantite_semence && @local.valid_qte)",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -31,36 +35,44 @@
       "type": "audio",
       "name": "audio_9_1",
       "parameter_list": "\nvariant: button_only; src: audio/Superficie/date_semence_fr.mp3; play_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
       "value": "@data.cult_princip",
-      "parameter_list": "filter: @item.name == @fields.cult_princip"
+      "parameter_list": "filter: @item.name == @fields.cult_princip",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "@item.image",
-      "style_list": "width: 20%; object-fit: contain;\n"
+      "style_list": "width: 20%; object-fit: contain;\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
       "type": "date_time_picker",
       "name": "date_semence",
       "value": "@fields.date_semence",
       "action_list": "changed | set_field: date_semence: this.value;",
-      "parameter_list": "type: date"
+      "parameter_list": "type: date",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -70,7 +82,8 @@
       "style_list": "color: red; font-size: 13px;"
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -83,12 +96,14 @@
       "parameter_list": "variant: button_only; src: audio/Superficie/q_semence_fr.mp3; play_icon_asset: images/icons/audio/Speaker_Icon.svg;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/kg.jpg",
-      "style_list": "width:30%;object-fit:contain;"
+      "style_list": "width:30%;object-fit:contain;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -129,13 +144,15 @@
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
-      "exclude_from_translation": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "name": "page9_button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -143,10 +160,12 @@
       "value": "Continuer",
       "action_list": "click | set_field: @calc('date_semis_parcelle_N' + @fields.num_parcelle) : @fields.date_semence;\nclick | set_field: @calc('quantite_semence_parcelle_N' + @fields.num_parcelle) : @fields.quantite_semence;\nclick | set_field: attempt_submit_p9: false;\n click | emit: completed;",
       "parameter_list": "disabled: !@local.valid_p9",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

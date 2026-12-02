@@ -5,38 +5,49 @@
   "rows": [
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
     },
     {
       "type": "title",
-      "value": "@global.source_approvision_engrais_title"
+      "value": "@global.source_approvision_engrais_title",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column",
-      "condition": "@fields.besoins_zero_ou_non > 0"
+      "condition": "@fields.besoins_zero_ou_non > 0",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.nombre_sac_obtenir"
+      "value": "@global.nombre_sac_obtenir",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column",
-      "condition": "@fields.achat_cmdt_op_coton && @fields.besoins_prevue_npk_coton_14_18_18 > 0"
+      "condition": "@fields.achat_cmdt_op_coton && @fields.besoins_prevue_npk_coton_14_18_18 > 0",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.complexe_coton14_prev"
+      "value": "@global.complexe_coton14_prev",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/sac.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.complexe_coton14_prev_hint",
+      "exclude_from_translation": true,
       "style_list": "color: gray; font-size: 16px;"
     },
     {
@@ -44,38 +55,49 @@
       "name": "source_npk_coton_14_18_18",
       "value": "@fields.source_npk_coton_14_18_18",
       "action_list": "changed | set_field : source_npk_coton_14_18_18: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_source_npk_coton_14_18_18",
-      "value": "@calc(!!@fields.source_npk_coton_14_18_18 && @fields.source_npk_coton_14_18_18 != ' ' && @fields.source_npk_coton_14_18_18 <= @fields.besoins_prevue_npk_coton_14_18_18)"
+      "value": "@calc(!!@fields.source_npk_coton_14_18_18 && @fields.source_npk_coton_14_18_18 != ' ' && @fields.source_npk_coton_14_18_18 <= @fields.besoins_prevue_npk_coton_14_18_18)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "Donnez une valeur valide entre 0 et @fields.besoins_prevue_npk_coton_14_18_18 ",
       "condition": "@fields.attempt_submit && !@local.valid_source_npk_coton_14_18_18",
+      "exclude_from_translation": true,
       "style_list": "color: red; font-size: 16px; background: #fff5f5; padding: 5px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column",
-      "condition": "@fields.besoins_prevue_npk_cereale_15_15_15 > 0"
+      "condition": "@fields.besoins_prevue_npk_cereale_15_15_15 > 0",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.complexe_coton15_prev"
+      "value": "@global.complexe_coton15_prev",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/sac.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.sac_kg_hint",
+      "exclude_from_translation": true,
       "style_list": "color: gray; font-size: 16px;"
     },
     {
@@ -83,38 +105,49 @@
       "name": "source_npk_cereal_15_15_15",
       "value": "@fields.source_npk_cereal_15_15_15",
       "action_list": "changed | set_field : source_npk_cereal_15_15_15 : this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_source_npk_cereal_15_15_15",
-      "value": "@calc(!!@fields.source_npk_cereal_15_15_15 && @fields.source_npk_cereal_15_15_15 != ' ' && @fields.source_npk_cereal_15_15_15 <= @fields.besoins_prevue_npk_cereale_15_15_15)"
+      "value": "@calc(!!@fields.source_npk_cereal_15_15_15 && @fields.source_npk_cereal_15_15_15 != ' ' && @fields.source_npk_cereal_15_15_15 <= @fields.besoins_prevue_npk_cereale_15_15_15)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.complexe_coton15_prev_error",
       "condition": "@fields.attempt_submit && !@local.valid_source_npk_cereal_15_15_15",
+      "exclude_from_translation": true,
       "style_list": "color: red; font-size: 16px; background: #fff5f5; padding: 5px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column",
-      "condition": "@fields.besoins_prevue_npk_cereale_17_17_17 > 0"
+      "condition": "@fields.besoins_prevue_npk_cereale_17_17_17 > 0",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.complexe_coton17_prev"
+      "value": "@global.complexe_coton17_prev",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/sac.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.sac_kg_hint",
+      "exclude_from_translation": true,
       "style_list": "color: gray; font-size: 16px;"
     },
     {
@@ -122,38 +155,49 @@
       "name": "source_npk_cereal_17_17_17",
       "value": "@fields.source_npk_cereal_17_17_17",
       "action_list": "changed | set_field : source_npk_cereal_17_17_17 : this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_source_npk_cereal_17_17_17",
-      "value": "@calc(!!@fields.source_npk_cereal_17_17_17 && @fields.source_npk_cereal_17_17_17 != ' ' && @fields.source_npk_cereal_17_17_17 <= @fields.besoins_prevue_npk_cereale_17_17_17)"
+      "value": "@calc(!!@fields.source_npk_cereal_17_17_17 && @fields.source_npk_cereal_17_17_17 != ' ' && @fields.source_npk_cereal_17_17_17 <= @fields.besoins_prevue_npk_cereale_17_17_17)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.complexe_coton17_prev_error",
       "condition": "@fields.attempt_submit && !@local.valid_source_npk_cereal_17_17_17",
+      "exclude_from_translation": true,
       "style_list": "color: red; font-size: 16px; background: #fff5f5; padding: 5px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column",
-      "condition": "@fields.besoins_prevue_dap > 0"
+      "condition": "@fields.besoins_prevue_dap > 0",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.complexe_dap_prev"
+      "value": "@global.complexe_dap_prev",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/sac.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.sac_kg_hint",
+      "exclude_from_translation": true,
       "style_list": "color: gray; font-size: 16px;"
     },
     {
@@ -161,38 +205,49 @@
       "name": "source_dap",
       "value": "@fields.source_dap",
       "action_list": "changed | set_field : source_dap : this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_source_dap",
-      "value": "@calc(!!@fields.source_dap && @fields.source_dap != ' ' && @fields.source_dap <= @fields.besoins_prevue_dap)"
+      "value": "@calc(!!@fields.source_dap && @fields.source_dap != ' ' && @fields.source_dap <= @fields.besoins_prevue_dap)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.complexe_dap_prev_error",
       "condition": "@fields.attempt_submit && !@local.valid_source_npk_coton_14_18_18",
+      "exclude_from_translation": true,
       "style_list": "color: red; font-size: 16px; background: #fff5f5; padding: 5px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column",
-      "condition": "@fields.besoins_prevus_uree > 0"
+      "condition": "@fields.besoins_prevus_uree > 0",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.complexe_uree_prev"
+      "value": "@global.complexe_uree_prev",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/sac.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.sac_kg_hint",
+      "exclude_from_translation": true,
       "style_list": "color: gray; font-size: 16px;"
     },
     {
@@ -200,51 +255,71 @@
       "name": "source_uree",
       "value": "@fields.source_uree",
       "action_list": "changed | set_field : source_uree : this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_source_uree",
-      "value": "@calc(!!@fields.source_uree && @fields.source_uree != ' ' && @fields.source_uree <= @fields.besoins_prevus_uree)"
+      "value": "@calc(!!@fields.source_uree && @fields.source_uree != ' ' && @fields.source_uree <= @fields.besoins_prevus_uree)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.complexe_uree_prev_error",
       "condition": "@fields.attempt_submit && !@local.valid_source_uree",
+      "exclude_from_translation": true,
       "style_list": "color: red; font-size: 16px; background: #fff5f5; padding: 5px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "last_source_engrais",
-      "value": "@calc((Number(@fields.engrais_source_loop_idx) + 1) < Number(@fields.engrais_source_count))"
+      "value": "@calc((Number(@fields.engrais_source_loop_idx) + 1) < Number(@fields.engrais_source_count))",
+      "exclude_from_translation": true
     },
     {
       "name": "engrais_source_loop_idx",
-      "value": "@calc(Number(@fields.engrais_source_loop_idx) + 1)"
+      "value": "@calc(Number(@fields.engrais_source_loop_idx) + 1)",
+      "exclude_from_translation": true
     },
     {
       "name": "engrais_source_label",
-      "value": "@calc([@fields.autoproduit ? 'autoproduit' : null, @fields.achat_cmdt_op_coton ? 'achat_cmdt_op_coton' : null, @fields.achat_subvention ? 'achat_subvention' : null, @fields.achat_individuel ? 'achat_individuel' : null, @fields.achat_collectif_op_cereale ? 'achat_collectif_op_cereale' : null, @fields.achat_credit_op_cereale ? 'achat_credit_op_cereale' : null, @fields.don ? 'don' : null, @fields.autre_source ? 'autre_source' : null].filter(v => v !== null).at(Number(@local.engrais_source_loop_idx)) || '')"
+      "value": "@calc([@fields.autoproduit ? 'autoproduit' : null, @fields.achat_cmdt_op_coton ? 'achat_cmdt_op_coton' : null, @fields.achat_subvention ? 'achat_subvention' : null, @fields.achat_individuel ? 'achat_individuel' : null, @fields.achat_collectif_op_cereale ? 'achat_collectif_op_cereale' : null, @fields.achat_credit_op_cereale ? 'achat_credit_op_cereale' : null, @fields.don ? 'don' : null, @fields.autre_source ? 'autre_source' : null].filter(v => v !== null).at(Number(@local.engrais_source_loop_idx)) || '')",
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@calc((!!@fields.source_npk_coton_14_18_18 && @local.valid_source_npk_coton_14_18_18) || (!!@fields.source_npk_cereal_15_15_15 && @local.valid_source_npk_cereal_15_15_15) || (!!@fields.source_npk_cereal_17_17_17 && @local.valid_source_npk_cereal_17_17_17) || (!!@fields.source_dap && @local.valid_source_dap) || (!!@fields.source_uree && @local.valid_source_uree))"
+      "value": "@calc((!!@fields.source_npk_coton_14_18_18 && @local.valid_source_npk_coton_14_18_18) || (!!@fields.source_npk_cereal_15_15_15 && @local.valid_source_npk_cereal_15_15_15) || (!!@fields.source_npk_cereal_17_17_17 && @local.valid_source_npk_cereal_17_17_17) || (!!@fields.source_dap && @local.valid_source_dap) || (!!@fields.source_uree && @local.valid_source_uree))",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "page18_button_back",
       "action_list": "click | emit: uncompleted;",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -252,6 +327,7 @@
       "value": "try",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
@@ -261,6 +337,7 @@
       "action_list": "click | set_field: source_npk_coton_14_18_18_@fields.engrais_source_label: @fields.source_npk_coton_14_18_18;\nclick | set_field: source_npk_cereal_15_15_15_@fields.engrais_source_label: @fields.source_npk_cereal_15_15_15;\nclick | set_field: source_npk_cereal_17_17_17_@fields.engrais_source_label: @fields.source_npk_cereal_17_17_17;\nclick | set_field: source_dap_@fields.engrais_source_label: @fields.source_dap;\nclick | set_field: source_uree_@fields.engrais_source_label: @fields.source_uree;\n\nclick | set_field: source_npk_coton_14_18_18:;\nclick | set_field: source_npk_cereal_15_15_15:;  \nclick | set_field: source_npk_cereal_17_17_17:;  \nclick | set_field: source_dap:; \nclick | set_field: source_uree:; \n\nclick | set_field: engrais_source_label : @local.engrais_source_label;\n\nclick | set_field: engrais_source_loop_idx : @local.engrais_source_loop_idx;\nclick | set_data | _list_id: cultures_settings_pages, _index: 17, completed: false;\n",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.last_source_engrais && @local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
@@ -270,10 +347,12 @@
       "action_list": "click | set_field: source_npk_coton_14_18_18_@fields.engrais_source_label: @calc(@fields.source_npk_coton_14_18_18 ? @fields.source_npk_coton_14_18_18 : 0) ;\nclick | set_field: source_npk_cereal_15_15_15_@fields.engrais_source_label: @fields.source_npk_cereal_15_15_15;\nclick | set_field: source_npk_cereal_17_17_17_@fields.engrais_source_label: @fields.source_npk_cereal_17_17_17;\nclick | set_field: source_dap_@fields.engrais_source_label: @fields.source_dap;\nclick | set_field: source_uree_@fields.engrais_source_label: @fields.source_uree;\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "!@local.last_source_engrais && @local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

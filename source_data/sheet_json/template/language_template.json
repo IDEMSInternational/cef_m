@@ -1,0 +1,43 @@
+{
+  "flow_type": "template",
+  "flow_name": "language_template",
+  "status": "released",
+  "rows": [
+    {
+      "type": "title",
+      "value": "Choix de langue:",
+      "exclude_from_translation": true
+    },
+    {
+      "name": "language_select_options",
+      "value": "@data.language_list",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "radio_group",
+      "name": "language_select",
+      "value": "@fields._app_language",
+      "action_list": "changed | emit: set_language:@local.language_select;\nchanged | emit: force_reload;",
+      "parameter_list": "answer_list: @local.language_select_options;",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "button",
+      "value": "@global.btn_continue",
+      "action_list": "click | go_to: home_screen",
+      "exclude_from_translation": true
+    }
+  ]
+}

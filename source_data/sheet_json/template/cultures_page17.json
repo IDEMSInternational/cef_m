@@ -5,20 +5,33 @@
   "rows": [
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "besoins_zero_ou_non",
-      "value": "@calc(Number(@fields.besoins_prevue_npk_coton_14_18_18 || 0) + Number(@fields.besoins_prevue_npk_cereale_15_15_15 || 0) + Number(@fields.besoins_prevue_npk_cereale_17_17_17 || 0) + Number(@fields.besoins_prevue_dap || 0) + Number(@fields.besoins_prevus_uree || 0))"
+      "value": "@calc(Number(@fields.besoins_prevue_npk_coton_14_18_18 || 0) + Number(@fields.besoins_prevue_npk_cereale_15_15_15 || 0) + Number(@fields.besoins_prevue_npk_cereale_17_17_17 || 0) + Number(@fields.besoins_prevue_dap || 0) + Number(@fields.besoins_prevus_uree || 0))",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "title",
-      "value": "@global.source_approvision_engrais"
+      "value": "@global.source_approvision_engrais",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
       "value": "@data.source_approvision",
-      "parameter_list": "style: column; "
+      "parameter_list": "style: column; ",
+      "exclude_from_translation": true
     },
     {
       "type": "simple_checkbox",
@@ -26,28 +39,40 @@
       "value": "@fields.@item.name",
       "action_list": "changed | set_field: @item.name: !@fields.@item.name;",
       "parameter_list": "label_text: @item.text; reverse: false; align: left; ",
+      "exclude_from_translation": true,
       "style_list": "margin-bottom: 10px;"
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column",
-      "condition": "@fields.autre_source"
+      "condition": "@fields.autre_source",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.autre_source_approv_engrais"
+      "value": "@global.autre_source_approv_engrais",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/ecrire.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 40%; object-fit: contain; "
     },
     {
       "type": "text",
       "value": "@global.autre_source_approv_engrais_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
@@ -55,60 +80,90 @@
       "name": "autre_source_approvision_engrais",
       "value": "@fields.autre_source_approvision_engrais",
       "action_list": "changed | set_field : autre_source_approvision_engrais: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@fields.autre_source_approvision_engrais",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "liste_engrais_source",
-      "value": "@calc([@fields.autoproduit ? 'autoproduit' : null,@fields.achat_cmdt_op_coton ? 'achat_cmdt_op_coton' : null,@fields.achat_subvention ? 'achat_subvention' : null,@fields.achat_individuel ? 'achat_individuel' : null,@fields.achat_collectif_op_cereale ? 'achat_collectif_op_cereale' : null,@fields.achat_credit_op_cereale ? 'achat_credit_op_cereale' : null,@fields.don ? 'don' : null,@fields.autre_source ? 'autre_source' : null].filter(v => v !== null).join(','))"
+      "value": "@calc([@fields.autoproduit ? 'autoproduit' : null,@fields.achat_cmdt_op_coton ? 'achat_cmdt_op_coton' : null,@fields.achat_subvention ? 'achat_subvention' : null,@fields.achat_individuel ? 'achat_individuel' : null,@fields.achat_collectif_op_cereale ? 'achat_collectif_op_cereale' : null,@fields.achat_credit_op_cereale ? 'achat_credit_op_cereale' : null,@fields.don ? 'don' : null,@fields.autre_source ? 'autre_source' : null].filter(v => v !== null).join(','))",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_engrais_source",
       "value": "@calc(@fields.autoproduit || @fields.achat_cmdt_op_coton || @fields.achat_subvention || @fields.achat_individuel || @fields.achat_collectif_op_cereale || @fields.achat_credit_op_cereale || @fields.don || @fields.autre_source)",
-      "action_list": "\n\n\n\n\n"
+      "action_list": "\n\n\n\n\n",
+      "exclude_from_translation": true
     },
     {
       "name": "engrais_source_loop_idx",
-      "value": "@calc(Number(0))"
+      "value": "@calc(Number(0))",
+      "exclude_from_translation": true
     },
     {
       "name": "engrais_source_label",
-      "value": "@calc([@fields.autoproduit ? 'autoproduit' : null, @fields.achat_cmdt_op_coton ? 'achat_cmdt_op_coton' : null, @fields.achat_subvention ? 'achat_subvention' : null, @fields.achat_individuel ? 'achat_individuel' : null, @fields.achat_collectif_op_cereale ? 'achat_collectif_op_cereale' : null, @fields.achat_credit_op_cereale ? 'achat_credit_op_cereale' : null, @fields.don ? 'don' : null, @fields.autre_source ? 'autre_source' : null].filter(v => v !== null).at(Number(@local.engrais_source_loop_idx)) || '')"
+      "value": "@calc([@fields.autoproduit ? 'autoproduit' : null, @fields.achat_cmdt_op_coton ? 'achat_cmdt_op_coton' : null, @fields.achat_subvention ? 'achat_subvention' : null, @fields.achat_individuel ? 'achat_individuel' : null, @fields.achat_collectif_op_cereale ? 'achat_collectif_op_cereale' : null, @fields.achat_credit_op_cereale ? 'achat_credit_op_cereale' : null, @fields.don ? 'don' : null, @fields.autre_source ? 'autre_source' : null].filter(v => v !== null).at(Number(@local.engrais_source_loop_idx)) || '')",
+      "exclude_from_translation": true
     },
     {
       "name": "engrais_source_count",
-      "value": "@calc([@fields.autoproduit, @fields.achat_cmdt_op_coton, @fields.achat_subvention, @fields.achat_individuel, @fields.achat_collectif_op_cereale, @fields.achat_credit_op_cereale, @fields.don, @fields.autre_source].filter(v => !!v).length)"
+      "value": "@calc([@fields.autoproduit, @fields.achat_cmdt_op_coton, @fields.achat_subvention, @fields.achat_individuel, @fields.achat_collectif_op_cereale, @fields.achat_credit_op_cereale, @fields.don, @fields.autre_source].filter(v => !!v).length)",
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@local.valid_engrais_source "
+      "value": "@local.valid_engrais_source ",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "error_select",
       "value": "@global.select_error_message",
       "condition": "!@local.valid_engrais_source",
+      "exclude_from_translation": true,
       "style_list": "color: #d71920; background: #fff5f5; padding: 12px; font-size: 13px; margin-top: 15px; text-align: center; font-weight: 600;"
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "page_17_btn_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -116,6 +171,7 @@
       "value": "Continuer",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
@@ -125,10 +181,12 @@
       "action_list": "click | set_field: liste_engrais_source : @local.liste_engrais_source;\nclick | set_field: valid_engrais_source : @local.valid_engrais_source;\nclick | set_field: engrais_source_loop_idx : @local.engrais_source_loop_idx;\nclick | set_field: engrais_source_label : @local.engrais_source_label;\nclick | set_field: engrais_source_count : @local.engrais_source_count;\nclick | set_field: besoins_zero_ou_non : @local.besoins_zero_ou_non;\n\n\nclick | emit: completed",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

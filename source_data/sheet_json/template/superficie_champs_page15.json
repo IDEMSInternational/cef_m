@@ -8,7 +8,8 @@
       "value": "@global.tittle_page15"
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -17,15 +18,18 @@
     {
       "type": "audio",
       "name": "audio_20",
-      "parameter_list": "variant: button_only;\nsrc: audio/Superficie/sup_mes_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n"
+      "parameter_list": "variant: button_only;\nsrc: audio/Superficie/sup_mes_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/superf_geoloca.jpg",
-      "style_list": "width: 40%; object-fit: contain;\n\n\n"
+      "style_list": "width: 40%; object-fit: contain;\n\n\n",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -35,12 +39,14 @@
     {
       "type": "text_box",
       "name": "superficie_geo",
-      "value": "@fields.superficie_parcelle"
+      "value": "@fields.superficie_parcelle",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
       "value": "@data.Parcelles",
-      "condition": false
+      "condition": false,
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -51,24 +57,32 @@
       "value": "@item.trace_superficie"
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
       "name": "Mali_lon",
-      "value": "-5.54"
+      "value": "-5.54",
+      "exclude_from_translation": true
     },
     {
       "name": "Mali_lat",
-      "value": "12.55"
+      "value": "12.55",
+      "exclude_from_translation": true
     },
     {
       "name": "zoom",
-      "value": 15
+      "value": 15,
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "map",
       "name": "test_map",
-      "parameter_list": "data_list: test_map_data;\ngeometry_field_name:trace_superficie; \ncenter_lon: @local.Mali_lon;\ncenter_lat: @local.Mali_lat;\nzoom: @local.zoom;\neditable: false;"
+      "parameter_list": "data_list: test_map_data;\ngeometry_field_name:trace_superficie; \ncenter_lon: @local.Mali_lon;\ncenter_lat: @local.Mali_lat;\nzoom: @local.zoom;\neditable: false;",
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
@@ -79,13 +93,14 @@
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
-      "exclude_from_translation": "padding: 12px 24px;"
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "name": "page15_button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -93,10 +108,12 @@
       "value": "Continuer",
       "action_list": "click | set_field: superficie_geo: @fields.superficie_parcelle;\nclick | set_field: @calc('superficie_geo_parcelle_N' + @fields.num_parcelle) : @fields.superficie_geo;\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

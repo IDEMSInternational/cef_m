@@ -5,35 +5,43 @@
   "rows": [
     {
       "name": "v_total_drm",
-      "value": "@calc((Number(@field.cout_pnt_png) || 0) + (Number(@field.cout_superficie_labouree) || 0) + (Number(@field.cout_semence_achetee) || 0) + (Number(@field.cout_herbicide_prelevee) || 0) + (Number(@field.cout_transport_nonzero) || 0) + (Number(@field.autre_cout_semis_total) || 0))"
+      "value": "@calc((Number(@field.cout_pnt_png) || 0) + (Number(@field.cout_superficie_labouree) || 0) + (Number(@field.cout_semence_achetee) || 0) + (Number(@field.cout_herbicide_prelevee) || 0) + (Number(@field.cout_transport_nonzero) || 0) + (Number(@field.autre_cout_semis_total) || 0))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_total_cfa",
-      "value": "@calc(Number(@local.v_total_drm) * 5)"
+      "value": "@calc(Number(@local.v_total_drm) * 5)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_obs_valide",
-      "value": "@calc(!@field.type_observation || @field.type_observation == 'par_vocal' || @field.type_observation == 'par_video'|| @field.type_observation == 'par_photo' || (@field.type_observation == 'par_ecrit' && !!@field.temp_observ && @field.temp_observ.trim().length > 0) || (@field.type_observation == 'par_photo' && !!@field.temp_observ && @field.temp_observ.trim().length > 0) || @field.type_observation == 'pas_observ')"
+      "value": "@calc(!@field.type_observation || @field.type_observation == 'par_vocal' || @field.type_observation == 'par_video'|| @field.type_observation == 'par_photo' || (@field.type_observation == 'par_ecrit' && !!@field.temp_observ && @field.temp_observ.trim().length > 0) || (@field.type_observation == 'par_photo' && !!@field.temp_observ && @field.temp_observ.trim().length > 0) || @field.type_observation == 'pas_observ')",
+      "exclude_from_translation": true
     },
     {
       "name": "v_page10_valid",
-      "value": "@calc(!@field.type_observation || @local.v_obs_valide)"
+      "value": "@calc(!@field.type_observation || @local.v_obs_valide)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_current_human",
-      "value": "@calc(Number(@field.current_culture_index) + 1)"
+      "value": "@calc(Number(@field.current_culture_index) + 1)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_new_idx",
-      "value": "@calc(Number(@field.current_culture_index) + 1)"
+      "value": "@calc(Number(@field.current_culture_index) + 1)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_new_grand_total",
-      "value": "@calc((Number(@field.grand_total_semis) || 0) + Number(@local.v_total_drm))"
+      "value": "@calc((Number(@field.grand_total_semis) || 0) + Number(@local.v_total_drm))",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "header_top",
+      "exclude_from_translation": true,
       "style_list": "background: #00adcc; padding: 15px; border-radius: 0 0 15px 15px; margin-bottom: 20px;"
     },
     {
@@ -42,7 +50,8 @@
       "style_list": "color: white; font-weight: bold; font-size: 14px; text-transform: uppercase;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "title",
@@ -50,11 +59,13 @@
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "width: 100%; display: flex; flex-direction: column; align-items: center; border: 1px solid #FFCC80; border-radius: 12px; background: white; margin-bottom: 10px; overflow: hidden;"
     },
     {
       "type": "image",
       "value": "@calc(['mais','mil','sorgho','coton','arachide','fourrage','fonio','riz','sésame','wouandzou','patate','bissap'].includes((@field.active_culture_name || '').toLowerCase().trim()) ? 'images/' + @field.active_culture_name + '.jpg' : 'images/autre.jpeg')",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px;"
     },
     {
@@ -63,10 +74,12 @@
       "style_list": "font-weight: bold; font-size: 18px; color: #e3a730; margin-top: 10px; text-align: center;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "width: 100%; display: flex; flex-direction: column; align-items: center; background: #f4f7fc; padding: 15px; margin-bottom: 20px;"
     },
     {
@@ -96,10 +109,12 @@
       "style_list": "font-size: 16px; font-weight: bold; color: #4f8ff1; text-align: center; margin-top: 2px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%; margin-bottom: 15px;"
     },
     {
@@ -114,18 +129,21 @@
       "style_list": "font-weight: bold; font-size: 14px; color: #333333; flex: 1;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "radio_button_grid",
       "name": "type_observation",
       "value": "@field.type_observation",
       "action_list": "changed | set_field: type_observation: this.value;",
-      "parameter_list": "answer_list: @data.group_observation; \nvariant: flex;\nitem_width: 60px;\ngrid_gap: 8px;"
+      "parameter_list": "answer_list: @data.group_observation; \nvariant: flex;\nitem_width: 60px;\ngrid_gap: 8px;",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "condition": "@field.type_observation == \"par_text\""
+      "condition": "@field.type_observation == \"par_text\"",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -136,21 +154,25 @@
       "type": "audio",
       "name": "audio_15_2",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/oberv_ecrit_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text_area",
       "name": "temp_observ",
       "value": "@field.temp_observ",
       "action_list": "changed | set_field: temp_observ: this.value;",
-      "condition": "@field.type_observation == \"par_text\""
+      "condition": "@field.type_observation == \"par_text\"",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "condition": "@field.type_observation == \"par_video\""
+      "condition": "@field.type_observation == \"par_video\"",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -161,14 +183,17 @@
       "type": "audio",
       "name": "audio_15_3",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/oberv_vid_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "condition": "@field.type_observation == \"par_vocal\""
+      "condition": "@field.type_observation == \"par_vocal\"",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -179,14 +204,17 @@
       "type": "audio",
       "name": "audio_15_4",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/oberv_audio_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "condition": "@field.type_observation == \"par_photo\""
+      "condition": "@field.type_observation == \"par_photo\"",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -197,27 +225,32 @@
       "type": "audio",
       "name": "audio_15_5",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/oberv_phot_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "name": "last_current_culture_index",
-      "value": "@calc((Number(@field.current_culture_index) + 1) >= Number(@field.primary_crops_selected_count))"
+      "value": "@calc((Number(@field.current_culture_index) + 1) >= Number(@field.primary_crops_selected_count))",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "dg_footer",
       "value": " ",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "page_15_button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -226,6 +259,7 @@
       "action_list": "click | add_data | _list_id: semis_summary_list, culture: @field.active_culture_name, quantite_pnt: @field.quantite_pnt_png,\n cout_pnt: @field.cout_pnt_png, \nsuperficie_labouree: @field.superficie_labouree, \ncout_labour: @field.cout_superficie_labouree,\n quantite_semence: @field.quantite_semence_achetee, \ncout_semence: @field.cout_semence_achetee, \nquantite_herbicide: @field.quantite_herbicide_prelevee, \ncout_herbicide: @field.cout_herbicide_prelevee, \nobservation_canal: @field.type_observation, \nobservation_media: @field.temp_observ, \ncout_total_culture: @local.v_total_drm;\nclick | set_field: grand_total_semis : @local.v_new_grand_total;\nclick | set_data | _list_id: section_semi_settings_pages, _index: 3, completed: false;\nclick | set_data | _list_id: section_semi_settings_pages, _index: 4, completed: false;\nclick | set_data | _list_id: section_semi_settings_pages, _index: 5, completed: false;\nclick | set_data | _list_id: section_semi_settings_pages, _index: 6, completed: false;\nclick | set_data | _list_id: section_semi_settings_pages, _index: 7, completed: false;\nclick | set_data | _list_id: section_semi_settings_pages, _index: 8, completed: false;\nclick | set_data | _list_id: section_semi_settings_pages, _index: 9, completed: false;\nclick | set_data | _list_id: section_semi_settings_pages, _index: 10, completed: false;\nclick | set_data | _list_id: section_semi_settings_pages, _index: 11, completed: false;\nclick | set_field: quantite_pnt_png : ;\nclick | set_field: quantite_fumure_organique: ;\nclick | set_field: superficie_ha: ;\nclick | set_field: cout_transport_nonzero: ;\nclick | set_field: cout_transport : ;\nclick | set_field: quantite_chaux_agricole: ;\nclick | set_field: cout_chaux_agricole_nonzero: ;\nclick | set_field: cout_chaux_agricole : ;\nclick | set_field: cout_pnt_png_nonzero: ;\nclick | set_field: cout_pnt_png : ;\nclick | set_field: superficie_labouree : ;\nclick | set_field: cout_superficie_labouree_nonzero: ;\nclick | set_field: cout_superficie_labouree : ;\nclick | set_field: quantite_semence_achetee : ;\nclick | set_field: cout_semence_achetee_nonzero: ;\nclick | set_field: cout_semence_achetee : ;\nclick | set_field: quantite_herbicide_prelevee : ;\nclick | set_field: cout_herbicide_prelevee_nonzero: ;\nclick | set_field: cout_herbicide_prelevee : ;\nclick | set_field: nom_autre_cout_semis: ;\nclick | set_field: autre_cout_semis: ;\nclick | set_field: no_autre_cout_semis: ;\nclick | set_field: type_observation : ;\nclick | set_field: temp_observ : ;\nclick | set_field: current_culture_index : @local.v_new_idx;\nclick | set_field: active_culture_name : @calc(@field.selected_cultures_list.split(',')[@local.v_new_idx]);\nclick | emit: force_reprocess;",
       "parameter_list": "disabled: !@local.v_obs_valide;",
       "condition": "@calc(Number(@field.current_culture_index) < Number(@field.total_cultures_selected) - 1)",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
@@ -235,10 +269,15 @@
       "action_list": "click | add_data | _list_id: semis_summary_list, culture: @field.active_culture_name, quantite_pnt: @field.quantite_pnt_png, cout_pnt: @field.cout_pnt_png, superficie_labouree: @field.superficie_labouree, cout_labour: @field.cout_superficie_labouree, quantite_semence: @field.quantite_semence_achetee, cout_semence: @field.cout_semence_achetee, quantite_herbicide: @field.quantite_herbicide_prelevee, cout_herbicide: @field.cout_herbicide_prelevee, observation_canal: @field.type_observation, observation_media: @field.temp_observ, cout_total_culture: @local.v_total_drm;\nclick | set_field: grand_total_semis : @local.v_new_grand_total;\nclick | set_field: current_culture_index : 0;\nclick | set_field: active_culture_name : @calc(@field.selected_cultures_list.split(',')[0]);\nclick | emit: completed;\n",
       "parameter_list": "disabled: !@local.v_obs_valide;",
       "condition": "@calc(Number(@field.current_culture_index) >= Number(@field.total_cultures_selected) - 1)",
+      "exclude_from_translation": true,
       "style_list": "flex: 1\n"
     },
     {
-      "type": "end_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

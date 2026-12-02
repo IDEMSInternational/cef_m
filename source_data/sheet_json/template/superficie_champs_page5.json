@@ -9,23 +9,28 @@
     },
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
     },
     {
       "name": "v_nom_cult_prev",
-      "value": "@calc(@fields.culture_prev == '999' ? @fields.autre_culture_prev : @fields.culture_prev)"
+      "value": "@calc(@fields.culture_prev == '999' ? @fields.autre_culture_prev : @fields.culture_prev)",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_tige",
-      "value": "@calc(!!@fields.tige_laisse_champ && @fields.tige_laisse_champ !== \"\")"
+      "value": "@calc(!!@fields.tige_laisse_champ && @fields.tige_laisse_champ !== \"\")",
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@local.valid_tige"
+      "value": "@local.valid_tige",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "name": "grp_question"
+      "name": "grp_question",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -34,28 +39,34 @@
     {
       "type": "audio",
       "parameter_list": "variant: button_only; src: audio/Superficie/tige_laisse_champ_fr.mp3; play_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float: right;"
+      "style_list": "float: right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/@local.v_nom_cult_prev.jpg",
-      "style_list": "width: 20%; object-fit: contain;\n"
+      "style_list": "width: 20%; object-fit: contain;\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "radio_button_grid",
       "name": "tige_laisse_champ",
       "value": "@fields.tige_laisse_champ",
       "action_list": "changed | set_field: tige_laisse_champ: this.value;",
-      "parameter_list": "answer_list: @data.yes_no; variant: flex; item_width: 100px; grid_gap: 15px; style: secondary;"
+      "parameter_list": "answer_list: @data.yes_no; variant: flex; item_width: 100px; grid_gap: 15px; style: secondary;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -66,13 +77,15 @@
     {
       "type": "begin_display_group",
       "parameter_list": "sticky: bottom;",
-      "style_list": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "name": "page5_button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -80,10 +93,12 @@
       "value": "Continuer",
       "action_list": "click | set_field: @calc('tige_laisse_champ_parcelle_N' + @fields.numero_parcelle) : @fields.tige_laisse_champ;\n\nclick | set_field: attempt_submit: false;\n\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

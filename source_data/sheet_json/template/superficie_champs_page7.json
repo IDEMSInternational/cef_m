@@ -9,27 +9,33 @@
     },
     {
       "name": "attempt_submit_p8",
-      "value": "@fields.attempt_submit_p8"
+      "value": "@fields.attempt_submit_p8",
+      "exclude_from_translation": true
     },
     {
       "name": "is_autre_variete",
-      "value": "@calc(!!@fields.variete_semence && (String(@fields.variete_semence).indexOf('autre_variete_') === 0 || @fields.variete_semence === 'autre_cult1_variete'))"
+      "value": "@calc(!!@fields.variete_semence && (String(@fields.variete_semence).indexOf('autre_variete_') === 0 || @fields.variete_semence === 'autre_cult1_variete'))",
+      "exclude_from_translation": true
     },
     {
       "name": "nom_variete",
-      "value": "@calc(@local.is_autre_variete ? @fields.nom_autre_variete : @fields.variete_semence)"
+      "value": "@calc(@local.is_autre_variete ? @fields.nom_autre_variete : @fields.variete_semence)",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_source_autre",
-      "value": "@calc(@fields.source_semence_culture !== 'semence_autre_source' || (!!@fields.autre_source_semence_culture && @fields.autre_source_semence_culture !== ''))"
+      "value": "@calc(@fields.source_semence_culture !== 'semence_autre_source' || (!!@fields.autre_source_semence_culture && @fields.autre_source_semence_culture !== ''))",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_p8",
-      "value": "@calc(!!@fields.variete_semence && (!@local.is_autre_variete || (!!@fields.nom_autre_variete && @fields.nom_autre_variete !== '')) && !!@fields.type_variete_culture && !!@fields.source_semence_culture && @local.valid_source_autre)"
+      "value": "@calc(!!@fields.variete_semence && (!@local.is_autre_variete || (!!@fields.nom_autre_variete && @fields.nom_autre_variete !== '')) && !!@fields.type_variete_culture && !!@fields.source_semence_culture && @local.valid_source_autre)",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "style_list": "display: block; width: 100%;"
+      "style_list": "display: block; width: 100%;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -40,17 +46,20 @@
       "type": "audio",
       "name": "audio_8_1",
       "parameter_list": "variant: button_only; src: audio/Superficie/variete_fr.mp3; play_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "radio_button_grid",
       "name": "variete_semence",
       "value": "@fields.variete_semence",
       "action_list": "changed | set_field: variete_semence: this.value;",
-      "parameter_list": "answer_list: @data.type_variete; \nvariant: flex; item_width: 110px; grid_gap: 10px; style: secondary;"
+      "parameter_list": "answer_list: @data.type_variete; \nvariant: flex; item_width: 110px; grid_gap: 10px; style: secondary;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -61,7 +70,8 @@
     {
       "type": "begin_display_group",
       "condition": "@local.is_autre_variete",
-      "style_list": "display: block; width: 100%;"
+      "style_list": "display: block; width: 100%;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -79,10 +89,12 @@
       "name": "nom_autre_variete",
       "value": "@fields.nom_autre_variete",
       "action_list": "changed | set_field: nom_autre_variete: this.value;",
-      "parameter_list": "max_length: 50;"
+      "parameter_list": "max_length: 50;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -92,7 +104,8 @@
     },
     {
       "type": "begin_display_group",
-      "style_list": "display: block; width: 100%; margin-top: 15px;"
+      "style_list": "display: block; width: 100%; margin-top: 15px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -103,17 +116,20 @@
       "type": "audio",
       "name": "audio_8_2",
       "parameter_list": "variant: button_only; src: audio/Superficie/var_type_fr.mp3; play_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "radio_button_grid",
       "name": "type_variete_culture",
       "value": "@fields.type_variete_culture",
       "action_list": "changed | set_field: type_variete_culture: this.value;",
-      "parameter_list": "answer_list: @data.type_variete; variant: flex; item_width: 120px; grid_gap: 10px;"
+      "parameter_list": "answer_list: @data.type_variete; variant: flex; item_width: 120px; grid_gap: 10px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -125,10 +141,12 @@
       "type": "begin_display_group",
       "parameter_list": "style:column",
       "condition": "@fields.type_variete_culture",
-      "style_list": "display: block; width: 100%; margin-top: 15px;"
+      "style_list": "display: block; width: 100%; margin-top: 15px;",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -139,17 +157,20 @@
       "type": "audio",
       "name": "audio_8_2",
       "parameter_list": "variant: button_only; src: audio/Superficie/source_semence_fr.mp3; play_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "radio_button_grid",
       "name": "source_semence_culture",
       "value": "@fields.source_semence_culture",
       "action_list": "changed | set_field: source_semence_culture: this.value;",
-      "parameter_list": "answer_list: @data.source_semence; variant: list;"
+      "parameter_list": "answer_list: @data.source_semence; variant: list;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -158,12 +179,14 @@
       "style_list": "color: red; font-size: 13px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "condition": "@fields.source_semence_culture == 'semence_autre_source'",
-      "style_list": "display: block; width: 100%;"
+      "style_list": "display: block; width: 100%;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -171,10 +194,12 @@
     },
     {
       "type": "audio",
-      "parameter_list": "variant: button_only; src: audio/Superficie/nom_autre_source_fr.mp3; play_icon_asset: images/icons/audio/Speaker_Icon.svg;"
+      "parameter_list": "variant: button_only; src: audio/Superficie/nom_autre_source_fr.mp3; play_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
@@ -182,7 +207,8 @@
       "value": "@fields.autre_source_semence_culture",
       "action_list": "changed | set_field: autre_source_semence_culture: this.value;",
       "parameter_list": "max_length: 50;",
-      "condition": "@fields.source_semence_culture == 'semence_autre_source'"
+      "condition": "@fields.source_semence_culture == 'semence_autre_source'",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -194,13 +220,15 @@
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
-      "exclude_from_translation": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "name": "page8_button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -208,10 +236,12 @@
       "value": "Continuer",
       "action_list": "click | set_field: @calc('variete_semence_P' + @fields.num_parcelle) : @fields.variete_semence;\n        click | set_field: @calc('nom_variete_P' + @fields.num_parcelle) : @local.nom_variete;\n        click | set_field: @calc('type_variete_P' + @fields.num_parcelle) : @fields.type_variete_culture;\n        click | set_field: @calc('source_semence_P' + @fields.num_parcelle) : @fields.source_semence_culture;\n        click | set_field: @calc('autre_source_semence_P' + @fields.num_parcelle) : @fields.autre_source_semence_culture;\n        click | emit: completed;",
       "parameter_list": "disabled: !@local.valid_p8",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

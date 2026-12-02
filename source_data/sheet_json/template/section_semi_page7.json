@@ -5,27 +5,33 @@
   "rows": [
     {
       "name": "v_current_human",
-      "value": "@calc(Number(@field.current_culture_index) + 1)"
+      "value": "@calc(Number(@field.current_culture_index) + 1)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_pnt_fmt",
-      "value": "@calc(/^\\d+$/.test(@field.quantite_pnt_png || ''))"
+      "value": "@calc(/^\\d+$/.test(@field.quantite_pnt_png || ''))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_pnt_err",
-      "value": "@calc(!@local.v_pnt_fmt || Number(@field.quantite_pnt_png) < 0)"
+      "value": "@calc(!@local.v_pnt_fmt || Number(@field.quantite_pnt_png) < 0)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_cout_pnt_fmt",
-      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.cout_pnt_png_nonzero || ''))"
+      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.cout_pnt_png_nonzero || ''))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_cout_pnt_err",
-      "value": "@calc(!@local.v_cout_pnt_fmt || Number(@field.cout_pnt_png_nonzero) < 0)"
+      "value": "@calc(!@local.v_cout_pnt_fmt || Number(@field.cout_pnt_png_nonzero) < 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "header",
+      "exclude_from_translation": true,
       "style_list": "background: #00adcc; padding: 15px; border-radius: 0 0 15px 15px; margin-bottom: 20px;"
     },
     {
@@ -34,15 +40,18 @@
       "style_list": "color: white; font-weight: bold; font-size: 14px; text-transform: uppercase;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "width: 100%; display: flex; flex-direction: column; align-items: center; border: 1px solid #FFCC80; border-radius: 12px; background: white; margin-bottom: 10px; overflow: hidden;"
     },
     {
       "type": "image",
       "value": "@calc(['mais','mil','sorgho','coton','arachide','fourrage','fonio','riz','sésame','wouandzou','patate','bissap'].includes((@field.active_culture_name || '').toLowerCase().trim()) ? 'images/' + @field.active_culture_name + '.jpg' : 'images/autre.jpeg')",
+      "exclude_from_translation": true,
       "style_list": "width: 60%; object-fit: contain;"
     },
     {
@@ -51,7 +60,8 @@
       "style_list": "font-weight: bold; font-size: 18px; color: #e3a730; margin-top: 10px; text-align: center;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -61,6 +71,7 @@
     {
       "type": "begin_display_group",
       "name": "grp_quantite_pnt",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -83,17 +94,20 @@
     {
       "type": "image",
       "value": "images/sac.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
       "name": "quantite_pnt_png",
       "value": "@field.quantite_pnt_png",
       "action_list": "changed | set_field: quantite_pnt_png: this.value;",
-      "parameter_list": "number_input: true;\n"
+      "parameter_list": "number_input: true;\n",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -105,6 +119,7 @@
       "type": "begin_display_group",
       "name": "cout_chaux_zero",
       "condition": "@calc(Number(@field.quantite_pnt_png) == 0)",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -127,12 +142,14 @@
     {
       "type": "image",
       "value": "images/cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px;"
     },
     {
       "type": "text_box",
       "value": 0,
-      "parameter_list": "disabled:true;"
+      "parameter_list": "disabled:true;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -140,12 +157,14 @@
       "style_list": "font-size: 12px; color: #999;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "cout_chaux_nonzero",
       "condition": "@calc(Number(@field.quantite_pnt_png) > 0)",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -168,6 +187,7 @@
     {
       "type": "image",
       "value": "images/cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px;"
     },
     {
@@ -175,7 +195,8 @@
       "name": "cout_pnt_png_nonzero",
       "value": "@field.cout_pnt_png_nonzero",
       "action_list": "changed | set_field: cout_pnt_png_nonzero: this.value;",
-      "parameter_list": "number_input: true;\n"
+      "parameter_list": "number_input: true;\n",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -184,31 +205,37 @@
       "style_list": "font-size: 12px; color: red;margin-top: 4px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "name": "v_val_pnt_nz",
-      "value": "@calc(Number(@field.cout_pnt_png_nonzero) || 0)"
+      "value": "@calc(Number(@field.cout_pnt_png_nonzero) || 0)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_final_pnt",
-      "value": "@calc(Number(@field.quantite_pnt_png) == 0 ? 0 : @local.v_val_pnt_nz)"
+      "value": "@calc(Number(@field.quantite_pnt_png) == 0 ? 0 : @local.v_val_pnt_nz)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_page5_valid",
-      "value": "@calc(@local.v_pnt_fmt && Number(@field.quantite_pnt_png) >= 0 && (Number(@field.quantite_pnt_png) == 0 || (@local.v_cout_pnt_fmt && Number(@field.cout_pnt_png_nonzero) >= 0)))"
+      "value": "@calc(@local.v_pnt_fmt && Number(@field.quantite_pnt_png) >= 0 && (Number(@field.quantite_pnt_png) == 0 || (@local.v_cout_pnt_fmt && Number(@field.cout_pnt_png_nonzero) >= 0)))",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "dg_footer",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -216,6 +243,7 @@
       "value": "@global.btn_continue",
       "action_list": "click | set_field: cout_pnt_png : @local.v_final_pnt;\n\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.v_page5_valid",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {

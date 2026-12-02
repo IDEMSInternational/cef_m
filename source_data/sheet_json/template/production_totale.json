@@ -12,30 +12,37 @@
   "rows": [
     {
       "name": "selected_year",
-      "value": "@calc(String(@fields.date_choisie || '').slice(0, 4))"
+      "value": "@calc(String(@fields.date_choisie || '').slice(0, 4))",
+      "exclude_from_translation": true
     },
     {
       "name": "has_recoltes",
-      "value": "@calc(Object.values(@data.productions_cultures || {}).some(item => String(item.upa_code || '') === String(@fields.upa_code) && String(item.year || '') === String(@local.selected_year) && Number(item.production_kg || 0) > 0))"
+      "value": "@calc(Object.values(@data.productions_cultures || {}).some(item => String(item.upa_code || '') === String(@fields.upa_code) && String(item.year || '') === String(@local.selected_year) && Number(item.production_kg || 0) > 0))",
+      "exclude_from_translation": true
     },
     {
       "name": "choix_annee",
-      "value": "@calc(String(@local.selected_year || '').trim() === '')"
+      "value": "@calc(String(@local.selected_year || '').trim() === '')",
+      "exclude_from_translation": true
     },
     {
       "name": "aff_data",
-      "value": "@calc(String(@local.selected_year || '').trim() !== '')"
+      "value": "@calc(String(@local.selected_year || '').trim() !== '')",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_template",
-      "value": "evaluation_page_entete"
+      "value": "evaluation_page_entete",
+      "exclude_from_translation": true
     },
     {
       "name": "page_id",
-      "value": "production_totales"
+      "value": "production_totales",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_template"
+      "type": "end_template",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -43,6 +50,7 @@
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 20px;"
     },
     {
@@ -51,33 +59,40 @@
       "value": "@fields.date_choisie",
       "action_list": "changed | set_field: date_choisie: this.value;",
       "parameter_list": "type: year; min: 2023; max: @calc(now());\n",
+      "exclude_from_translation": true,
       "style_list": "flex: 1; max-width: 300px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "condition": "@local.aff_data",
+      "exclude_from_translation": true,
       "style_list": "width: 100%; padding: 0 12px;"
     },
     {
       "type": "begin_data_items",
       "value": "@data.productions_cultures",
       "parameter_list": "filter: String(@item.upa_code || '') === String(@fields.upa_code) && String(@item.year || '') === String(@local.selected_year) && Number(@item.production_kg || 0) > 0",
+      "exclude_from_translation": true,
       "style_list": "display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 12px; width: 100%;"
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fbfbf9; padding: 12px;"
     },
     {
       "type": "image",
       "value": "@calc(['mais','mil','sorgho','coton','arachide','fourrage','fonio','riz','sésame','wouandzou','patate','bissap','soja'].includes((@item.culture_id || '').toLowerCase().trim()) ? 'images/' + @item.culture_id + '.jpg' : 'images/autre.jpeg')",
+      "exclude_from_translation": true,
       "style_list": "width: 54px; height: 54px; object-fit: contain; margin-bottom: 8px;"
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "display: flex; flex-direction: column; align-items: center; text-align: center;"
     },
     {
@@ -88,23 +103,29 @@
     {
       "type": "text",
       "value": "@calc(Number(@item.production_kg).toLocaleString() + ' kg')",
+      "exclude_from_translation": true,
       "style_list": "font-weight: bold; font-size: 16px; color: #000000; "
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "condition": "!@local.has_recoltes && @local.aff_data",
+      "exclude_from_translation": true,
       "style_list": "padding: 22px 16px; margin: 10px 12px; background: #fff7ed;text-align: center;"
     },
     {
@@ -113,11 +134,13 @@
       "style_list": "color: #9a3412; font-weight: 700; font-size: 15px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "condition": "@local.choix_annee ",
+      "exclude_from_translation": true,
       "style_list": "padding: 22px 16px; margin: 10px 12px; background: #ffffff;text-align: center;"
     },
     {
@@ -126,7 +149,8 @@
       "style_list": "color: red; font-weight: 700; font-size: 15px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

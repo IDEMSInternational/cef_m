@@ -4,8 +4,21 @@
   "status": "released",
   "rows": [
     {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_2",
+      "_nested_name": "set_variable_2"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_3",
+      "_nested_name": "set_variable_3"
+    },
+    {
       "type": "template",
       "value": "evaluation_page_entete",
+      "exclude_from_translation": true,
       "rows": [
         {
           "name": "page_id",
@@ -13,6 +26,7 @@
           "_translations": {
             "value": {}
           },
+          "exclude_from_translation": true,
           "type": "set_variable",
           "_nested_name": "evaluation_page_entete.page_id"
         }
@@ -25,9 +39,10 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_4",
-      "_nested_name": "set_variable_4",
+      "name": "set_variable_6",
+      "_nested_name": "set_variable_6",
       "_dynamicFields": {
         "value": [
           {
@@ -45,13 +60,26 @@
       }
     },
     {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_7",
+      "_nested_name": "set_variable_7"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_8",
+      "_nested_name": "set_variable_8"
+    },
+    {
       "type": "text",
       "value": "@global.choix_annee_text",
       "_translations": {
         "value": {}
       },
-      "name": "text_5",
-      "_nested_name": "text_5",
+      "exclude_from_translation": true,
+      "name": "text_9",
+      "_nested_name": "text_9",
       "_dynamicFields": {
         "value": [
           {
@@ -90,8 +118,9 @@
         "min": "2023",
         "max": "@calc(now())"
       },
-      "name": "date_time_picker_6",
-      "_nested_name": "date_time_picker_6",
+      "exclude_from_translation": true,
+      "name": "date_time_picker_10",
+      "_nested_name": "date_time_picker_10",
       "_dynamicFields": {
         "value": [
           {
@@ -122,12 +151,25 @@
       }
     },
     {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_11",
+      "_nested_name": "set_variable_11"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_12",
+      "_nested_name": "set_variable_12"
+    },
+    {
       "name": "annee_choisie",
       "value": "@calc(String(@fields.date_choisie || '').substring(0,4))",
       "_translations": {
         "value": {}
       },
       "condition": "@calc(!!@fields.date_choisie)",
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "annee_choisie",
       "_dynamicFields": {
@@ -176,6 +218,36 @@
       }
     },
     {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_14",
+      "_nested_name": "set_variable_14"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_15",
+      "_nested_name": "set_variable_15"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_16",
+      "_nested_name": "set_variable_16"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_17",
+      "_nested_name": "set_variable_17"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_18",
+      "_nested_name": "set_variable_18"
+    },
+    {
       "type": "map",
       "name": "main_map1",
       "parameter_list": {
@@ -187,20 +259,59 @@
       "style_list": [
         "height: 400px"
       ],
+      "exclude_from_translation": true,
       "_nested_name": "main_map1"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_20",
+      "_nested_name": "set_variable_20"
     },
     {
       "type": "data_items",
       "value": "@data.map_drawing_data",
+      "exclude_from_translation": true,
       "rows": [
+        {
+          "exclude_from_translation": true,
+          "name": "undefined_1_@item.id",
+          "type": "set_variable",
+          "_nested_name": "data_items_21.undefined_1_@item.id",
+          "_dynamicFields": {
+            "name": [
+              {
+                "fullExpression": "undefined_1_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ],
+            "_nested_name": [
+              {
+                "fullExpression": "data_items_21.undefined_1_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ]
+          },
+          "_dynamicDependencies": {
+            "@item.id": [
+              "name",
+              "_nested_name"
+            ]
+          }
+        },
         {
           "type": "text",
           "value": "@calc(JSON.stringify(@item.properties))",
           "_translations": {
             "value": {}
           },
-          "name": "text_1_@item.id",
-          "_nested_name": "data_items_9.text_1_@item.id",
+          "exclude_from_translation": true,
+          "name": "text_2_@item.id",
+          "_nested_name": "data_items_21.text_2_@item.id",
           "_dynamicFields": {
             "value": [
               {
@@ -218,7 +329,7 @@
             ],
             "name": [
               {
-                "fullExpression": "text_1_@item.id",
+                "fullExpression": "text_2_@item.id",
                 "matchedExpression": "@item.id",
                 "type": "item",
                 "fieldName": "id"
@@ -226,7 +337,7 @@
             ],
             "_nested_name": [
               {
-                "fullExpression": "data_items_9.text_1_@item.id",
+                "fullExpression": "data_items_21.text_2_@item.id",
                 "matchedExpression": "@item.id",
                 "type": "item",
                 "fieldName": "id"
@@ -247,13 +358,44 @@
           }
         },
         {
+          "exclude_from_translation": true,
+          "name": "undefined_3_@item.id",
+          "type": "set_variable",
+          "_nested_name": "data_items_21.undefined_3_@item.id",
+          "_dynamicFields": {
+            "name": [
+              {
+                "fullExpression": "undefined_3_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ],
+            "_nested_name": [
+              {
+                "fullExpression": "data_items_21.undefined_3_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ]
+          },
+          "_dynamicDependencies": {
+            "@item.id": [
+              "name",
+              "_nested_name"
+            ]
+          }
+        },
+        {
           "type": "text",
           "value": "@calc(JSON.stringify(@item.geometry))",
           "_translations": {
             "value": {}
           },
-          "name": "text_2_@item.id",
-          "_nested_name": "data_items_9.text_2_@item.id",
+          "exclude_from_translation": true,
+          "name": "text_4_@item.id",
+          "_nested_name": "data_items_21.text_4_@item.id",
           "_dynamicFields": {
             "value": [
               {
@@ -271,7 +413,7 @@
             ],
             "name": [
               {
-                "fullExpression": "text_2_@item.id",
+                "fullExpression": "text_4_@item.id",
                 "matchedExpression": "@item.id",
                 "type": "item",
                 "fieldName": "id"
@@ -279,7 +421,7 @@
             ],
             "_nested_name": [
               {
-                "fullExpression": "data_items_9.text_2_@item.id",
+                "fullExpression": "data_items_21.text_4_@item.id",
                 "matchedExpression": "@item.id",
                 "type": "item",
                 "fieldName": "id"
@@ -298,10 +440,40 @@
               "_nested_name"
             ]
           }
+        },
+        {
+          "exclude_from_translation": true,
+          "name": "undefined_5_@item.id",
+          "type": "set_variable",
+          "_nested_name": "data_items_21.undefined_5_@item.id",
+          "_dynamicFields": {
+            "name": [
+              {
+                "fullExpression": "undefined_5_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ],
+            "_nested_name": [
+              {
+                "fullExpression": "data_items_21.undefined_5_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ]
+          },
+          "_dynamicDependencies": {
+            "@item.id": [
+              "name",
+              "_nested_name"
+            ]
+          }
         }
       ],
-      "name": "data_items_9",
-      "_nested_name": "data_items_9",
+      "name": "data_items_21",
+      "_nested_name": "data_items_21",
       "_dynamicFields": {
         "value": [
           {
@@ -319,6 +491,18 @@
       }
     },
     {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_23",
+      "_nested_name": "set_variable_23"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_24",
+      "_nested_name": "set_variable_24"
+    },
+    {
       "type": "display_group",
       "condition": "@local.annee_choisie",
       "style_list": [
@@ -327,6 +511,7 @@
         "background: #fff7ed",
         "text-align: center"
       ],
+      "exclude_from_translation": true,
       "rows": [
         {
           "type": "text",
@@ -339,12 +524,13 @@
             "font-weight: 700",
             "font-size: 15px"
           ],
+          "exclude_from_translation": true,
           "name": "text_1",
-          "_nested_name": "display_group_11.text_1"
+          "_nested_name": "display_group_25.text_1"
         }
       ],
-      "name": "display_group_11",
-      "_nested_name": "display_group_11",
+      "name": "display_group_25",
+      "_nested_name": "display_group_25",
       "_dynamicFields": {
         "condition": [
           {

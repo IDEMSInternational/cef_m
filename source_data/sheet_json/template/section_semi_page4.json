@@ -5,19 +5,23 @@
   "rows": [
     {
       "name": "v_current_human",
-      "value": "@calc(Number(@field.current_culture_index) + 1)"
+      "value": "@calc(Number(@field.current_culture_index) + 1)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_sup_fmt",
-      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_ha))"
+      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_ha))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_sup_err",
-      "value": "@calc(!@local.v_sup_fmt || Number(@field.superficie_ha) <= 0)"
+      "value": "@calc(!@local.v_sup_fmt || Number(@field.superficie_ha) <= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "header",
+      "exclude_from_translation": true,
       "style_list": "background: #00adcc; padding: 15px; border-radius: 0 0 15px 15px; margin-bottom: 20px;"
     },
     {
@@ -26,15 +30,18 @@
       "style_list": "color: white; font-weight: bold; font-size: 14px; text-transform: uppercase;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "width: 100%; display: flex; flex-direction: column; align-items: center; border: 1px solid #FFCC80; border-radius: 12px; background: white; margin-bottom: 10px; overflow: hidden;"
     },
     {
       "type": "image",
       "value": "@calc(['mais','mil','sorgho','coton','arachide','fourrage','fonio','riz','sésame','wouandzou','patate','bissap'].includes((@field.active_culture_name || '').toLowerCase().trim()) ? 'images/' + @field.active_culture_name + '.jpg' : 'images/autre.jpeg')",
+      "exclude_from_translation": true,
       "style_list": "width: 60%; object-fit: contain;"
     },
     {
@@ -43,11 +50,13 @@
       "style_list": "font-weight: bold; font-size: 18px; color: #e3a730; margin-top: 10px; text-align: center; color: #e3a730; margin-top: 10px; text-align: center;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "sup_details",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -70,17 +79,20 @@
     {
       "type": "image",
       "value": "images/superf_unit.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
       "name": "superficie_ha",
       "value": "@field.superficie_ha",
       "action_list": "changed | set_field: superficie_ha : this.value;",
-      "parameter_list": "number_input: true;"
+      "parameter_list": "number_input: true;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -92,13 +104,15 @@
       "type": "begin_display_group",
       "name": "dg_footer",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -106,6 +120,7 @@
       "value": "@global.btn_continue",
       "action_list": "click | emit: completed;",
       "parameter_list": "\ndisabled:@local.v_sup_err",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {

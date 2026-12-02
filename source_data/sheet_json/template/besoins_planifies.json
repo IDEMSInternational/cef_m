@@ -4,212 +4,343 @@
   "status": "released",
   "rows": [
     {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
       "type": "begin_template",
-      "value": "evaluation_page_entete"
+      "value": "evaluation_page_entete",
+      "exclude_from_translation": true
     },
     {
       "name": "page_id",
-      "value": "besoins"
+      "value": "besoins",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_template"
+      "type": "end_template",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.choix_annee_text"
+      "value": "@global.choix_annee_text",
+      "exclude_from_translation": true
     },
     {
       "type": "date_time_picker",
       "value": "@fields.date_choisie",
       "action_list": "changed | set_field: date_choisie: this.value;\n",
-      "parameter_list": "type: year;\nmin: 2023; \nmax: @calc(now());"
+      "parameter_list": "type: year;\nmin: 2023; \nmax: @calc(now());",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "annee_choisie",
       "value": "@calc(String(@fields.date_choisie || '').substring(0,4))",
-      "condition": "@fields.date_choisie"
+      "condition": "@fields.date_choisie",
+      "exclude_from_translation": true
     },
     {
       "name": "last_upa_entry",
       "value": "@calc(Object.values(@data.besoins_pour_cereales_humains).filter(item => item.upa_code == @fields.upa_code && item.year == @local.annee_choisie).slice(-1)[0])",
-      "condition": "@local.annee_choisie"
+      "condition": "@local.annee_choisie",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_task_card",
-      "condition": "!!@local.last_upa_entry"
-    },
-    {
-      "type": "begin_display_group",
-      "parameter_list": "style:column"
-    },
-    {
-      "type": "title",
-      "value": "@global.besoin_humain_title",
-      "style_list": "text-align: center;"
-    },
-    {
-      "type": "begin_display_group",
-      "style_list": "display: flex; width:100%; box-sizing:border-box; padding: 6px 4px; "
+      "condition": "!!@local.last_upa_entry",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style:column",
-      "style_list": "width:80%;"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "title",
+      "value": "@global.besoin_humain_title",
+      "style_list": "text-align: center;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "style_list": "display: flex; width:100%; box-sizing:border-box; padding: 6px 4px; ",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "parameter_list": "style:column",
+      "style_list": "width:80%;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.nbre_pers_nourrir",
-      "style_list": "text-align:left ; font-size: 15px; "
+      "style_list": "text-align:left ; font-size: 15px; ",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.besoin_cereale",
-      "style_list": "text-align: left; font-size: 15px; "
+      "style_list": "text-align: left; font-size: 15px; ",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "parameter_list": "style:column"
+      "parameter_list": "style:column",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@local.last_upa_entry.personnes_nourrir",
-      "style_list": "text-align: center; font-size: 15px; font-weight: bold;"
+      "style_list": "text-align: center; font-size: 15px; font-weight: bold;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@local.last_upa_entry.besoin_cereale_exploitation",
-      "style_list": "text-align: center; font-size: 15px; font-weight: bold;"
+      "style_list": "text-align: center; font-size: 15px; font-weight: bold;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_card"
+      "type": "end_display_card",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "animal_totals",
       "value": "@calc(Object.values(@data.alimentation_anim_cat_join || {}).filter(a => String(a.upa_code) === String(@fields.upa_code) && String(a.year) === String(@local.annee_choisie)).reduce((acc, a) => { acc[a.categorie] = (acc[a.categorie] || 0) + Number(a.nb_animaux || 0); return acc; }, {}))",
-      "condition": "@local.annee_choisie"
+      "condition": "@local.annee_choisie",
+      "exclude_from_translation": true
     },
     {
-      "value": "@calc(Object.keys(Object.values(@data.alimentation_anim_cat_join || {})[0] || {}).join(' | '))"
+      "exclude_from_translation": true
+    },
+    {
+      "value": "@calc(Object.keys(Object.values(@data.alimentation_anim_cat_join || {})[0] || {}).join(' | '))",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_task_card",
       "condition": "@local.annee_choisie && @calc(Object.keys(@local.animal_totals || {}).length > 0)",
-      "style_list": "padding-bottom: 100px;"
+      "style_list": "padding-bottom: 100px;",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "parameter_list": "style:column"
+      "parameter_list": "style:column",
+      "exclude_from_translation": true
     },
     {
       "type": "title",
       "value": "@global.besoin_animaux_title",
-      "style_list": "text-align: center;"
+      "style_list": "text-align: center;",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
-      "value": "@data.list_animaux"
+      "value": "@data.list_animaux",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "condition": "@local.animal_totals.hasOwnProperty(@item.anim_label) ",
-      "style_list": "display: flex; width: 100%; box-sizing: border-box; justify-content: space-between; align-items: center; padding: 10px 4px; border-bottom: 1px dashed #E0E0E0; gap: 12px;"
+      "style_list": "display: flex; width: 100%; box-sizing: border-box; justify-content: space-between; align-items: center; padding: 10px 4px; border-bottom: 1px dashed #E0E0E0; gap: 12px;",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@item.anim_title",
-      "style_list": "box-sizing: border-box; text-align: left; font-size: 16px;"
+      "style_list": "box-sizing: border-box; text-align: left; font-size: 16px;",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "String(@local.animal_totals[@item.anim_label])",
-      "style_list": "box-sizing: border-box; text-align: right; font-size: 14px; font-weight: bold;"
+      "style_list": "box-sizing: border-box; text-align: right; font-size: 14px; font-weight: bold;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_data_items",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "son_tourteau_total",
       "value": "@calc(Object.values(@data.alimentation_animaux || {}).filter(f => String(f.upa_code || '') === String(@fields.upa_code) && String(f.year || '') === String(@local.annee_choisie)).reduce((sum, f) => sum + Number(f.quantite_son || 0) + Number(f.quantite_tourteau || 0), 0))",
-      "condition": "@local.annee_choisie"
+      "condition": "@local.annee_choisie",
+      "exclude_from_translation": true
     },
     {
       "name": "besoin_animaux_upa",
       "value": "@calc(Object.values(@data.alimentation_animaux || {}).find(f => String(f.upa_code || '') === String(@fields.upa_code) && String(f.year || '') === String(@local.annee_choisie)) || {})",
-      "condition": "@local.annee_choisie"
+      "condition": "@local.annee_choisie",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.qtite_son_tourteau",
-      "style_list": "text-align:left ; font-size: 16px; "
+      "style_list": "text-align:left ; font-size: 16px; ",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@calc(Math.ceil(@local.son_tourteau_total))",
-      "style_list": "text-align: center; font-size: 14px; font-weight: bold;"
+      "style_list": "text-align: center; font-size: 14px; font-weight: bold;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
-      "value": "@data.list_besoin_anim_upa"
+      "value": "@data.list_besoin_anim_upa",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "style_list": "display: flex; width: 100%; box-sizing: border-box; justify-content: space-between; align-items: center; padding: 10px 4px; border-bottom: 1px dashed #E0E0E0; gap: 12px;"
+      "style_list": "display: flex; width: 100%; box-sizing: border-box; justify-content: space-between; align-items: center; padding: 10px 4px; border-bottom: 1px dashed #E0E0E0; gap: 12px;",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@item.besoin_title",
-      "style_list": "box-sizing: border-box; text-align: left; font-size: 16px;"
+      "style_list": "box-sizing: border-box; text-align: left; font-size: 16px;",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@calc(Math.ceil(@local.besoin_animaux_upa[@item.besoin_label] || 0))",
-      "style_list": "box-sizing: border-box; text-align: right; font-size: 14px; font-weight: bold;"
+      "style_list": "box-sizing: border-box; text-align: right; font-size: 14px; font-weight: bold;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_task_card"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_task_card",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "condition": "!@local.last_upa_entry && @local.annee_choisie",
-      "style_list": "padding: 22px 16px; margin: 10px 12px; background: #fff7ed;text-align: center;"
+      "style_list": "padding: 22px 16px; margin: 10px 12px; background: #fff7ed;text-align: center;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.no_data_text",
-      "style_list": "color: #9a3412; font-weight: 700; font-size: 15px;"
+      "style_list": "color: #9a3412; font-weight: 700; font-size: 15px;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     }
   ]
 }

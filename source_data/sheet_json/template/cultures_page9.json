@@ -5,67 +5,95 @@
   "rows": [
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
       "value": "@data.planif_cultures_primaires",
-      "parameter_list": "filter: @item.name == @fields.culture_label"
+      "parameter_list": "filter: @item.name == @fields.culture_label",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "@item.image",
+      "exclude_from_translation": true,
       "style_list": "width:150px; height:150px; "
     },
     {
       "type": "text",
-      "value": "**@item.text**"
+      "value": "**@item.text**",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
       "type": "title",
-      "value": "@global.cout_prev_engrais_title"
+      "value": "@global.cout_prev_engrais_title",
+      "exclude_from_translation": true
     },
     {
       "type": "title",
-      "value": "@global.cout_prev_intrants"
+      "value": "@global.cout_prev_intrants",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.cout_prev_label"
+      "value": "@global.cout_prev_label",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.cout_herb"
+      "value": "@global.cout_herb",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_9_1",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/cout_herbicide_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/herbicide_cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.cout_prev_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
@@ -73,42 +101,60 @@
       "name": "cout_prevu_herbicide_prelevee",
       "value": "@fields.cout_prevu_herbicide_prelevee",
       "action_list": "changed | set_field : cout_prevu_herbicide_prelevee: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_cout_prevu_herbicide_prelevee",
-      "value": "@calc(!!@fields.cout_prevu_herbicide_prelevee && @fields.cout_prevu_herbicide_prelevee != ' ' && @fields.cout_prevu_herbicide_prelevee >= 0)"
+      "value": "@calc(!!@fields.cout_prevu_herbicide_prelevee && @fields.cout_prevu_herbicide_prelevee != ' ' && @fields.cout_prevu_herbicide_prelevee >= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.valid_cout_prevu_herbicide_prelevee",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.cout_prestation_sarclage"
+      "value": "@global.cout_prestation_sarclage",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_9_2",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/cout_sarclage_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/sarclage_cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.cout_prev_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
@@ -116,42 +162,60 @@
       "name": "cout_prevu_sarclage",
       "value": "@fields.cout_prevu_sarclage",
       "action_list": "changed | set_field : cout_prevu_sarclage: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_cout_prevu_sarclage",
-      "value": "@calc(!!@fields.cout_prevu_sarclage && @fields.cout_prevu_sarclage != ' ' && @fields.cout_prevu_sarclage >= 0)"
+      "value": "@calc(!!@fields.cout_prevu_sarclage && @fields.cout_prevu_sarclage != ' ' && @fields.cout_prevu_sarclage >= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.valid_cout_prevu_sarclage",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.cout_prestation_deherb"
+      "value": "@global.cout_prestation_deherb",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_9_3",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/cout_desherbage_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/desherbage_cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.cout_prev_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
@@ -159,42 +223,60 @@
       "name": "cout_prevu_desherbage",
       "value": "@fields.cout_prevu_desherbage",
       "action_list": "changed | set_field : cout_prevu_desherbage: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_cout_prevu_desherbage",
-      "value": "@calc(!!@fields.cout_prevu_desherbage && @fields.cout_prevu_desherbage != ' ' && @fields.cout_prevu_desherbage >= 0)"
+      "value": "@calc(!!@fields.cout_prevu_desherbage && @fields.cout_prevu_desherbage != ' ' && @fields.cout_prevu_desherbage >= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.valid_cout_prevu_desherbage",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.cout_prestation_herbicide"
+      "value": "@global.cout_prestation_herbicide",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_9_4",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/cout_herbicide_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/herbicide_cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.cout_prev_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
@@ -202,42 +284,60 @@
       "name": "cout_prevu_herbicide",
       "value": "@fields.cout_prevu_herbicide",
       "action_list": "changed | set_field : cout_prevu_herbicide: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_cout_prevu_herbicide",
-      "value": "@calc(!!@fields.cout_prevu_herbicide && @fields.cout_prevu_herbicide != ' ' && @fields.cout_prevu_herbicide >= 0)"
+      "value": "@calc(!!@fields.cout_prevu_herbicide && @fields.cout_prevu_herbicide != ' ' && @fields.cout_prevu_herbicide >= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.valid_cout_prevu_herbicide",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.cout_prestation_buttage"
+      "value": "@global.cout_prestation_buttage",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_9_5",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/cout_buttage_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/buttage_cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.cout_prev_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
@@ -245,42 +345,60 @@
       "name": "cout_prevu_buttage",
       "value": "@fields.cout_prevu_buttage",
       "action_list": "changed | set_field : cout_prevu_buttage: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_cout_prevu_buttage",
-      "value": "@calc(!!@fields.cout_prevu_buttage && @fields.cout_prevu_buttage != ' ' && @fields.cout_prevu_buttage >= 0)"
+      "value": "@calc(!!@fields.cout_prevu_buttage && @fields.cout_prevu_buttage != ' ' && @fields.cout_prevu_buttage >= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.valid_cout_prevu_buttage",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.cout_insecticide"
+      "value": "@global.cout_insecticide",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_9_6",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/cout_insecticide_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/insecticide_cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.cout_prev_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
@@ -288,37 +406,62 @@
       "name": "cout_prevu_insecticide",
       "value": "@fields.cout_prevu_insecticide",
       "action_list": "changed | set_field : cout_prevu_insecticide: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_cout_prevu_insecticide",
-      "value": "@calc(!!@fields.cout_prevu_insecticide && @fields.cout_prevu_insecticide != ' ' && @fields.cout_prevu_insecticide >= 0)"
+      "value": "@calc(!!@fields.cout_prevu_insecticide && @fields.cout_prevu_insecticide != ' ' && @fields.cout_prevu_insecticide >= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.valid_cout_prevu_insecticide",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
       "name": "completed_enabled",
-      "value": "@local.valid_cout_prevu_herbicide_prelevee && @local.valid_cout_prevu_sarclage && @local.valid_cout_prevu_desherbage && @local.valid_cout_prevu_herbicide && @local.valid_cout_prevu_buttage && @local.valid_cout_prevu_insecticide"
+      "value": "@local.valid_cout_prevu_herbicide_prelevee && @local.valid_cout_prevu_sarclage && @local.valid_cout_prevu_desherbage && @local.valid_cout_prevu_herbicide && @local.valid_cout_prevu_buttage && @local.valid_cout_prevu_insecticide",
+      "exclude_from_translation": true
     },
     {
       "name": "couts_totaux_prevus_autres_intrants",
-      "value": "@calc(Number(@fields.cout_prevu_herbicide_prelevee) + Number(@fields.cout_prevu_sarclage) + Number(@fields.cout_prevu_desherbage) + Number(@fields.cout_prevu_herbicide) + Number(@fields.cout_prevu_buttage) + Number(@fields.cout_prevu_insecticide))"
+      "value": "@calc(Number(@fields.cout_prevu_herbicide_prelevee) + Number(@fields.cout_prevu_sarclage) + Number(@fields.cout_prevu_desherbage) + Number(@fields.cout_prevu_herbicide) + Number(@fields.cout_prevu_buttage) + Number(@fields.cout_prevu_insecticide))",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "page_9_btn_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -326,6 +469,7 @@
       "value": "Continuer",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
@@ -335,10 +479,12 @@
       "action_list": "click | set_field: couts_totaux_prevus_autres_intrants : @local.couts_totaux_prevus_autres_intrants;\nclick | set_field: couts_totaux_prevus_autres_intrants_@fields.culture_label : @local.couts_totaux_prevus_autres_intrants;\nclick | set_field: attempt_submit: false;\nclick | emit: completed",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

@@ -5,19 +5,23 @@
   "rows": [
     {
       "name": "v_current_human",
-      "value": "@calc(Number(@field.current_culture_index) + 1)"
+      "value": "@calc(Number(@field.current_culture_index) + 1)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_tot_cult",
-      "value": "@calc((Number(@field.final_cout_entre) || 0) + (Number(@field.final_count_fert) || 0) + (Number(@field.final_count_phyto) || 0) + (Number(@field.final_cout_autre_psemis) || 0))"
+      "value": "@calc((Number(@field.final_cout_entre) || 0) + (Number(@field.final_count_fert) || 0) + (Number(@field.final_count_phyto) || 0) + (Number(@field.final_cout_autre_psemis) || 0))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_tot_fcfa",
-      "value": "@calc(@local.v_tot_cult * 5)"
+      "value": "@calc(@local.v_tot_cult * 5)",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "header",
+      "exclude_from_translation": true,
       "style_list": "background: #00adcc; padding: 15px; border-radius: 0 0 15px 15px; margin-bottom: 20px;"
     },
     {
@@ -26,7 +30,8 @@
       "style_list": "color: white; font-weight: bold; font-size: 14px; text-transform: uppercase;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "title",
@@ -34,11 +39,13 @@
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "width: 100%; display: flex; flex-direction: column; align-items: center; border: 1px solid #FFCC80; border-radius: 12px; background: white; margin-bottom: 10px; overflow: hidden;"
     },
     {
       "type": "image",
       "value": "@calc(['mais','mil','sorgho','coton','arachide','fourrage','fonio','riz','sésame','wouandzou','patate','bissap'].includes((@field.active_culture_name || '').toLowerCase().trim()) ? 'images/' + @field.active_culture_name + '.jpg' : 'images/autre.jpeg')",
+      "exclude_from_translation": true,
       "style_list": "width: 60%; object-fit: contain;"
     },
     {
@@ -47,7 +54,8 @@
       "style_list": "font-weight: bold; font-size: 18px; color: #e3a730; margin-top: 10px; text-align: center;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -62,6 +70,7 @@
     {
       "type": "begin_display_group",
       "name": "bilan_card",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -71,7 +80,8 @@
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -83,12 +93,14 @@
       "name": "obs_grid",
       "value": "@field.obs_type",
       "action_list": "changed | set_field: obs_type : this.value;",
-      "parameter_list": "answer_list: @data.group_observation;\nvariant: flex;\nitem_width: 60px;\ngrid_gap: 8px;"
+      "parameter_list": "answer_list: @data.group_observation;\nvariant: flex;\nitem_width: 60px;\ngrid_gap: 8px;",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "obs_audio",
       "condition": "@field.obs_type == 'par_vocal'",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -102,12 +114,14 @@
       "value": "@global.txt_obs_v"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "obs_photo",
       "condition": "@field.obs_type == 'par_photo'",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -121,12 +135,14 @@
       "value": "@global.txt_obs_p"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "obs_video",
       "condition": "@field.obs_type == 'par_video'",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -140,12 +156,14 @@
       "value": "@global.txt_obs_vi"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "obs_text",
       "condition": "@field.obs_type == 'par_text'",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -164,38 +182,46 @@
       "value": "@field.obs_text",
       "action_list": "changed | set_field: obs_text : this.value;",
       "parameter_list": "multiline: true;",
+      "exclude_from_translation": true,
       "style_list": "font-size: 12px; font-style: italic;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "name": "name",
-      "value": "@calc(@field.selected_cultures_list.split(',')[Number(@field.current_culture_index) + 1])"
+      "value": "@calc(@field.selected_cultures_list.split(',')[Number(@field.current_culture_index) + 1])",
+      "exclude_from_translation": true
     },
     {
       "name": "v_new_total_global",
-      "value": "@calc((Number(@field.grand_total_post_semi) || 0) + Number(@local.v_tot_cult))"
+      "value": "@calc((Number(@field.grand_total_post_semi) || 0) + Number(@local.v_tot_cult))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_current_obs_ok",
-      "value": "@calc(@field.obs_type!== undefined && @field.obs_type!== '' && @field.obs_type!== null)"
+      "value": "@calc(@field.obs_type!== undefined && @field.obs_type!== '' && @field.obs_type!== null)",
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@local.v_current_obs_ok\n\n"
+      "value": "@local.v_current_obs_ok\n\n",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "dg_footer",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -204,6 +230,7 @@
       "action_list": "click | add_data | \n    _list_id: post_semi_summary_list, \n    culture: @field.active_culture_name,\n    superficie_sarclage: @field.superficie_sarclage,\n    cout_sarclage_nonzero: @field.cout_sarclage_nonzero,\n    superficie_desherbage: @field.superficie_desherbage,\n    cout_desherbage_nonzero: @field.cout_desherbage_nonzero,\n    superficie_butee: @field.superficie_butee,\n    cout_buttage_nonzero: @field.cout_buttage_nonzero,\n    quantite_npk: @field.quantite_npk,\n    cout_npk_nonzero: @field.cout_npk_nonzero,\n    quantite_ureeee: @field.quantite_uree,\n    cout_uree_nonzeroee: @field.cout_uree_nonzero,\n    quantite_herbicide: @field.quantite_herbicide,\n    cout_herbicide_nonzero: @field.cout_herbicide_nonzero,\n    quantite_insecticide: @field.quantite_insecticide,\n    cout_insecticide_nonzero: @field.cout_insecticide_nonzero,\n    obs_type: @field.obs_type,\n    total_investi: @local.v_tot_cult;\nclick | set_data | _list_id: post_semi_settings_pages, _index: 1, completed: false;\nclick | set_data | _list_id: post_semi_settings_pages, _index: 2, completed: false;\nclick | set_data | _list_id: post_semi_settings_pages, _index: 3, completed: false;\nclick | set_data | _list_id: post_semi_settings_pages, _index: 4, completed: false;\nclick | set_data | _list_id: post_semi_settings_pages, _index: 5, completed: false;\nclick | set_field: active_culture_name : @local.name;\nclick | set_field: current_culture_index : @calc(Number(@field.current_culture_index) + 1);\nclick | set_field: superficie_sarclage :;\nclick | set_field: cout_sarclage_nonzero :;\nclick | set_field: superficie_desherbage :;\nclick | set_field: cout_desherbage_nonzero :;\nclick | set_field: superficie_butee :;\nclick | set_field: cout_buttage_nonzero :;\nclick | set_field: quantite_npk :;\nclick | set_field: cout_npk_nonzero :;\nclick | set_field: quantite_uree :;\nclick | set_field: cout_uree_nonzero :;\nclick | set_field: quantite_herbicide :;\nclick | set_field: cout_herbicide_nonzero :;\nclick | set_field: quantite_insecticide :;\nclick | set_field: no_autre_cout_postSemi :;\nclick | set_field: nom_autre_cout_postSemi :;\nclick | set_field: autre_cout_postSemi :;\nclick | set_field: final_cout_autre_psemis :;\nclick | set_field: cout_insecticide_nonzero :;\nclick | set_field: obs_type :;\nclick | set_field: grand_total_post_semi : @local.v_new_total_global;\nclick | emit: force_reprocess;",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@calc(Number(@field.current_culture_index) < Number(@field.total_cultures_selected) - 1)",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
@@ -213,10 +240,12 @@
       "action_list": "click | set_field: grand_total_post_semi : @local.v_new_total_global;\nclick | set_field: current_culture_index : 0;\nclick | set_field: active_culture_name : @calc(@field.selected_cultures_list.split(',')[0]);\nclick | emit: completed;\n",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@calc(Number(@field.current_culture_index) >= Number(@field.total_cultures_selected) - 1)",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

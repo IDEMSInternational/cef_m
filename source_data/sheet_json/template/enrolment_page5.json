@@ -5,69 +5,98 @@
   "rows": [
     {
       "type": "title",
-      "value": "@global.localisation_upa"
+      "value": "@global.localisation_upa",
+      "exclude_from_translation": true
     },
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.geo_localisation"
+      "value": "@global.geo_localisation",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_5_1",
       "parameter_list": "variant: button_only;\nsrc: audio/Enrolement/gps_upa_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.geo_localisation_hint",
-      "style_list": "@global.hint_style"
+      "style_list": "@global.hint_style",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/gps_local.jpg",
-      "style_list": "width:100px; height:100px; "
+      "style_list": "width:100px; height:100px; ",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "upa_geopoint",
-      "value": "gps_geolocalisation"
+      "value": "gps_geolocalisation",
+      "exclude_from_translation": true
     },
     {
       "type": "map",
       "name": "upa_geop",
       "parameter_list": "data_list: map_drawing_data;\ncenter_lon: -3.996166;\ncenter_lat: 17.570692;\nzoom: 5;",
-      "exclude_from_translation": "height: 400px "
+      "style_list": "height: 400px ",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "!!@local.upa_geopoint"
+      "value": "!!@local.upa_geopoint",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
-      "style_list": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
       "value": "@global.btn_continue",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -75,10 +104,12 @@
       "action_list": "click | set_field: attempt_submit: false;\nclick | set_field: upa_geopoint: @local.upa_geop;\n\nclick | emit: completed",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

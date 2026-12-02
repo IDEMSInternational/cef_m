@@ -5,23 +5,28 @@
   "rows": [
     {
       "name": "valid_quantite_fumure_organique",
-      "value": "@calc(/^\\d+$/.test(@fields.quantite_fumure_organique) && Number(@fields.quantite_fumure_organique) >= 0)"
+      "value": "@calc(/^\\d+$/.test(@fields.quantite_fumure_organique) && Number(@fields.quantite_fumure_organique) >= 0)",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_type_fumure",
-      "value": "@calc(!!@fields.tas_ordures || !!@fields.fumier_parcs || !!@fields.fumier_fosses || !!@fields.autre_fumier)"
+      "value": "@calc(!!@fields.tas_ordures || !!@fields.fumier_parcs || !!@fields.fumier_fosses || !!@fields.autre_fumier)",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_autre_text",
-      "value": "@calc(!@fields.autre_fumier || (!!@fields.autre_fumier_texte && @fields.autre_fumier_texte.trim() !== ''))"
+      "value": "@calc(!@fields.autre_fumier || (!!@fields.autre_fumier_texte && @fields.autre_fumier_texte.trim() !== ''))",
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@calc(!!@fields.quantite_fumure_organique && @local.valid_quantite_fumure_organique && (Number(@fields.quantite_fumure_organique) === 0 || (Number(@fields.quantite_fumure_organique) > 0 && @local.valid_type_fumure && @local.valid_autre_text)))"
+      "value": "@calc(!!@fields.quantite_fumure_organique && @local.valid_quantite_fumure_organique && (Number(@fields.quantite_fumure_organique) === 0 || (Number(@fields.quantite_fumure_organique) > 0 && @local.valid_type_fumure && @local.valid_autre_text)))",
+      "exclude_from_translation": true
     },
     {
       "name": "type_fumure_selected",
-      "value": "@calc([@fields.tas_ordures ? 'tas_ordures' : null, @fields.fumier_parcs ? 'fumier_parcs' : null, @fields.fumier_fosses ? 'fumier_fosses' : null, @fields.autre_fumier ? @fields.autre_fumier_texte : null].filter(Boolean).join(','))"
+      "value": "@calc([@fields.tas_ordures ? 'tas_ordures' : null, @fields.fumier_parcs ? 'fumier_parcs' : null, @fields.fumier_fosses ? 'fumier_fosses' : null, @fields.autre_fumier ? @fields.autre_fumier_texte : null].filter(Boolean).join(','))",
+      "exclude_from_translation": true
     },
     {
       "type": "title ",
@@ -29,7 +34,8 @@
     },
     {
       "type": "begin_display_group",
-      "style_list": "display: block; width: 100%; margin-top: 10px; padding: 10px;"
+      "style_list": "display: block; width: 100%; margin-top: 10px; padding: 10px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -40,7 +46,8 @@
       "type": "audio",
       "name": "audio_12_1",
       "parameter_list": "variant: button_only;\nsrc: audio/Superficie/qte_fo_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -48,19 +55,23 @@
       "style_list": "color: #718096; font-size: 12px; margin-top: 2px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "style_list": "display: flex; align-items: center; grid_gap: 15px; margin-top: 10px;"
+      "style_list": "display: flex; align-items: center; grid_gap: 15px; margin-top: 10px;",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/charrette.jpg",
-      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
+      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
@@ -75,20 +86,19 @@
       "name": "valid_quantite_fumure_organique",
       "value": "@global.warning_message",
       "condition": "!@fields.quantite_fumure_organique",
-      "exclude_from_translation": true,
       "style_list": "color: red; font-size: 13px;"
     },
     {
       "type": "text",
       "value": "@global.message_positifValue",
       "condition": "!@fields.attempt_submit_p12 && !!@fields.quantite_fumure_organique && !@local.valid_quantite_fumure_organique",
-      "exclude_from_translation": true,
       "style_list": "color: red; font-size: 13px;"
     },
     {
       "type": "begin_display_group",
       "condition": "@fields.quantite_fumure_organique > 0",
-      "style_list": "display: block; width: 100%; margin-top: 25px; border-top: 1px dashed #cbd5e0; padding-top: 15px;"
+      "style_list": "display: block; width: 100%; margin-top: 25px; border-top: 1px dashed #cbd5e0; padding-top: 15px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -99,19 +109,23 @@
       "type": "audio",
       "name": "audio_12_2",
       "parameter_list": "variant: button_only;\nsrc: audio/Superficie/type_fo_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
       "value": "@data.type_fumure",
-      "condition": "@fields.quantite_fumure_organique > 0"
+      "condition": "@fields.quantite_fumure_organique > 0",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "condition": "@fields.quantite_fumure_organique > 0"
+      "condition": "@fields.quantite_fumure_organique > 0",
+      "exclude_from_translation": true
     },
     {
       "type": "simple_checkbox",
@@ -119,14 +133,16 @@
       "value": "@fields.@item.name",
       "action_list": "changed | set_field: @item.name: !@fields.@item.name;",
       "parameter_list": "align: left; label_text: @item.text;\n",
-      "exclude_from_translation": true,
-      "style_list": "margin-bottom: 10px;"
+      "style_list": "margin-bottom: 10px;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -136,7 +152,8 @@
     },
     {
       "type": "begin_display_group",
-      "condition": "@fields.autre_fumier == true && Number(@fields.quantite_fumure_organique) > 0"
+      "condition": "@fields.autre_fumier == true && Number(@fields.quantite_fumure_organique) > 0",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -147,10 +164,12 @@
       "type": "audio",
       "name": "audio_12_2",
       "parameter_list": "variant: button_only;\nsrc: audio/Superficie/autre_fo_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
@@ -159,7 +178,7 @@
       "action_list": "changed | set_field: autre_fumier_texte: this.value;",
       "parameter_list": "max_length: 30;",
       "condition": "@fields.autre_fumier == true && Number(@fields.quantite_fumure_organique) > 0",
-      "exclude_from_translation_1": true
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -172,13 +191,15 @@
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
-      "exclude_from_translation": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "name": "page12_button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -186,10 +207,12 @@
       "value": "Continuer",
       "action_list": "click | set_field: @calc('quantite_fumure_organique_parcelle_N' + @fields.num_parcelle) : @fields.quantite_fumure_organique;\n        click | set_field: @calc('type_fumure_selected_parcelle_N' + @fields.num_parcelle) : @local.type_fumure_selected;\n        click | set_field: @calc('autre_fumier_texte_parcelle_N' + @fields.num_parcelle) : @fields.autre_fumier_texte;\n        click | set_field: attempt_submit_p12: false;\n        click | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

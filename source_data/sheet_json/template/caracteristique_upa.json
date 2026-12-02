@@ -5,87 +5,122 @@
   "rows": [
     {
       "type": "begin_template",
-      "value": "evaluation_page_entete"
+      "value": "evaluation_page_entete",
+      "exclude_from_translation": true
     },
     {
       "name": "page_id",
-      "value": "caracteristique_upa"
+      "value": "caracteristique_upa",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_template"
+      "type": "end_template",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.choix_annee_text"
+      "value": "@global.choix_annee_text",
+      "exclude_from_translation": true
     },
     {
       "type": "date_time_picker",
       "value": "@fields.date_choisie",
       "action_list": "changed | set_field: date_choisie: this.value;\n\n",
-      "parameter_list": "type: year;\nmin: 2023; max: @calc(now());"
+      "parameter_list": "type: year;\nmin: 2023; max: @calc(now());",
+      "exclude_from_translation": true
     },
     {
       "name": "annee_choisie",
       "value": "@calc(String(@fields.date_choisie || '').substring(0,4))",
-      "condition": "@calc(!!@fields.date_choisie)"
+      "condition": "@calc(!!@fields.date_choisie)",
+      "exclude_from_translation": true
     },
     {
       "name": "last_upa_entry",
       "value": "@calc(Object.values(@data.upa_detail).filter(item => item.upa_code == @fields.upa_code && item.year == @local.annee_choisie).slice(-1)[0])",
-      "condition": "@local.annee_choisie"
+      "condition": "@local.annee_choisie",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_task_card",
       "condition": "!!@local.annee_choisie && @calc(@local.last_upa_entry && Object.keys(@local.last_upa_entry || {}).length > 0)",
-      "style_list": "padding-bottom: 100px;"
+      "style_list": "padding-bottom: 100px;",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style:column",
-      "condition": "!!@local.annee_choisie && @calc(@local.last_upa_entry && Object.keys(@local.last_upa_entry || {}).length > 0)"
+      "condition": "!!@local.annee_choisie && @calc(@local.last_upa_entry && Object.keys(@local.last_upa_entry || {}).length > 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
-      "value": "@data.liste_caract_upa"
+      "value": "@data.liste_caract_upa",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "style_list": "display: flex; width: 100%; box-sizing: border-box; justify-content: space-between; align-items: center; padding: 10px 4px; gap: 12px;"
+      "style_list": "display: flex; width: 100%; box-sizing: border-box; justify-content: space-between; align-items: center; padding: 10px 4px; gap: 12px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@item.caract_title",
-      "style_list": "box-sizing: border-box; text-align: left; font-size: 16px;"
+      "style_list": "box-sizing: border-box; text-align: left; font-size: 16px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "String(@local.last_upa_entry[@item.caract_label])",
-      "style_list": "box-sizing: border-box; text-align: right; font-size: 14px; font-weight: bold;"
+      "style_list": "box-sizing: border-box; text-align: right; font-size: 14px; font-weight: bold;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_task_card"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_task_card",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "condition": "!@local.last_upa_entry && @local.annee_choisie",
-      "style_list": "padding: 22px 16px; margin: 10px 12px; background: #fff7ed;text-align: center;"
+      "style_list": "padding: 22px 16px; margin: 10px 12px; background: #fff7ed;text-align: center;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.no_data_text",
-      "style_list": "color: #9a3412; font-weight: 700; font-size: 15px;"
+      "style_list": "color: #9a3412; font-weight: 700; font-size: 15px;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }
