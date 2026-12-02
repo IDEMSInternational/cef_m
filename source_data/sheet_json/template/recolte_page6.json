@@ -5,11 +5,13 @@
   "rows": [
     {
       "name": "v_current_human",
-      "value": "@calc(Number(@field.current_culture_index) + 1)"
+      "value": "@calc(Number(@field.current_culture_index) + 1)",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "header",
+      "exclude_from_translation": true,
       "style_list": "background: #00adcc; padding: 15px; border-radius: 0 0 15px 15px; margin-bottom: 20px;"
     },
     {
@@ -18,7 +20,8 @@
       "style_list": "color: white; font-weight: bold; font-size: 14px; text-transform: uppercase;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "title",
@@ -33,11 +36,13 @@
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "width: 100%; display: flex; flex-direction: column; align-items: center; border: 1px solid #FFCC80; border-radius: 12px; background: white; margin-bottom: 10px; overflow: hidden;"
     },
     {
       "type": "image",
       "value": "@calc(['mais','mil','sorgho','coton','arachide','fourrage','fonio','riz','sésame','wouandzou','patate','bissap'].includes((@field.active_culture_name || '').toLowerCase().trim()) ? 'images/' + @field.active_culture_name + '.jpg' : 'images/autre.jpeg')",
+      "exclude_from_translation": true,
       "style_list": "width: 100px; height: 100px;"
     },
     {
@@ -46,20 +51,18 @@
       "style_list": "font-weight: bold; font-size: 18px; color: #e3a730; margin-top: 10px; text-align: center;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "name": "v_total_recolte_culture",
-      "value": "@calc((Number(@field.final_cout_recolte) || 0) + (Number(@field.final_cout_battage) || 0) + (Number(@field.final_cout_autre_recolte) || 0))"
+      "value": "@calc((Number(@field.final_cout_recolte) || 0) + (Number(@field.final_cout_battage) || 0) + (Number(@field.final_cout_autre_recolte) || 0))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_total_recolte_culture_fcfa",
-      "value": "@calc(@local.v_total_recolte_culture * 5)"
-    },
-    {
-      "type": "text",
-      "value": "Bilan Récolte : @field.active_culture_name",
-      "style_list": "color: black; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;"
+      "value": "@calc(@local.v_total_recolte_culture * 5)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -76,12 +79,14 @@
       "name": "canal_observation",
       "value": "@field.canal_observation",
       "action_list": "changed | set_field: canal_observation : this.value;",
-      "parameter_list": "answer_list: @data.group_observation;\nvariant: flex;\nitem_width: 60px;\ngrid_gap: 8px;"
+      "parameter_list": "answer_list: @data.group_observation;\nvariant: flex;\nitem_width: 60px;\ngrid_gap: 8px;",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "obs_audio",
       "condition": "@field.canal_observation == 'par_vocal'",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -95,15 +100,18 @@
       "value": "@global.txt_obs_v"
     },
     {
-      "action_list": "changed | set_field: @calc('obs_audio_' + @item.name) : this.value;"
+      "action_list": "changed | set_field: @calc('obs_audio_' + @item.name) : this.value;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "obs_photo",
       "condition": "@field.canal_observation == 'par_photo'",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -117,15 +125,18 @@
       "value": "@global.txt_obs_p"
     },
     {
-      "action_list": "changed | set_field: @calc('obs_photo_' + @item.name) : this.value;"
+      "action_list": "changed | set_field: @calc('obs_photo_' + @item.name) : this.value;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "obs_video",
       "condition": "@field.canal_observation == 'par_video'",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -139,12 +150,14 @@
       "value": "@global.txt_obs_vi"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "obs_text",
       "condition": "@field.canal_observation == 'par_text'",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -160,34 +173,41 @@
     {
       "type": "text_area",
       "parameter_list": "multiline: true;",
+      "exclude_from_translation": true,
       "style_list": "font-size: 12px; font-style: italic;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "name": "v_page7_valid",
-      "value": "@calc(@field.canal_observation !== undefined && @field.canal_observation !== '' && @field.canal_observation !== null)"
+      "value": "@calc(@field.canal_observation !== undefined && @field.canal_observation !== '' && @field.canal_observation !== null)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_new_idx",
-      "value": "@calc(Number(@field.current_culture_index) + 1)"
+      "value": "@calc(Number(@field.current_culture_index) + 1)",
+      "exclude_from_translation": true
     },
     {
       "name": "v_new_total",
-      "value": "@calc((Number(@field.grand_total_recolte) || 0) + Number(@local.v_total_recolte_culture))"
+      "value": "@calc((Number(@field.grand_total_recolte) || 0) + Number(@local.v_total_recolte_culture))",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "dg_footer",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -196,6 +216,7 @@
       "action_list": "click | add_data | _list_id: recolte_summary_list, \nculture: @field.active_culture_name,\nsuperficie_recolte_prestation:@field.superficie_recolte_prestation,\ncout_recolte: @field.final_cout_recolte, \nproduction_kg: @field.production, \ncout_battage: @field.final_cout_battage, \nresidus_charretee: @field.production_residu_culture, \nfanes_botte: @field.nombre_botte, \nobservation_canal: @field.canal_observation, \ncout_total_culture: @local.v_total_recolte_culture;\n\nclick | set_field: grand_total_recolte : @local.v_new_total;\nclick | set_data | _list_id: recolte_settings_pages, _index: 1, completed: false;\nclick | set_data | _list_id: recolte_settings_pages, _index: 2, completed: false;\nclick | set_data | _list_id: recolte_settings_pages, _index: 3, completed: false;\nclick | set_data | _list_id: recolte_settings_pages, _index: 4, completed: false;\nclick | set_data | _list_id: recolte_settings_pages, _index: 5, completed: false;\n\nclick | set_field:superficie_recolte_prestation :;\nclick | set_field:cout_total_prestation_recolte_nonzero:;\nclick | set_field:cout_total_prestation_recolte_zero:;\nclick | set_field: cout_recolte_val :;\nclick | set_field: production :;\nclick | set_field: cout_total_battage_nonzero :;\nclick | set_field: production_residu_culture :;\nclick | set_field: nombre_botte :;\nclick | set_field: canal_observation :;\nclick | set_field: obs_text_recolte :;\nclick | set_field: no_autre_cout_recolte :;\nclick | set_field: nom_autre_cout_recolte :;\nclick | set_field: autre_cout_recolte :;\nclick | set_field: final_cout_autre_recolte :;\nclick | set_field: current_culture_index : @local.v_new_idx;\nclick | set_field: active_culture_name : @calc(@field.selected_cultures_list.split(',')[@local.v_new_idx]);\n\nclick | emit: force_reprocess;\n",
       "parameter_list": "style: navigation;\ndisabled: !@local.v_page7_valid;",
       "condition": "@calc(Number(@field.current_culture_index) < Number(@field.total_cultures_selected) - 1)",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
@@ -205,6 +226,7 @@
       "action_list": "click | set_field: total_recolte_culture : @local.v_total_recolte_culture;\nclick | set_field: grand_total_recolte : @local.v_new_total;\nclick | set_field: current_culture_index : 0;\nclick | set_field: active_culture_name : @calc(@field.selected_cultures_list.split(',')[0]);\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.v_page7_valid;",
       "condition": "@calc(Number(@field.current_culture_index) >= Number(@field.total_cultures_selected) - 1)",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {

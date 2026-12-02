@@ -8,7 +8,8 @@
       "value": "@global.title_page14"
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -17,15 +18,18 @@
     {
       "type": "audio",
       "name": "audio_19",
-      "parameter_list": "variant: button_only;\nsrc: audio/Superficie/sup_estim_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n"
+      "parameter_list": "variant: button_only;\nsrc: audio/Superficie/sup_estim_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/sup_cult.jpg",
-      "style_list": "width: 80%; object-fit: contain;\n\n\n"
+      "style_list": "width: 80%; object-fit: contain;\n\n\n",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -55,7 +59,6 @@
       "type": "text",
       "value": "@global.validite_nombre",
       "condition": "!@local.valid_superficie_parcelle",
-      "exclude_from_translation": true,
       "style_list": "color: #FF0000;\nfont-size: 14px"
     },
     {
@@ -67,13 +70,15 @@
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
-      "exclude_from_translation": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "name": "page14_button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -81,10 +86,12 @@
       "value": "Continuer",
       "action_list": "click | set_field: @calc('superficie_parcelle_N' + @fields.num_parcelle) : @fields.superficie_parcelle;\nclick | set_field: sum_total: @fields.sum_total + @local.superficie_parcelle;\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "action_list": "data_changed | set_local : hp_unlocked_ids : @items.map(item => item.type)"

@@ -4,130 +4,189 @@
   "status": "released",
   "rows": [
     {
+      "exclude_from_translation": true
+    },
+    {
       "type": "begin_template",
-      "value": "evaluation_page_entete"
+      "value": "evaluation_page_entete",
+      "exclude_from_translation": true
     },
     {
       "name": "page_id",
-      "value": "superficie"
+      "value": "superficie",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_template"
+      "type": "end_template",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.choix_annee_text"
+      "value": "@global.choix_annee_text",
+      "exclude_from_translation": true
     },
     {
       "type": "date_time_picker",
       "value": "@fields.date_choisie",
       "action_list": "changed | set_field: date_choisie: this.value;\n",
-      "parameter_list": "type: year;\nmin: 2023; \nmax: @calc(now());"
+      "parameter_list": "type: year;\nmin: 2023; \nmax: @calc(now());",
+      "exclude_from_translation": true
     },
     {
       "name": "annee_choisie",
       "value": "@calc(String(@fields.date_choisie || '').substring(0,4))",
-      "condition": "@fields.date_choisie"
+      "condition": "@fields.date_choisie",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "superficie_tot_upa",
       "value": "@calc(Object.values(@data.champs).filter(item => item.upa_code == @fields.upa_code && item.year == @local.annee_choisie).reduce((sum, item) => sum + Number(item.superficie_total), 0))",
-      "condition": "@local.annee_choisie"
+      "condition": "@local.annee_choisie",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: tool_3;",
-      "condition": "@local.annee_choisie && @local.superficie_tot_upa != 0"
+      "condition": "@local.annee_choisie && @local.superficie_tot_upa != 0",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.superf_total",
-      "style_list": "text-align: center; font-weight: bold;"
+      "style_list": "text-align: center; font-weight: bold;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@local.superficie_tot_upa ha",
-      "style_list": "text-align: center; font-weight: bold;"
+      "style_list": "text-align: center; font-weight: bold;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "crop_totals",
-      "value": "@calc(Object.values(@data.parcelles_champs || {}).filter(p => String(p.upa_code) === String(@fields.upa_code) && String(p.year) === String(@local.annee_choisie)).reduce((acc, p) => { acc[p.crop_id] = (acc[p.crop_id] || 0) + Number(p.superficie_measuree || 0); return acc; }, {}))"
+      "value": "@calc(Object.values(@data.parcelles_champs || {}).filter(p => String(p.upa_code) === String(@fields.upa_code) && String(p.year) === String(@local.annee_choisie)).reduce((acc, p) => { acc[p.crop_id] = (acc[p.crop_id] || 0) + Number(p.superficie_measuree || 0); return acc; }, {}))",
+      "exclude_from_translation": true
     },
     {
       "name": "crop_list",
-      "value": "@calc(Object.keys(@local.crop_totals || {}))"
+      "value": "@calc(Object.keys(@local.crop_totals || {}))",
+      "exclude_from_translation": true
     },
     {
       "name": "condition_affiche",
-      "value": "@calc(@local.crop_list.length > 0 && !!@local.annee_choisie)"
+      "value": "@calc(@local.crop_list.length > 0 && !!@local.annee_choisie)",
+      "exclude_from_translation": true
     },
     {
       "name": "liste_sup",
       "value": "@calc(@local.crop_list.reduce((text, crop, i, arr) => text + crop + ': ' + Number(@local.crop_totals[crop]).toFixed(2) + ' ha' + (i < arr.length - 1 ? '<br>' : ''), ''))",
-      "condition": "@local.condition_affiche"
+      "condition": "@local.condition_affiche",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
-      "value": "@data.cultures"
+      "value": "@data.cultures",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "condition": "@local.annee_choisie && @local.crop_list.length > 0",
-      "style_list": "width:100%; box-sizing:border-box; padding: 10px 10px;"
+      "style_list": "width:100%; box-sizing:border-box; padding: 10px 10px;",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: white_box;",
-      "condition": "@calc(@local.crop_totals.hasOwnProperty(@item.id))"
+      "condition": "@calc(@local.crop_totals.hasOwnProperty(@item.id))",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "@item.image",
-      "style_list": "width:60px; height:60px;"
+      "style_list": "width:60px; height:60px;",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@item.title",
       "parameter_list": "style: primary;",
-      "style_list": "font-weight:bold; font-size:15px; margin: 1px;"
+      "style_list": "font-weight:bold; font-size:15px; margin: 1px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@calc(Number(@local.crop_totals[@item.id] || 0).toFixed(2) + ' ha')",
       "parameter_list": "text_align: left;",
-      "style_list": "font-weight:bold; font-size:15px; "
+      "style_list": "font-weight:bold; font-size:15px; ",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_data_items",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "condition": "@local.annee_choisie && @local.superficie_tot_upa == 0",
-      "style_list": "padding: 22px 16px; margin: 10px 12px; background: #fff7ed;text-align: center;"
+      "style_list": "padding: 22px 16px; margin: 10px 12px; background: #fff7ed;text-align: center;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "no_data",
       "value": "@global.no_data_text",
-      "style_list": "color: #9a3412; font-weight: 700; font-size: 15px;"
+      "style_list": "color: #9a3412; font-weight: 700; font-size: 15px;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

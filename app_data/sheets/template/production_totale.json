@@ -16,6 +16,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "selected_year",
       "_dynamicFields": {
@@ -49,6 +50,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "has_recoltes",
       "_dynamicFields": {
@@ -100,6 +102,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "choix_annee",
       "_dynamicFields": {
@@ -133,6 +136,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "aff_data",
       "_dynamicFields": {
@@ -163,6 +167,7 @@
     {
       "type": "template",
       "value": "evaluation_page_entete",
+      "exclude_from_translation": true,
       "rows": [
         {
           "name": "page_id",
@@ -170,6 +175,7 @@
           "_translations": {
             "value": {}
           },
+          "exclude_from_translation": true,
           "type": "set_variable",
           "_nested_name": "evaluation_page_entete.page_id"
         }
@@ -203,6 +209,7 @@
     },
     {
       "type": "display_group",
+      "exclude_from_translation": true,
       "style_list": [
         "display: flex",
         "align-items: center",
@@ -234,6 +241,7 @@
             "min": "2023",
             "max": "@calc(now())"
           },
+          "exclude_from_translation": true,
           "style_list": [
             "flex: 1",
             "max-width: 300px"
@@ -275,6 +283,7 @@
     {
       "type": "display_group",
       "condition": "@local.aff_data",
+      "exclude_from_translation": true,
       "style_list": [
         "width: 100%",
         "padding: 0 12px"
@@ -286,6 +295,7 @@
           "parameter_list": {
             "filter": "String(@item.upa_code || '') === String(@fields.upa_code) && String(@item.year || '') === String(@local.selected_year) && Number(@item.production_kg || 0) > 0"
           },
+          "exclude_from_translation": true,
           "style_list": [
             "display: grid",
             "grid-template-columns: repeat(2, 1fr)",
@@ -296,6 +306,7 @@
           "rows": [
             {
               "type": "display_group",
+              "exclude_from_translation": true,
               "style_list": [
                 "display: flex",
                 "flex-direction: column",
@@ -311,6 +322,7 @@
                   "_translations": {
                     "value": {}
                   },
+                  "exclude_from_translation": true,
                   "style_list": [
                     "width: 54px",
                     "height: 54px",
@@ -364,6 +376,7 @@
                 },
                 {
                   "type": "display_group",
+                  "exclude_from_translation": true,
                   "style_list": [
                     "display: flex",
                     "flex-direction: column",
@@ -418,6 +431,7 @@
                       "_translations": {
                         "value": {}
                       },
+                      "exclude_from_translation": true,
                       "style_list": [
                         "font-weight: bold",
                         "font-size: 16px",
@@ -598,6 +612,7 @@
     {
       "type": "display_group",
       "condition": "!@local.has_recoltes && @local.aff_data",
+      "exclude_from_translation": true,
       "style_list": [
         "padding: 22px 16px",
         "margin: 10px 12px",
@@ -665,6 +680,7 @@
     {
       "type": "display_group",
       "condition": "@local.choix_annee",
+      "exclude_from_translation": true,
       "style_list": [
         "padding: 22px 16px",
         "margin: 10px 12px",

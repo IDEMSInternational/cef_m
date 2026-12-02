@@ -6,6 +6,7 @@
     {
       "type": "display_group",
       "name": "cult_sec",
+      "exclude_from_translation": true,
       "style_list": [
         "display: flex",
         "flex-direction: row",
@@ -96,6 +97,7 @@
     {
       "type": "data_items",
       "value": "@data.cultures_secondaires",
+      "exclude_from_translation": true,
       "style_list": [
         "display: flex",
         "flex-wrap: wrap",
@@ -107,6 +109,7 @@
         {
           "type": "display_group",
           "name": "card_culture_sec",
+          "exclude_from_translation": true,
           "style_list": [
             "width: 100%",
             "display: flex",
@@ -125,6 +128,7 @@
               "_translations": {
                 "value": {}
               },
+              "exclude_from_translation": true,
               "style_list": [
                 "width: 60%",
                 "object-fit: contain"
@@ -153,6 +157,7 @@
               "_translations": {
                 "value": {}
               },
+              "exclude_from_translation": true,
               "type": "set_variable",
               "_nested_name": "data_items_5.card_culture_sec.v_key1",
               "_dynamicFields": {
@@ -202,6 +207,7 @@
                 "label_text": "@item.text",
                 "reverse": "true"
               },
+              "exclude_from_translation": true,
               "style_list": [
                 "margin-bottom: 10px"
               ],
@@ -291,11 +297,18 @@
       }
     },
     {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_7",
+      "_nested_name": "set_variable_7"
+    },
+    {
       "name": "v_forbidden",
       "value": "@calc(['fonio','riz','sésame','wouandzou','patate','bissap','mais','mil','sorgho','coton','arachide','fourrage', (@field.autre_culture_primaire_1 || '').toLowerCase().trim(), (@field.autre_culture_primaire_2 || '').toLowerCase().trim()].filter(v=>!!v))",
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "v_forbidden",
       "_dynamicFields": {
@@ -336,6 +349,7 @@
       "type": "display_group",
       "name": "autre_sec_1",
       "condition": "@field.sec_autre_1",
+      "exclude_from_translation": true,
       "style_list": [
         "display: block",
         "width:100%",
@@ -345,6 +359,7 @@
       "rows": [
         {
           "type": "display_group",
+          "exclude_from_translation": true,
           "rows": [
             {
               "type": "text",
@@ -428,6 +443,7 @@
           "_translations": {
             "value": {}
           },
+          "exclude_from_translation": true,
           "style_list": [
             "width: 40%",
             "object-fit: contain"
@@ -453,6 +469,7 @@
               "_raw": "changed | set_field: secondary_crop_1 : this.value"
             }
           ],
+          "exclude_from_translation": true,
           "_nested_name": "autre_sec_1.secondary_crop_1",
           "_dynamicFields": {
             "value": [
@@ -570,6 +587,7 @@
       "type": "display_group",
       "name": "autre_sec_2",
       "condition": "@calc(@field.sec_autre_2 && !!@field.secondary_crop_1 && !@local.v_forbidden.includes(@field.secondary_crop_1.toLowerCase().trim()))",
+      "exclude_from_translation": true,
       "style_list": [
         "display: block",
         "width:100%",
@@ -579,6 +597,7 @@
       "rows": [
         {
           "type": "display_group",
+          "exclude_from_translation": true,
           "rows": [
             {
               "type": "text",
@@ -663,6 +682,7 @@
           "_translations": {
             "value": {}
           },
+          "exclude_from_translation": true,
           "style_list": [
             "width: 40%",
             "object-fit: contain"
@@ -688,6 +708,7 @@
               "_raw": "changed | set_field: secondary_crop_2 : this.value"
             }
           ],
+          "exclude_from_translation": true,
           "_nested_name": "autre_sec_2.secondary_crop_2",
           "_dynamicFields": {
             "value": [
@@ -859,6 +880,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "v_list_prim",
       "_dynamicFields": {
@@ -973,6 +995,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "v_list_sec",
       "_dynamicFields": {
@@ -1087,6 +1110,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "v_final_list",
       "_dynamicFields": {
@@ -1129,6 +1153,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "v_total_count",
       "_dynamicFields": {
@@ -1171,6 +1196,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "v_sec_valid",
       "_dynamicFields": {
@@ -1279,6 +1305,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "completed_enabled",
       "_dynamicFields": {
@@ -1303,6 +1330,7 @@
       "parameter_list": {
         "sticky": "bottom"
       },
+      "exclude_from_translation": true,
       "style_list": [
         "padding: 12px 24px"
       ],
@@ -1324,6 +1352,7 @@
             "icon_src": "arrow-back",
             "variant": "no-background"
           },
+          "exclude_from_translation": true,
           "_nested_name": "dg_footer.button_back"
         },
         {
@@ -1379,6 +1408,7 @@
               "_raw": "click | emit: completed"
             }
           ],
+          "exclude_from_translation": true,
           "style_list": [
             "flex: 1"
           ],

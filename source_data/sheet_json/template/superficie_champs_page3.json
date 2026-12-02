@@ -8,7 +8,8 @@
       "value": "@global.title_page3"
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -18,22 +19,26 @@
       "type": "audio",
       "name": "audio_5_1",
       "parameter_list": "variant: button_only;\nsrc: audio/Superficie/fertilite_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/fertilite.jpg",
-      "style_list": "width: 80%; object-fit: contain;\n"
+      "style_list": "width: 80%; object-fit: contain;\n",
+      "exclude_from_translation": true
     },
     {
       "type": "radio_button_grid",
       "name": "fertilite_sol",
       "value": "@fields.fertilite_sol",
       "action_list": "changed | set_field : fertilite_sol: this.value;",
-      "parameter_list": "answer_list: @data.fertilite_sol; \nstyle: secondary;\nitem_width: 60px;\ngrid_gap: 8px;"
+      "parameter_list": "answer_list: @data.fertilite_sol; \nstyle: secondary;\nitem_width: 60px;\ngrid_gap: 8px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -45,19 +50,21 @@
     {
       "name": "completed_enabled",
       "value": "@local.fertilite_sol ",
-      "style_list": true
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
-      "style_list": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "name": "page5_button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -65,7 +72,8 @@
       "value": "Continuer",
       "action_list": "click | set_field: @calc('fertilite_sol_parcelle_N' + @fields.num_parcelle) : @fields.fertilite_sol;\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
       "type": "end_display_group"

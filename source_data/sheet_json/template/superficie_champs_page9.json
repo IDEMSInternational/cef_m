@@ -5,15 +5,18 @@
   "rows": [
     {
       "name": "valid_nbre_arbre",
-      "value": "@calc(/^\\d+$/.test(@fields.nombre_arbre) && Number(@fields.nombre_arbre) >= 0)"
+      "value": "@calc(/^\\d+$/.test(@fields.nombre_arbre) && Number(@fields.nombre_arbre) >= 0)",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_nom_arbre",
-      "value": "@calc(Number(@fields.nombre_arbre) === 0 || (Number(@fields.nombre_arbre) > 0 && !!@fields.nom_arbre && @fields.nom_arbre.trim() !== ''))"
+      "value": "@calc(Number(@fields.nombre_arbre) === 0 || (Number(@fields.nombre_arbre) > 0 && !!@fields.nom_arbre && @fields.nom_arbre.trim() !== ''))",
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@calc(!!@fields.nombre_arbre && @local.valid_nbre_arbre && @local.valid_nom_arbre)"
+      "value": "@calc(!!@fields.nombre_arbre && @local.valid_nbre_arbre && @local.valid_nom_arbre)",
+      "exclude_from_translation": true
     },
     {
       "type": "title",
@@ -22,24 +25,30 @@
     {
       "type": "begin_data_items",
       "value": "@data.cult_princip",
-      "parameter_list": "filter: @item.name == @fields.cult_princip"
+      "parameter_list": "filter: @item.name == @fields.cult_princip",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "@item.image",
-      "style_list": "width: 80%; object-fit: contain;\n"
+      "style_list": "width: 80%; object-fit: contain;\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -50,22 +59,27 @@
       "type": "audio",
       "name": "audio_10_1",
       "parameter_list": "variant: button_only;\nsrc: audio/Superficie/nbre_arbre_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "style_list": "display: flex; align-items: center; grid_gap: 15px; margin-top: 10px;"
+      "style_list": "display: flex; align-items: center; grid_gap: 15px; margin-top: 10px;",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/arbre.jpg",
-      "style_list": "width:90px; height:90px; "
+      "style_list": "width:90px; height:90px; ",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
@@ -98,53 +112,57 @@
       "type": "text",
       "value": "@global.validite_nombre",
       "condition": "!@local.valid_nombre_arbre",
-      "exclude_from_translation": true,
       "style_list": "color: #FF0000;\nfont-size: 14px"
     },
     {
       "type": "begin_display_group",
       "condition": "@fields.nombre_arbre > 0",
-      "style_list": "display: block; width: 100%; margin-top: 15px; padding: 12px;"
+      "style_list": "display: block; width: 100%; margin-top: 15px; padding: 12px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "Ecrivez le(s) nom(s) des arbres se trouvant dans la parcelle N⁰@fields.num_parcelle",
+      "value": "@global.note_nom_arbre",
       "style_list": "color: #1e3656; font-weight: bold;"
     },
     {
       "type": "audio",
       "name": "audio_10_2",
       "parameter_list": "variant: button_only;\nsrc: audio/Superficie/nom_arbre_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
       "name": "nom_arbre",
       "value": "@fields.nom_arbre",
       "action_list": "changed | set_field: nom_arbre : this.value;",
-      "condition": "@fields.nombre_arbre > 0"
+      "condition": "@fields.nombre_arbre > 0",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.warning_arbre",
       "condition": "@fields.attempt_submit_p10 && @fields.nombre_arbre > 0 && !@fields.nom_arbre",
-      "exclude_from_translation": true,
       "style_list": "color: red; font-size: 13px;"
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
-      "exclude_from_translation": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "name": "page10_button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -152,10 +170,12 @@
       "value": "Continuer",
       "action_list": "click | set_field: @calc('nombre_arbre_parcelle_N' + @fields.num_parcelle) : @fields.nombre_arbre;\n        click | set_field: @calc('nom_arbre_parcelle_N' + @fields.num_parcelle) : @fields.nom_arbre;\n        click | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

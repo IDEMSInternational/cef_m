@@ -5,305 +5,397 @@
   "rows": [
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
     },
     {
       "type": "title",
       "name": "depense_education",
-      "value": "@global.depense_education"
+      "value": "@global.depense_education",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
       "value": "@data.niveau_scolaire",
-      "parameter_list": "filter: @item.name == @fields.current_niveau_scolaire"
+      "parameter_list": "filter: @item.name == @fields.current_niveau_scolaire",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "@item.image",
-      "style_list": "width:150px; height:150px; "
+      "style_list": "width:150px; height:150px; ",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "**@item.text**"
+      "value": "**@item.text**",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "set_field",
       "name": "niveau_text",
-      "value": "@item.text"
+      "value": "@item.text",
+      "exclude_from_translation": true
     },
     {
       "type": "set_field",
       "name": "niveau_label",
       "value": "@item.name",
-      "parameter_list": "\n\n\n"
+      "parameter_list": "\n\n\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
       "name": "nombre_enfants_note",
-      "value": "@global.nbre_enfant_niveau_scolaire"
+      "value": "@global.nbre_enfant_niveau_scolaire",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_6_1",
       "parameter_list": "variant: button_only;\nsrc: audio/depensesRevenus/nombre_enfants_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float: right;"
+      "style_list": "float: right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
       "name": "nombre_enfants",
       "value": "@fields.nombre_enfants",
       "action_list": "changed | set_field: nombre_enfants: this.value;",
-      "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;"
+      "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_nombre_enfants",
-      "value": "@calc((/^\\d+$/.test(@fields.nombre_enfants) && @fields.nombre_enfants >=0 ) || @fields.nombre_enfants == '' || !@fields.nombre_enfants )"
+      "value": "@calc((/^\\d+$/.test(@fields.nombre_enfants) && @fields.nombre_enfants >=0 ) || @fields.nombre_enfants == '' || !@fields.nombre_enfants )",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "error_nombre_enfants",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.nombre_enfants && @fields.attempt_submit",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.validite_nombre",
       "condition": "!@local.valid_nombre_enfants",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.frais_annuel_scolarite_note"
+      "value": "@global.frais_annuel_scolarite_note",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_6_2",
       "parameter_list": "variant: button_only;\nsrc: audio/depensesRevenus/scolarite_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float: right;"
+      "style_list": "float: right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.hint_price",
-      "style_list": "color: gray; font-size: 16px;"
+      "style_list": "color: gray; font-size: 16px;",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/cfa.jpg",
-      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
+      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
       "name": " frais_scolarite",
       "value": "@fields.frais_scolarite",
       "action_list": "changed | set_field:  frais_scolarite: this.value;",
-      "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;"
+      "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_frais_scolarite",
-      "value": "@calc(@fields.frais_scolarite >=0  || @fields.frais_scolarite == '' || !@fields.frais_scolarite )"
+      "value": "@calc(@fields.frais_scolarite >=0  || @fields.frais_scolarite == '' || !@fields.frais_scolarite )",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.frais_scolarite && @fields.attempt_submit",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.validite_nombre",
       "condition": "!@local.valid_frais_scolarite",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.frais_fourniture_note"
+      "value": "@global.frais_fourniture_note",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_6_3",
       "parameter_list": "variant: button_only;\nsrc: audio/depensesRevenus/fourniture_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float: right;"
+      "style_list": "float: right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "hint_price",
       "value": "@global.hint_price",
-      "style_list": "@global.hint_style"
+      "style_list": "@global.hint_style",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.frais_fourniture_hint",
-      "style_list": "@global.hint_style"
+      "style_list": "@global.hint_style",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/cfa.jpg",
-      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
+      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
       "name": "frais_fourniture",
       "value": "@fields.frais_fourniture",
       "action_list": "changed | set_field:  frais_fourniture: this.value;",
-      "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;"
+      "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_frais_fourniture",
-      "value": "@calc( @fields.frais_fourniture >=0 || @fields.frais_fourniture == '' || !@fields.frais_fourniture )"
+      "value": "@calc( @fields.frais_fourniture >=0 || @fields.frais_fourniture == '' || !@fields.frais_fourniture )",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.frais_fourniture && @fields.attempt_submit",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.validite_nombre",
       "condition": "!@local.valid_frais_fourniture",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.frais_deplacement_note"
+      "value": "@global.frais_deplacement_note",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_6_4",
       "parameter_list": "variant: button_only;\nsrc: audio/depensesRevenus/transport_jour_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float: right;"
+      "style_list": "float: right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.hint_price",
-      "style_list": "color: gray; font-size: 16px;"
+      "style_list": "color: gray; font-size: 16px;",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/cfa.jpg",
-      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
+      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
       "name": " frais_deplacement",
       "value": "@fields.frais_deplacement",
       "action_list": "changed | set_field:  frais_deplacement: this.value;",
-      "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;"
+      "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_frais_deplacement",
-      "value": "@calc(@fields.frais_deplacement >=0 || @fields.frais_deplacement == '' || !@fields.frais_deplacement )"
+      "value": "@calc(@fields.frais_deplacement >=0 || @fields.frais_deplacement == '' || !@fields.frais_deplacement )",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.frais_deplacement && @fields.attempt_submit",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.validite_nombre",
       "condition": "!@local.valid_frais_deplacement",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.frais_recreation_note"
+      "value": "@global.frais_recreation_note",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_6_5",
       "parameter_list": "variant: button_only;\nsrc: audio/depensesRevenus/recreation_jour_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float: right;"
+      "style_list": "float: right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.hint_price",
-      "style_list": "color: gray; font-size: 16px;"
+      "style_list": "color: gray; font-size: 16px;",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/cfa.jpg",
-      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
+      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
       "name": " frais_recreation",
       "value": "@fields.frais_recreation",
       "action_list": "changed | set_field:  frais_recreation: this.value;",
-      "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;"
+      "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_frais_recreation",
-      "value": "@calc(@fields.frais_recreation >=0  || @fields.frais_recreation == '' || !@fields.frais_recreation )"
+      "value": "@calc(@fields.frais_recreation >=0  || @fields.frais_recreation == '' || !@fields.frais_recreation )",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.frais_recreation && @fields.attempt_submit",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.validite_nombre",
       "condition": "!@local.valid_frais_recreation",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@fields.nombre_enfants && @fields.frais_scolarite && @fields.frais_fourniture && @fields.frais_deplacement && @fields.frais_recreation"
+      "value": "@fields.nombre_enfants && @fields.frais_scolarite && @fields.frais_fourniture && @fields.frais_deplacement && @fields.frais_recreation",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
-      "style_list": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "name": "page_6_btn_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -311,7 +403,8 @@
       "value": "@global.btn_continue",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -320,10 +413,12 @@
       "action_list": "\nclick | set_field: attempt_submit: false;\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

@@ -5,249 +5,327 @@
   "rows": [
     {
       "name": "superficie_rotation",
-      "value": "@calc(Math.round((@fields.superficie_exploitation / 3) * 100) / 100)"
+      "value": "@calc(Math.round((@fields.superficie_exploitation / 3) * 100) / 100)",
+      "exclude_from_translation": true
     },
     {
       "name": "superficie_cycle",
-      "value": "@calc(Math.round((@fields.portion_fertilisable * 3) * 100) / 100)"
+      "value": "@calc(Math.round((@fields.portion_fertilisable * 3) * 100) / 100)",
+      "exclude_from_translation": true
     },
     {
       "name": "gap_annuel",
-      "value": "@calc(Math.round((@local.superficie_rotation - @fields.portion_fertilisable) * 100) / 100)"
+      "value": "@calc(Math.round((@local.superficie_rotation - @fields.portion_fertilisable) * 100) / 100)",
+      "exclude_from_translation": true
     },
     {
       "name": "gap_cycle",
-      "value": "@calc(Math.round((@local.gap_annuel * 3) * 100) / 100)"
+      "value": "@calc(Math.round((@local.gap_annuel * 3) * 100) / 100)",
+      "exclude_from_translation": true
     },
     {
       "name": "gap_cycle_pour100",
-      "value": "@calc(Math.round((@local.gap_cycle / @fields.superficie_exploitation) * 100))"
+      "value": "@calc(Math.round((@local.gap_cycle / @fields.superficie_exploitation) * 100))",
+      "exclude_from_translation": true
     },
     {
       "name": "nb_annee",
-      "value": "@calc(@fields.superficie_exploitation % @fields.portion_fertilisable == 0 ? (@fields.superficie_exploitation / @fields.portion_fertilisable) : Math.floor(@fields.superficie_exploitation / @fields.portion_fertilisable) + 1)"
+      "value": "@calc(@fields.superficie_exploitation % @fields.portion_fertilisable == 0 ? (@fields.superficie_exploitation / @fields.portion_fertilisable) : Math.floor(@fields.superficie_exploitation / @fields.portion_fertilisable) + 1)",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column;",
-      "condition": "@local.nb_annee <= 3"
+      "condition": "@local.nb_annee <= 3",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
       "type": "title",
       "name": "cycle_3_ans",
-      "value": "@global.cycle_3_ans"
+      "value": "@global.cycle_3_ans",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_9_1",
-      "parameter_list": "variant: button_only;\nsrc: audio/fumureOrganique/cycle_3ans_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n"
+      "parameter_list": "variant: button_only;\nsrc: audio/fumureOrganique/cycle_3ans_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "note_infos_3",
-      "value": "@global.note_infos_3"
+      "value": "@global.note_infos_3",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "name": "note_infos_3_img",
-      "value": "images/cycle3.jpg"
+      "value": "images/cycle3.jpg",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "note_courage",
-      "value": "@global.note_courage"
+      "value": "@global.note_courage",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column;",
-      "condition": "@local.nb_annee == 4"
+      "condition": "@local.nb_annee == 4",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
       "type": "title",
       "name": "cycle_4_ans",
-      "value": "@global.cycle_4_ans"
+      "value": "@global.cycle_4_ans",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_9_2",
-      "parameter_list": "variant: button_only;\nsrc: audio/fumureOrganique/cycle_4ansplus_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n"
+      "parameter_list": "variant: button_only;\nsrc: audio/fumureOrganique/cycle_4ansplus_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "note_infos_4",
-      "value": "@global.note_infos_4"
+      "value": "@global.note_infos_4",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "note_infos_4_hint",
       "value": "@global.note_infos_4_hint",
+      "exclude_from_translation": true,
       "style_list": "color: gray; font-size: 16px;"
     },
     {
       "type": "image",
       "name": "note_infos_4_img",
-      "value": "images/cycle4.jpg"
+      "value": "images/cycle4.jpg",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "info_gap_4",
-      "value": "@global.info_gap_4"
+      "value": "@global.info_gap_4",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "info_gap_4_hint",
       "value": "@global.info_gap_4_hint",
+      "exclude_from_translation": true,
       "style_list": "color: gray; font-size: 16px;"
     },
     {
       "type": "text",
       "name": "strategie_production_4",
-      "value": "@global.strategie_production_4"
+      "value": "@global.strategie_production_4",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.strategie_gestion_fertilite"
+      "value": "@global.strategie_gestion_fertilite",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_9_3",
-      "parameter_list": "variant: button_only;\nsrc: audio/fumureOrganique/strategie_4ans_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n"
+      "parameter_list": "variant: button_only;\nsrc: audio/fumureOrganique/strategie_4ans_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "note_strategie_4",
-      "value": "@global.note_strategie_4"
+      "value": "@global.note_strategie_4",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column;",
       "condition": "@local.nb_annee > 4",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "title",
       "name": "cycle_5_ans",
-      "value": "@global.cycle_5_ans"
+      "value": "@global.cycle_5_ans",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_9_3",
-      "parameter_list": "variant: button_only;\nsrc: audio/fumureOrganique/cycle_4ansplus_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n"
+      "parameter_list": "variant: button_only;\nsrc: audio/fumureOrganique/cycle_4ansplus_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "note_infos_5",
-      "value": "@global.note_infos_5"
+      "value": "@global.note_infos_5",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "note_infos_5_hint",
       "value": "@global.note_infos_5_hint",
+      "exclude_from_translation": true,
       "style_list": "color: gray; font-size: 16px;"
     },
     {
       "type": "image",
       "name": "note_infos_5_img",
-      "value": "images/cycle5.jpg"
+      "value": "images/cycle5.jpg",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "info_gap_5",
-      "value": "@global.info_gap_5"
+      "value": "@global.info_gap_5",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "info_gap_5_hint",
       "value": "@global.info_gap_5_hint",
+      "exclude_from_translation": true,
       "style_list": "color: gray; font-size: 16px;"
     },
     {
       "type": "text",
       "name": "strategie_production_5",
-      "value": "@global.strategie_production_5"
+      "value": "@global.strategie_production_5",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "name": "note_strategie_5_img",
-      "value": "images/type_fumure.jpg"
+      "value": "images/type_fumure.jpg",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.strategie_gestion_fertilite"
+      "value": "@global.strategie_gestion_fertilite",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_9_4",
-      "parameter_list": "variant: button_only;\nsrc: audio/fumureOrganique/strategie_5ans_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n"
+      "parameter_list": "variant: button_only;\nsrc: audio/fumureOrganique/strategie_5ans_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "name": "note_strategie_5",
-      "value": "@global.note_strategie_5"
+      "value": "@global.note_strategie_5",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "dg_footer",
       "value": " ",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "page_9_btn_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
       "name": "page_9_btn_continue",
       "value": "@global.btn_continue",
       "action_list": "click | emit: completed",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

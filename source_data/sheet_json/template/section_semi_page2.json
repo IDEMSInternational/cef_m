@@ -6,6 +6,7 @@
     {
       "type": "begin_display_group",
       "name": "cult_pri",
+      "exclude_from_translation": true,
       "style_list": "display: flex; flex-direction: row; align-items: center; justify-content: flex-start; width: 100%; margin-top: 15px; gap: 10px;"
     },
     {
@@ -21,7 +22,8 @@
       "style_list": "flex-shrink: 0;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -30,16 +32,19 @@
     },
     {
       "type": "begin_data_items",
-      "value": "@data.cultures_primaires"
+      "value": "@data.cultures_primaires",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "card_culture",
+      "exclude_from_translation": true,
       "style_list": "width: 100%; display: flex; flex-direction: column; align-items: center; border: 1px solid #ddd; border-radius: 10px; background: white; margin-bottom: 10px; overflow: hidden;"
     },
     {
       "type": "image",
       "value": "@item.image",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; "
     },
     {
@@ -51,22 +56,27 @@
       "name": "checkbox",
       "value": "@field.@local.v_key",
       "action_list": "changed | set_field: @local.v_key: @local.checkbox;",
-      "parameter_list": "label_text: @item.text; reverse: true;"
+      "parameter_list": "label_text: @item.text; reverse: true;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "autre_prim_1",
       "parameter_list": "style: column",
-      "condition": "@field.cul_autre_1"
+      "condition": "@field.cul_autre_1",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -80,7 +90,8 @@
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -90,13 +101,15 @@
     {
       "type": "image",
       "value": "images/autre_cult_1.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 40%; object-fit: contain; "
     },
     {
       "type": "text_box",
       "name": "autre_culture_primaire_1",
       "value": "@field.autre_culture_primaire_1",
-      "action_list": "changed | set_field: autre_culture_primaire_1 : this.value;"
+      "action_list": "changed | set_field: autre_culture_primaire_1 : this.value;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -111,17 +124,20 @@
       "style_list": "color: #d71920; font-size: 12px; font-weight: bold; margin-top: 4px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "autre_prim_2",
       "parameter_list": "style : column",
       "condition": "@field.cul_autre_2 ",
+      "exclude_from_translation": true,
       "style_list": "padding: 15px; margin-top: 15px;"
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -135,7 +151,8 @@
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -145,6 +162,7 @@
     {
       "type": "image",
       "value": "images/autre_cult_2.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 40%; object-fit: contain; "
     },
     {
@@ -166,7 +184,8 @@
       "style_list": "color: #d71920; font-size: 12px; font-weight: bold; margin-top: 4px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -177,35 +196,42 @@
     },
     {
       "name": "v_autre_1_clean_ok",
-      "value": "@calc(!@field.cul_autre_1 || (!!@field.autre_culture_primaire_1 && !['mais','mil','sorgho','coton','arachide','fourrage'].includes(@field.autre_culture_primaire_1.toLowerCase().trim())))"
+      "value": "@calc(!@field.cul_autre_1 || (!!@field.autre_culture_primaire_1 && !['mais','mil','sorgho','coton','arachide','fourrage'].includes(@field.autre_culture_primaire_1.toLowerCase().trim())))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_autre_2_clean_ok",
-      "value": "@calc(!@field.cul_autre_2 || (!!@field.autre_culture_primaire_2 && !['mais','mil','sorgho','coton','arachide','fourrage'].includes(@field.autre_culture_primaire_2.toLowerCase().trim()) && @field.autre_culture_primaire_1.toLowerCase().trim() !== @field.autre_culture_primaire_2.toLowerCase().trim()))"
+      "value": "@calc(!@field.cul_autre_2 || (!!@field.autre_culture_primaire_2 && !['mais','mil','sorgho','coton','arachide','fourrage'].includes(@field.autre_culture_primaire_2.toLowerCase().trim()) && @field.autre_culture_primaire_1.toLowerCase().trim() !== @field.autre_culture_primaire_2.toLowerCase().trim()))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_list_prim",
-      "value": "@calc([@field.cul_mais?'mais':null,@field.cul_mil?'mil':null,@field.cul_sorgho?'sorgho':null,@field.cul_coton?'coton':null,@field.cul_arachide?'arachide':null,@field.cul_fourrage?'fourrage':null,@field.cul_autre_1?@field.autre_culture_primaire_1:null,@field.cul_autre_2?@field.autre_culture_primaire_2:null].filter(v=>v!==null))"
+      "value": "@calc([@field.cul_mais?'mais':null,@field.cul_mil?'mil':null,@field.cul_sorgho?'sorgho':null,@field.cul_coton?'coton':null,@field.cul_arachide?'arachide':null,@field.cul_fourrage?'fourrage':null,@field.cul_autre_1?@field.autre_culture_primaire_1:null,@field.cul_autre_2?@field.autre_culture_primaire_2:null].filter(v=>v!==null))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_prim_filled",
-      "value": "@calc(@local.v_autre_1_clean_ok && @local.v_autre_2_clean_ok)"
+      "value": "@calc(@local.v_autre_1_clean_ok && @local.v_autre_2_clean_ok)",
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@local.v_list_prim && @local.v_prim_filled"
+      "value": "@local.v_list_prim && @local.v_prim_filled",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "dg_footer",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -214,10 +240,12 @@
       "action_list": "click | set_field: selected_cultures_list : @local.v_list_prim.join(',');\nclick | set_field: total_cultures_selected : @local.v_list_prim.length;\nclick | emit: completed",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.v_list_prim.length > 0",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

@@ -5,58 +5,81 @@
   "rows": [
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
       "value": "@data.planif_cultures_primaires",
-      "parameter_list": "filter: @item.name == @fields.culture_label"
+      "parameter_list": "filter: @item.name == @fields.culture_label",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "@item.image",
+      "exclude_from_translation": true,
       "style_list": "width:150px; height:150px; "
     },
     {
       "type": "text",
-      "value": "**@item.text**"
+      "value": "**@item.text**",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "title",
-      "value": "@global.var_semence"
+      "value": "@global.var_semence",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.prev_notes"
+      "value": "@global.prev_notes",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.qtite_semence_var"
+      "value": "@global.qtite_semence_var",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_6_1",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/q_semence_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/kg.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
@@ -64,66 +87,92 @@
       "name": "quantite_variete",
       "value": "@fields.quantite_variete",
       "action_list": "changed | set_field : quantite_variete: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_quantite_variete",
-      "value": "@calc(!!@fields.quantite_variete && @fields.quantite_variete != ' ' && @fields.quantite_variete >= 0)"
+      "value": "@calc(!!@fields.quantite_variete && @fields.quantite_variete != ' ' && @fields.quantite_variete >= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.valid_quantite_variete",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
       "type": "subtitle",
-      "value": "@global.source_variete_semence"
+      "value": "@global.source_variete_semence",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.source_variete_semence_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
       "type": "begin_radio_list",
       "name": "variete_approvisionnement",
       "value": "@fields.variete_approvisionnement",
-      "action_list": "changed | set_field : variete_approvisionnement: this.value;"
+      "action_list": "changed | set_field : variete_approvisionnement: this.value;",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
-      "value": "@data.source_approvision"
+      "value": "@data.source_approvision",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_radio_list"
+      "type": "end_radio_list",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@fields.variete_approvisionnement",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column",
-      "condition": "@fields.variete_approvisionnement == 'autre_source'"
+      "condition": "@fields.variete_approvisionnement == 'autre_source'",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.nom_source_variete"
+      "value": "@global.nom_source_variete",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/ecrire.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 40%; object-fit: contain; "
     },
     {
       "type": "text",
       "value": "@global.nom_source_variete_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
@@ -131,40 +180,55 @@
       "name": "autre_source_approvision_variete",
       "value": "@fields.autre_source_approvision_variete",
       "action_list": "changed | set_field : autre_source_approvision_variete: this.value;",
-      "parameter_list": "number_input: true;\n"
+      "parameter_list": "number_input: true;\n",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column",
-      "condition": "@fields.variete_approvisionnement"
+      "condition": "@fields.variete_approvisionnement",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.cout_variete"
+      "value": "@global.cout_variete",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_6_2",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/cout_semence_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.hint_semence",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
@@ -172,36 +236,55 @@
       "name": "cout_prevu_variete",
       "value": "@fields.cout_prevu_variete",
       "action_list": "changed | set_field : cout_prevu_variete: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_cout_prevu_variete",
-      "value": "@calc(!!@fields.cout_prevu_variete && @fields.cout_prevu_variete != ' ' && @fields.cout_prevu_variete >= 0)"
+      "value": "@calc(!!@fields.cout_prevu_variete && @fields.cout_prevu_variete != ' ' && @fields.cout_prevu_variete >= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.valid_cout_prevu_variete",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@local.valid_quantite_variete && @local.valid_cout_prevu_variete"
+      "value": "@local.valid_quantite_variete && @local.valid_cout_prevu_variete",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "page_6_btn_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -209,6 +292,7 @@
       "value": "@global.btn_continue",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
@@ -218,10 +302,12 @@
       "action_list": "click | set_field: quantite_variete_@fields.variete_label : @fields.quantite_variete;\nclick | set_field: variete_approvisionnement_@fields.variete_label : @fields.variete_approvisionnement;\nclick | set_field: cout_prevu_variete_@fields.variete_label : @fields.cout_prevu_variete;\nclick | set_field: cout_prevu_semence_achetee : @fields.cout_prevu_variete;\n\n\nclick | emit: completed",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

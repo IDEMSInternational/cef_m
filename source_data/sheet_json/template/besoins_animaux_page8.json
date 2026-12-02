@@ -5,32 +5,42 @@
   "rows": [
     {
       "type": "title",
-      "value": "@global.repartition_besoin_prevision"
+      "value": "@global.repartition_besoin_prevision",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.note_total_concentre"
+      "value": "@global.note_total_concentre",
+      "exclude_from_translation": true
     },
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/Residus.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:120px; height:120px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "subtitle",
-      "value": "@global.hint_total_concentre"
+      "value": "@global.hint_total_concentre",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.note_qtite_son"
+      "value": "@global.note_qtite_son",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/son_cereal.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:120px; height:120px; object-fit:contain; flex-shrink:0;"
     },
     {
@@ -45,11 +55,13 @@
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.quantite_son && @fields.attempt_submit",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
       "name": "valid_quantite_son",
-      "value": "@calc((/^\\d+$/.test(@fields.quantite_son) && @fields.quantite_son<= @fields.total_concentre ) || @fields.quantite_son == '' || !@fields.quantite_son )"
+      "value": "@calc((/^\\d+$/.test(@fields.quantite_son) && @fields.quantite_son<= @fields.total_concentre ) || @fields.quantite_son == '' || !@fields.quantite_son )",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -59,54 +71,70 @@
       "style_list": "@global.reponse_style"
     },
     {
+      "exclude_from_translation": true
+    },
+    {
       "type": "text",
       "value": "@global.note_qtite_tourteau",
-      "condition": "@fields.quantite_son > 0 "
+      "condition": "@fields.quantite_son > 0 ",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.hint_qtite_tourteau",
-      "condition": "@fields.quantite_son > 0 "
+      "condition": "@fields.quantite_son > 0 ",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/tourteau.jpg",
       "condition": "@fields.quantite_son > 0 ",
+      "exclude_from_translation": true,
       "style_list": "width:120px; height:120px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "set_field",
       "name": "quantite_tourteau",
       "value": "@calc(Number(@fields.total_concentre) - Number(@fields.quantite_son))",
-      "condition": "@fields.quantite_son "
+      "condition": "@fields.quantite_son ",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "condition": "@fields.quantite_son",
+      "exclude_from_translation": true,
       "style_list": "background-color: #f0f4f8; border-left-style: solid; border-left-color: #0056b3; border-radius: 5px;"
     },
     {
       "type": "text",
-      "value": "@global.note_tourteau_label"
+      "value": "@global.note_tourteau_label",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@fields.quantite_son"
+      "value": "@fields.quantite_son",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "page10_button_back",
       "action_list": "click | emit: uncompleted;",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -114,6 +142,7 @@
       "value": "@global.btn_continue",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
@@ -123,10 +152,12 @@
       "action_list": "click | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

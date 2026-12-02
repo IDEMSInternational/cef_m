@@ -5,120 +5,153 @@
   "rows": [
     {
       "type": "title",
-      "value": "@global.appartenance_asso"
+      "value": "@global.appartenance_asso",
+      "exclude_from_translation": true
     },
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.appartenance_coton_note"
+      "value": "@global.appartenance_coton_note",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_7_1",
       "parameter_list": "variant: button_only;\nsrc: audio/Enrolement/on_scpc_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
-      "exclude_from_translation": true,
-      "style_list": "float: right;"
+      "style_list": "float: right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/op_coton.jpg",
-      "style_list": "width:100px; height:100px; "
+      "style_list": "width:100px; height:100px; ",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_radio_list",
       "value": "@fields.appartenance_coton",
-      "action_list": "changed | set_field : appartenance_coton: this.value;"
+      "action_list": "changed | set_field : appartenance_coton: this.value;",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
-      "value": "@data.oui_non"
+      "value": "@data.oui_non",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_radio_list"
+      "type": "end_radio_list",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.appartenance_coton && @fields.attempt_submit",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.appartenance_cereale_note"
+      "value": "@global.appartenance_cereale_note",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_7_2",
       "parameter_list": "variant: button_only;\nsrc: audio/Enrolement/on_op_cereales_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
-      "exclude_from_translation": true,
-      "style_list": "float: right;"
+      "style_list": "float: right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/op_cereales.jpg",
-      "style_list": "width:100px; height:100px; "
+      "style_list": "width:100px; height:100px; ",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_radio_list",
       "value": "@fields.appartenance_cereale",
-      "action_list": "changed | set_field : appartenance_cereale: this.value;"
+      "action_list": "changed | set_field : appartenance_cereale: this.value;",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
-      "value": "@data.oui_non"
+      "value": "@data.oui_non",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_radio_list"
+      "type": "end_radio_list",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.appartenance_cereale && @fields.attempt_submit",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@fields.appartenance_cereale && @fields.appartenance_coton"
+      "value": "@fields.appartenance_cereale && @fields.appartenance_coton",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "dg_footer",
       "value": " ",
       "parameter_list": "sticky: bottom;",
-      "style_list": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
       "value": "@global.btn_continue",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -126,10 +159,12 @@
       "action_list": "click | set_field: attempt_submit: false;\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

@@ -5,42 +5,54 @@
   "rows": [
     {
       "type": "title",
-      "value": "@global.rendement_moyen_upa"
+      "value": "@global.rendement_moyen_upa",
+      "exclude_from_translation": true
     },
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column;",
-      "condition": "@fields.sac_mais != 0"
+      "condition": "@fields.sac_mais != 0",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.rendement_moyen_mais"
+      "value": "@global.rendement_moyen_mais",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_4_1",
       "parameter_list": "variant: button_only;\nsrc: audio/alimentationHumaine/rdt_moyen_mais_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.rendement_hint",
-      "style_list": "@global.hint_style"
+      "style_list": "@global.hint_style",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/mais.jpg",
-      "style_list": "width:100px; height:100px;"
+      "style_list": "width:100px; height:100px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
@@ -48,57 +60,72 @@
       "value": "@fields.rend_moyen_mais",
       "action_list": "changed | set_field: rend_moyen_mais : this.value;",
       "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;",
-      "style_list": "margin: 10px;"
+      "style_list": "margin: 10px;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_rend_moyen_mais",
-      "value": "@calc((/^\\d+(\\.\\d+)?$/.test(@local.rend_moyen_mais) && Number(@local.rend_moyen_mais) > 0) || !@local.rend_moyen_mais)"
+      "value": "@calc((/^\\d+(\\.\\d+)?$/.test(@local.rend_moyen_mais) && Number(@local.rend_moyen_mais) > 0) || !@local.rend_moyen_mais)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.rend_moyen_mais && @fields.attempt_submit",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.erreur_rendement",
       "condition": "!@local.valid_rend_moyen_mais",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column;",
-      "condition": "@fields.sac_mil != 0"
+      "condition": "@fields.sac_mil != 0",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.rendement_moyen_mil"
+      "value": "@global.rendement_moyen_mil",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_4_2",
       "parameter_list": "variant: button_only;\nsrc: audio/alimentationHumaine/rdt_moyen_mil_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.rendement_hint",
-      "style_list": "@global.hint_style"
+      "style_list": "@global.hint_style",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/mil.jpg",
-      "style_list": "width:100px; height:100px;"
+      "style_list": "width:100px; height:100px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
@@ -106,57 +133,72 @@
       "value": "@fields.rend_moyen_mil",
       "action_list": "changed | set_field: rend_moyen_mil : this.value;",
       "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;",
-      "style_list": "margin: 10px;"
+      "style_list": "margin: 10px;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_rend_moyen_mil",
-      "value": "@calc((/^\\d+(\\.\\d+)?$/.test(@local.rend_moyen_mil) && Number(@local.rend_moyen_mil) > 0) || !@local.rend_moyen_mil)"
+      "value": "@calc((/^\\d+(\\.\\d+)?$/.test(@local.rend_moyen_mil) && Number(@local.rend_moyen_mil) > 0) || !@local.rend_moyen_mil)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.rend_moyen_mil && @fields.attempt_submit",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.erreur_rendement",
       "condition": "!@local.valid_rend_moyen_mil",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column;",
-      "condition": "@fields.sac_sorgho != 0"
+      "condition": "@fields.sac_sorgho != 0",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.rendement_moyen_sorgho"
+      "value": "@global.rendement_moyen_sorgho",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_4_3",
       "parameter_list": "variant: button_only;\nsrc: audio/alimentationHumaine/rdt_moyen_sorgho_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.rendement_hint",
-      "style_list": "@global.hint_style"
+      "style_list": "@global.hint_style",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/sorgho.jpg",
-      "style_list": "width:100px; height:100px;"
+      "style_list": "width:100px; height:100px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
@@ -164,57 +206,72 @@
       "value": "@fields.rend_moyen_sorgho",
       "action_list": "changed | set_field: rend_moyen_sorgho : this.value;",
       "parameter_list": "number_input: true; placeholder:@global.texte_placeholder;",
-      "style_list": "margin: 10px;"
+      "style_list": "margin: 10px;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_rend_moyen_sorgho",
-      "value": "@calc((/^\\d+(\\.\\d+)?$/.test(@local.rend_moyen_sorgho) && Number(@local.rend_moyen_sorgho) > 0) || !@local.rend_moyen_sorgho)"
+      "value": "@calc((/^\\d+(\\.\\d+)?$/.test(@local.rend_moyen_sorgho) && Number(@local.rend_moyen_sorgho) > 0) || !@local.rend_moyen_sorgho)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.rend_moyen_sorgho && @fields.attempt_submit",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.erreur_rendement",
       "condition": "!@local.valid_rend_moyen_sorgho",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column;",
-      "condition": "@fields.sac_riz != 0"
+      "condition": "@fields.sac_riz != 0",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.rendement_moyen_riz"
+      "value": "@global.rendement_moyen_riz",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_4_4",
       "parameter_list": "variant: button_only;\nsrc: audio/alimentationHumaine/rdt_moyen_riz_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float : right;"
+      "style_list": "float : right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.rendement_hint",
-      "style_list": "@global.hint_style"
+      "style_list": "@global.hint_style",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/riz.jpg",
-      "style_list": "width:100px; height:100px;"
+      "style_list": "width:100px; height:100px;",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
@@ -222,41 +279,55 @@
       "value": "@fields.rend_moyen_riz",
       "action_list": "changed | set_field: rend_moyen_riz : this.value;",
       "parameter_list": "input_type: number;placeholder: Entrez le rendement de riz;",
-      "style_list": "margin: 10px;"
+      "style_list": "margin: 10px;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_rend_moyen_riz",
-      "value": "@calc((/^\\d+(\\.\\d+)?$/.test(@local.rend_moyen_riz) && Number(@local.rend_moyen_riz) > 0) || !@local.rend_moyen_riz)"
+      "value": "@calc((/^\\d+(\\.\\d+)?$/.test(@local.rend_moyen_riz) && Number(@local.rend_moyen_riz) > 0) || !@local.rend_moyen_riz)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.rend_moyen_riz && @fields.attempt_submit",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.erreur_rendement",
       "condition": "!@local.valid_rend_moyen_riz",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@calc(@local.valid_rend_moyen_mais && @local.valid_rend_moyen_mil && @local.valid_rend_moyen_sorgho && @local.valid_rend_moyen_riz)"
+      "value": "@calc(@local.valid_rend_moyen_mais && @local.valid_rend_moyen_mil && @local.valid_rend_moyen_sorgho && @local.valid_rend_moyen_riz)",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "sticky: bottom;",
-      "style_list": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "name": "page4_button_back",
       "action_list": "click | set_field: attempt_submit: false;\nclick | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -264,7 +335,8 @@
       "value": "Continuer",
       "action_list": "click | set_field: attempt_submit: true;\n",
       "condition": "!@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -273,10 +345,12 @@
       "action_list": "click | set_field: attempt_submit: false;\nclick | emit: completed",
       "parameter_list": "\ndisabled: !@local.completed_enabled\n",
       "condition": "@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

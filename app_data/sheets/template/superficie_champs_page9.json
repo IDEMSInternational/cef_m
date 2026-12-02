@@ -9,6 +9,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "valid_nbre_arbre",
       "_dynamicFields": {
@@ -49,6 +50,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "valid_nom_arbre",
       "_dynamicFields": {
@@ -107,6 +109,7 @@
       "_translations": {
         "value": {}
       },
+      "exclude_from_translation": true,
       "type": "set_variable",
       "_nested_name": "completed_enabled",
       "_dynamicFields": {
@@ -167,9 +170,11 @@
       "parameter_list": {
         "filter": "@item.name == @fields.cult_princip"
       },
+      "exclude_from_translation": true,
       "rows": [
         {
           "type": "display_group",
+          "exclude_from_translation": true,
           "rows": [
             {
               "type": "image",
@@ -181,6 +186,7 @@
                 "width: 80%",
                 "object-fit: contain"
               ],
+              "exclude_from_translation": true,
               "name": "image_1",
               "_nested_name": "data_items_6.display_group_1_@item.id.image_1",
               "_dynamicFields": {
@@ -281,6 +287,7 @@
     },
     {
       "type": "display_group",
+      "exclude_from_translation": true,
       "rows": [
         {
           "type": "text",
@@ -321,6 +328,7 @@
           "style_list": [
             "float : right"
           ],
+          "exclude_from_translation": true,
           "_nested_name": "display_group_8.audio_10_1"
         }
       ],
@@ -335,6 +343,7 @@
         "grid_gap: 15px",
         "margin-top: 10px"
       ],
+      "exclude_from_translation": true,
       "rows": [
         {
           "type": "image",
@@ -346,6 +355,7 @@
             "width:90px",
             "height:90px"
           ],
+          "exclude_from_translation": true,
           "name": "image_1",
           "_nested_name": "display_group_10.image_1"
         }
@@ -554,7 +564,6 @@
         "value": {}
       },
       "condition": "!@local.valid_nombre_arbre",
-      "exclude_from_translation": true,
       "style_list": [
         "color: #FF0000",
         "font-size: 14px"
@@ -597,10 +606,11 @@
         "margin-top: 15px",
         "padding: 12px"
       ],
+      "exclude_from_translation": true,
       "rows": [
         {
           "type": "text",
-          "value": "Ecrivez le(s) nom(s) des arbres se trouvant dans la parcelle N⁰@fields.num_parcelle",
+          "value": "@global.note_nom_arbre",
           "_translations": {
             "value": {}
           },
@@ -613,15 +623,15 @@
           "_dynamicFields": {
             "value": [
               {
-                "fullExpression": "Ecrivez le(s) nom(s) des arbres se trouvant dans la parcelle N⁰@fields.num_parcelle",
-                "matchedExpression": "@fields.num_parcelle",
-                "type": "fields",
-                "fieldName": "num_parcelle"
+                "fullExpression": "@global.note_nom_arbre",
+                "matchedExpression": "@global.note_nom_arbre",
+                "type": "global",
+                "fieldName": "note_nom_arbre"
               }
             ]
           },
           "_dynamicDependencies": {
-            "@fields.num_parcelle": [
+            "@global.note_nom_arbre": [
               "value"
             ]
           }
@@ -637,6 +647,7 @@
           "style_list": [
             "float : right"
           ],
+          "exclude_from_translation": true,
           "_nested_name": "display_group_17.audio_10_2"
         }
       ],
@@ -677,6 +688,7 @@
         }
       ],
       "condition": "@fields.nombre_arbre > 0",
+      "exclude_from_translation": true,
       "_nested_name": "nom_arbre",
       "_dynamicFields": {
         "value": [
@@ -712,7 +724,6 @@
         "value": {}
       },
       "condition": "@fields.attempt_submit_p10 && @fields.nombre_arbre > 0 && !@fields.nom_arbre",
-      "exclude_from_translation": true,
       "style_list": [
         "color: red",
         "font-size: 13px"
@@ -770,7 +781,10 @@
       "parameter_list": {
         "sticky": "bottom"
       },
-      "exclude_from_translation": "padding: 12px 24px;",
+      "style_list": [
+        "padding: 12px 24px"
+      ],
+      "exclude_from_translation": true,
       "rows": [
         {
           "type": "round_button",
@@ -789,6 +803,7 @@
             "icon_src": "arrow-back",
             "variant": "no-background"
           },
+          "exclude_from_translation": true,
           "_nested_name": "display_group_21.page10_button_back"
         },
         {
@@ -832,6 +847,7 @@
           "style_list": [
             "flex: 1"
           ],
+          "exclude_from_translation": true,
           "_nested_name": "display_group_21.page10_button_continue",
           "_dynamicFields": {
             "action_list": {

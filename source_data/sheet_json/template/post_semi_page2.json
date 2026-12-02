@@ -5,11 +5,13 @@
   "rows": [
     {
       "name": "v_current_human",
-      "value": "@calc(Number(@field.current_culture_index) + 1)"
+      "value": "@calc(Number(@field.current_culture_index) + 1)",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "header",
+      "exclude_from_translation": true,
       "style_list": "background: #00adcc; padding: 15px; border-radius: 0 0 15px 15px; margin-bottom: 20px;"
     },
     {
@@ -18,15 +20,18 @@
       "style_list": "color: white; font-weight: bold; font-size: 14px; text-transform: uppercase;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "width: 100%; display: flex; flex-direction: column; align-items: center; border: 1px solid #FFCC80; border-radius: 12px; background: white; margin-bottom: 10px; overflow: hidden;"
     },
     {
       "type": "image",
       "value": "@calc(['mais','mil','sorgho','coton','arachide','fourrage','fonio','riz','sésame','wouandzou','patate','bissap'].includes((@field.active_culture_name || '').toLowerCase().trim()) ? 'images/' + @field.active_culture_name + '.jpg' : 'images/autre.jpeg')",
+      "exclude_from_translation": true,
       "style_list": "width: 60%; object-fit: contain;"
     },
     {
@@ -35,15 +40,18 @@
       "style_list": "font-weight: bold; font-size: 18px; color: #e3a730; margin-top: 10px; text-align: center;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "name": "sarclage_pos",
-      "value": "@calc(Number(@field.superficie_sarclage) > 0 && /^\\d+(\\.\\d+)?$/.test(@field.superficie_sarclage))"
+      "value": "@calc(Number(@field.superficie_sarclage) > 0 && /^\\d+(\\.\\d+)?$/.test(@field.superficie_sarclage))",
+      "exclude_from_translation": true
     },
     {
       "name": "sarclage_neg",
-      "value": "@calc(!/^\\d+(\\.\\d+)?$/.test(@field.superficie_sarclage) || Number(@field.superficie_sarclage) < 0)"
+      "value": "@calc(!/^\\d+(\\.\\d+)?$/.test(@field.superficie_sarclage) || Number(@field.superficie_sarclage) < 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -53,6 +61,7 @@
     {
       "type": "begin_display_group",
       "name": "sarclage_group",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -70,6 +79,7 @@
     {
       "type": "image",
       "value": "images/superf_unit.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 100px; height: 100px;"
     },
     {
@@ -77,10 +87,12 @@
       "name": "superficie_sarclage",
       "value": "@field.superficie_sarclage",
       "action_list": "changed | set_field: superficie_sarclage : this.value;",
-      "parameter_list": "number_input: true; placeholder: 0;"
+      "parameter_list": "number_input: true; placeholder: 0;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -93,6 +105,7 @@
       "type": "begin_display_group",
       "name": "sarclage_card_cout",
       "condition": "@local.sarclage_pos",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -114,6 +127,7 @@
     {
       "type": "image",
       "value": "images/cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 100px; height: 100px;"
     },
     {
@@ -121,15 +135,18 @@
       "name": "cout_sarclage_nonzero",
       "value": "@field.cout_sarclage_nonzero",
       "action_list": "changed | set_field: cout_sarclage_nonzero : this.value;",
-      "parameter_list": "number_input: true;"
+      "parameter_list": "number_input: true;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "sarclage_card_cout_zero",
       "condition": "@field.superficie_sarclage == 0",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -151,13 +168,15 @@
     {
       "type": "image",
       "value": "images/cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 100px; height: 100px;"
     },
     {
       "type": "text_box",
       "name": "cout_sarclage_zero",
       "value": 0,
-      "parameter_list": "disabled:true;"
+      "parameter_list": "disabled:true;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -165,15 +184,18 @@
       "style_list": "font-size: 12px; color: #999;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "name": "desherbage_neg",
-      "value": "@calc(!/^\\d+(\\.\\d+)?$/.test(@field.superficie_desherbage) || Number(@field.superficie_desherbage) < 0)"
+      "value": "@calc(!/^\\d+(\\.\\d+)?$/.test(@field.superficie_desherbage) || Number(@field.superficie_desherbage) < 0)",
+      "exclude_from_translation": true
     },
     {
       "name": "desherbage_pos",
-      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_desherbage) && Number(@field.superficie_desherbage) > 0)\n"
+      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_desherbage) && Number(@field.superficie_desherbage) > 0)\n",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -183,6 +205,7 @@
     {
       "type": "begin_display_group",
       "name": "desherbage_group",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -200,6 +223,7 @@
     {
       "type": "image",
       "value": "images/superf_unit.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 100px; height: 100px;"
     },
     {
@@ -207,10 +231,12 @@
       "name": "superficie_desherbage",
       "value": "@field.superficie_desherbage",
       "action_list": "changed | set_field: superficie_desherbage : this.value;",
-      "parameter_list": "number_input: true; placeholder: 0;"
+      "parameter_list": "number_input: true; placeholder: 0;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -223,6 +249,7 @@
       "type": "begin_display_group",
       "name": "desherbage_card_cout",
       "condition": "@local.desherbage_pos",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -245,6 +272,7 @@
     {
       "type": "image",
       "value": "images/cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 80%; object-fit: contain;"
     },
     {
@@ -252,10 +280,12 @@
       "name": "cout_desherbage_nonzero",
       "value": "@field.cout_desherbage_nonzero",
       "action_list": "changed | set_field: cout_desherbage_nonzero : this.value;",
-      "parameter_list": "number_input: true;"
+      "parameter_list": "number_input: true;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
@@ -283,13 +313,15 @@
     {
       "type": "image",
       "value": "images/cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 100px; height: 100px;"
     },
     {
       "type": "text_box",
       "name": "cout_desherbage_zero",
       "value": 0,
-      "parameter_list": "disabled:true;"
+      "parameter_list": "disabled:true;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -297,15 +329,18 @@
       "style_list": "font-size: 12px; color: #999;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "name": "buttage_neg",
-      "value": "@calc(!/^\\d+(\\.\\d+)?$/.test(@field.superficie_butee) || Number(@field.superficie_butee) < 0)"
+      "value": "@calc(!/^\\d+(\\.\\d+)?$/.test(@field.superficie_butee) || Number(@field.superficie_butee) < 0)",
+      "exclude_from_translation": true
     },
     {
       "name": "buttage_pos",
-      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_butee) && Number(@field.superficie_butee) >0)\n"
+      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_butee) && Number(@field.superficie_butee) >0)\n",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -315,6 +350,7 @@
     {
       "type": "begin_display_group",
       "name": "buttage_card",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -332,6 +368,7 @@
     {
       "type": "image",
       "value": "images/superf_unit.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 100px; height: 100px;"
     },
     {
@@ -339,21 +376,25 @@
       "name": "superficie_butee",
       "value": "@field.superficie_butee",
       "action_list": "changed | set_field: superficie_butee : this.value;",
-      "parameter_list": "number_input: true; placeholder: 0;"
+      "parameter_list": "number_input: true; placeholder: 0;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.error_positive_value",
       "condition": "@local.buttage_neg",
+      "exclude_from_translation": true,
       "style_list": "color: red; font-size: 12px;"
     },
     {
       "type": "begin_display_group",
       "name": "buttage_card3",
       "condition": "@local.buttage_pos",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -375,6 +416,7 @@
     {
       "type": "image",
       "value": "images/cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 100px; height: 100px;"
     },
     {
@@ -382,15 +424,18 @@
       "name": "cout_buttage_nonzero",
       "value": "@field.cout_buttage_nonzero",
       "action_list": "changed | set_field: cout_buttage_nonzero : this.value;",
-      "parameter_list": "number_input: true;"
+      "parameter_list": "number_input: true;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "buttage_card3_zero",
       "condition": "@field.superficie_butee == 0",
+      "exclude_from_translation": true,
       "style_list": "display: block; width: 100%"
     },
     {
@@ -412,53 +457,64 @@
     {
       "type": "image",
       "value": "images/cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 100px; height: 100px;"
     },
     {
       "type": "text_box",
       "name": "cout_buttage_zero",
       "value": 0,
-      "parameter_list": "disabled:true;"
+      "parameter_list": "disabled:true;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.error_butt_val",
+      "exclude_from_translation": true,
       "style_list": "font-size: 12px; color: #999;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "name": "v_current_sarc_ok",
-      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_sarclage) && (Number(@field.superficie_sarclage) === 0 || (Number(@field.cout_sarclage_nonzero) >= 0 && @field.cout_sarclage_nonzero !== '')))"
+      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_sarclage) && (Number(@field.superficie_sarclage) === 0 || (Number(@field.cout_sarclage_nonzero) >= 0 && @field.cout_sarclage_nonzero !== '')))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_current_desh_ok",
-      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_desherbage) && (Number(@field.superficie_desherbage) === 0 || (Number(@field.cout_desherbage_nonzero) >= 0 && @field.cout_desherbage_nonzero !== '')))"
+      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_desherbage) && (Number(@field.superficie_desherbage) === 0 || (Number(@field.cout_desherbage_nonzero) >= 0 && @field.cout_desherbage_nonzero !== '')))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_current_butt_ok",
-      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_butee) && (Number(@field.superficie_butee) === 0 || (Number(@field.cout_buttage_nonzero) >= 0 && @field.cout_buttage_nonzero !== '')))"
+      "value": "@calc(/^\\d+(\\.\\d+)?$/.test(@field.superficie_butee) && (Number(@field.superficie_butee) === 0 || (Number(@field.cout_buttage_nonzero) >= 0 && @field.cout_buttage_nonzero !== '')))",
+      "exclude_from_translation": true
     },
     {
       "name": "v_total_entret_culture",
-      "value": "@calc((Number(@field.cout_sarclage_nonzero) || 0) + (Number(@field.cout_desherbage_nonzero) || 0) + (Number(@field.cout_buttage_nonzero) || 0))"
+      "value": "@calc((Number(@field.cout_sarclage_nonzero) || 0) + (Number(@field.cout_desherbage_nonzero) || 0) + (Number(@field.cout_buttage_nonzero) || 0))",
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@calc(@local.v_current_sarc_ok && @local.v_current_desh_ok && @local.v_current_butt_ok)"
+      "value": "@calc(@local.v_current_sarc_ok && @local.v_current_desh_ok && @local.v_current_butt_ok)",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "name": "dg_footer",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "button_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -466,6 +522,7 @@
       "value": "@global.btn_continue",
       "action_list": "click | set_field: final_cout_entre : @local.v_total_entret_culture;\nclick | emit: completed",
       "parameter_list": "disabled: !@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {

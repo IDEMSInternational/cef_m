@@ -5,46 +5,56 @@
   "rows": [
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.cult_prevues"
+      "value": "@global.cult_prevues",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_2_1",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/select_culture_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.note_cult_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
       "type": "begin_data_items",
       "value": "@data.planif_cultures_primaires",
+      "exclude_from_translation": true,
       "style_list": "display: flex; flex-wrap: wrap; justify-content: space-between; width: 90%; gap: 10px;"
     },
     {
       "type": "begin_display_group",
+      "exclude_from_translation": true,
       "style_list": "width: 100%; display: flex; flex-direction: column; align-items: center; border: 1px solid #FFCC80; border-radius: 12px; background: white; margin-bottom: 10px; overflow: hidden;"
     },
     {
       "type": "image",
       "value": "@item.image",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0"
     },
     {
       "name": "cult_name",
-      "value": "@calc('culture_' + @item.name)"
+      "value": "@calc('culture_' + @item.name)",
+      "exclude_from_translation": true
     },
     {
       "type": "simple_checkbox",
@@ -52,25 +62,37 @@
       "value": "@fields.@local.cult_name",
       "action_list": "changed | set_field: @local.cult_name: @local.check_cult;",
       "parameter_list": "label_text: @item.text; reverse: false; align: center; ",
+      "exclude_from_translation": true,
       "style_list": "margin-bottom: 10px;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column",
-      "condition": "@fields.culture_autre_cult_1"
+      "condition": "@fields.culture_autre_cult_1",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.autre_cult_label"
+      "value": "@global.autre_cult_label",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
@@ -79,16 +101,19 @@
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.autre_cult_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
       "type": "image",
       "value": "images/autre_cult_1.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 40%; object-fit: contain; "
     },
     {
@@ -96,34 +121,44 @@
       "name": "nom_culture_1",
       "value": "@fields.nom_culture_1",
       "action_list": "changed | set_field: nom_culture_1 : this.value;",
-      "parameter_list": "placeholder: @global.texte_placeholder;"
+      "parameter_list": "placeholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire ",
       "condition": "@calc(@fields.culture_autre_cult_1 && (@fields.nom_culture_1 == '' || @fields.nom_culture_1 == null))",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
       "type": "text",
       "value": "@global.culture_existant",
       "condition": "@calc(@fields.culture_autre_cult_1 && !!@fields.nom_culture_1 && ['mais','mil','sorgho','coton','arachide','fourrage', 'niebe','soja','fonio','riz','sesame','wouandzou','patate_douce','bissap'].includes(@fields.nom_culture_1.toLowerCase().trim()))",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style: column",
-      "condition": "@fields.culture_autre_cult_2"
+      "condition": "@fields.culture_autre_cult_2",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.autre_cult_label2"
+      "value": "@global.autre_cult_label2",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
@@ -132,16 +167,19 @@
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.autre_cult_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
       "type": "image",
       "value": "images/autre_cult_2.jpg",
+      "exclude_from_translation": true,
       "style_list": "width: 40%; object-fit: contain; "
     },
     {
@@ -149,65 +187,87 @@
       "name": "nom_culture_2",
       "value": "@fields.nom_culture_2",
       "action_list": "changed | set_field: nom_culture_2 : this.value;",
-      "parameter_list": "placeholder: @global.texte_placeholder;"
+      "parameter_list": "placeholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire ",
       "condition": "@calc(@fields.culture_autre_cult_2 && (@fields.nom_culture_2 == '' || @fields.nom_culture_2 == null))",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
       "type": "text",
       "value": "@global.culture_existant",
       "condition": "@calc(@fields.culture_autre_cult_2 && !!@fields.nom_culture_2 && ['mais','mil','sorgho','coton','arachide','fourrage', 'niebe','soja','fonio','riz','sesame','wouandzou','patate_douce','bissap'].includes(@fields.nom_culture_2.toLowerCase().trim()))",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "liste_cult_select",
-      "value": "@calc([@fields.culture_mais ? 'mais' : null, @fields.culture_mil ? 'mil' : null, @fields.culture_sorgho ? 'sorgho' : null, @fields.culture_coton ? 'coton' : null, @fields.culture_arachide ? 'arachide' : null, @fields.culture_fourrage ? 'fourrage' : null, @fields.culture_niebe ? 'niebe' : null, @fields.culture_soja ? 'soja' : null, @fields.culture_fonio ? 'fonio' : null, @fields.culture_riz ? 'riz' : null, @fields.culture_sesame ? 'sesame' : null, @fields.culture_wouandzou ? 'wouandzou' : null, @fields.culture_patate_douce ? 'patate_douce' : null, @fields.culture_bissap ? 'bissap' : null, @fields.culture_autre_cult_1 ? @fields.nom_culture_1 : null, @fields.culture_autre_cult_2 ? @fields.nom_culture_2: null].filter(v => v !== null).join(','))"
+      "value": "@calc([@fields.culture_mais ? 'mais' : null, @fields.culture_mil ? 'mil' : null, @fields.culture_sorgho ? 'sorgho' : null, @fields.culture_coton ? 'coton' : null, @fields.culture_arachide ? 'arachide' : null, @fields.culture_fourrage ? 'fourrage' : null, @fields.culture_niebe ? 'niebe' : null, @fields.culture_soja ? 'soja' : null, @fields.culture_fonio ? 'fonio' : null, @fields.culture_riz ? 'riz' : null, @fields.culture_sesame ? 'sesame' : null, @fields.culture_wouandzou ? 'wouandzou' : null, @fields.culture_patate_douce ? 'patate_douce' : null, @fields.culture_bissap ? 'bissap' : null, @fields.culture_autre_cult_1 ? @fields.nom_culture_1 : null, @fields.culture_autre_cult_2 ? @fields.nom_culture_2: null].filter(v => v !== null).join(','))",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_cult_select",
       "value": "@calc(@fields.culture_mais || @fields.culture_mil || @fields.culture_sorgho || @fields.culture_coton || @fields.culture_arachide || @fields.culture_fourrage || @fields.culture_niebe || @fields.culture_soja || @fields.culture_fonio || @fields.culture_riz || @fields.culture_sesame || @fields.culture_wouandzou || @fields.culture_patate_douce || @fields.culture_bissap || @fields.culture_autre_cult_1 || @fields.culture_autre_cult_2)",
-      "action_list": "\n\n\n\n\n"
+      "action_list": "\n\n\n\n\n",
+      "exclude_from_translation": true
     },
     {
       "name": "culture_loop_idx",
-      "value": "@calc(Number(0))"
+      "value": "@calc(Number(0))",
+      "exclude_from_translation": true
     },
     {
       "name": "culture_label",
-      "value": "@calc([@fields.culture_mais ? 'mais' : null, @fields.culture_mil ? 'mil' : null, @fields.culture_sorgho ? 'sorgho' : null, @fields.culture_coton ? 'coton' : null, @fields.culture_arachide ? 'arachide' : null, @fields.culture_fourrage ? 'fourrage' : null, @fields.culture_niebe ? 'niebe' : null, @fields.culture_soja ? 'soja' : null, @fields.culture_fonio ? 'fonio' : null, @fields.culture_riz ? 'riz' : null, @fields.culture_sesame ? 'sesame' : null, @fields.culture_wouandzou ? 'wouandzou' : null, @fields.culture_patate_douce ? 'patate_douce' : null, @fields.culture_bissap ? 'bissap' : null, @fields.culture_autre_cult_1 ? 'autre_cult_1' : null, @fields.culture_autre_cult_2 ? 'autre_cult_2' : null].filter(v => v !== null).at(Number(@local.culture_loop_idx)) || '')"
+      "value": "@calc([@fields.culture_mais ? 'mais' : null, @fields.culture_mil ? 'mil' : null, @fields.culture_sorgho ? 'sorgho' : null, @fields.culture_coton ? 'coton' : null, @fields.culture_arachide ? 'arachide' : null, @fields.culture_fourrage ? 'fourrage' : null, @fields.culture_niebe ? 'niebe' : null, @fields.culture_soja ? 'soja' : null, @fields.culture_fonio ? 'fonio' : null, @fields.culture_riz ? 'riz' : null, @fields.culture_sesame ? 'sesame' : null, @fields.culture_wouandzou ? 'wouandzou' : null, @fields.culture_patate_douce ? 'patate_douce' : null, @fields.culture_bissap ? 'bissap' : null, @fields.culture_autre_cult_1 ? 'autre_cult_1' : null, @fields.culture_autre_cult_2 ? 'autre_cult_2' : null].filter(v => v !== null).at(Number(@local.culture_loop_idx)) || '')",
+      "exclude_from_translation": true
     },
     {
       "name": "liste_cult_select_count",
-      "value": "@calc([@fields.culture_mais,@fields.culture_mil,@fields.culture_sorgho,@fields.culture_coton,@fields.culture_arachide,@fields.culture_fourrage,@fields.culture_niebe,@fields.culture_soja,@fields.culture_fonio,@fields.culture_riz,@fields.culture_sesame,@fields.culture_wouandzou,@fields.culture_patate_douce,@fields.culture_bissap,@fields.culture_autre_cult_1,@fields.culture_autre_cult_2].filter(v=>!!v).length)"
+      "value": "@calc([@fields.culture_mais,@fields.culture_mil,@fields.culture_sorgho,@fields.culture_coton,@fields.culture_arachide,@fields.culture_fourrage,@fields.culture_niebe,@fields.culture_soja,@fields.culture_fonio,@fields.culture_riz,@fields.culture_sesame,@fields.culture_wouandzou,@fields.culture_patate_douce,@fields.culture_bissap,@fields.culture_autre_cult_1,@fields.culture_autre_cult_2].filter(v=>!!v).length)",
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@local.valid_cult_select "
+      "value": "@local.valid_cult_select ",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.error_select",
       "condition": "!@local.valid_cult_select",
+      "exclude_from_translation": true,
       "style_list": "color: #d71920; background: #fff5f5; padding: 12px; font-size: 13px; margin-top: 15px; text-align: center; font-weight: 600;"
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "page_2_btn_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -215,6 +275,7 @@
       "value": "Continuer",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
@@ -224,10 +285,12 @@
       "action_list": "click | set_field: liste_cult_select : @local.liste_cult_select;\nclick | set_field: liste_cult_select_count : @local.liste_cult_select_count;\nclick | set_field: culture_loop_idx : @local.culture_loop_idx;\nclick | set_field: culture_label : @local.culture_label;\nclick | set_field: attempt_submit: false;\nclick | emit: completed",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

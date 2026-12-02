@@ -5,63 +5,90 @@
   "rows": [
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
       "value": "@data.planif_cultures_primaires",
-      "parameter_list": "filter: @item.name == @fields.culture_label"
+      "parameter_list": "filter: @item.name == @fields.culture_label",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "@item.image",
+      "exclude_from_translation": true,
       "style_list": "width:150px; height:150px; "
     },
     {
       "type": "text",
-      "value": "**@item.text**"
+      "value": "**@item.text**",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
       "type": "title",
-      "value": "@global.prod_prev"
+      "value": "@global.prod_prev",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "@global.prod_prev_label"
+      "value": "@global.prod_prev_label",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.cout_prest_recolte"
+      "value": "@global.cout_prest_recolte",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_10_1",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/cout_recolt_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.cout_prev_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
@@ -69,42 +96,60 @@
       "name": "cout_prevu_total_prestation_recolte",
       "value": "@fields.cout_prevu_total_prestation_recolte",
       "action_list": "changed | set_field : cout_prevu_total_prestation_recolte: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_cout_prevu_total_prestation_recolte",
-      "value": "@calc(!!@fields.cout_prevu_total_prestation_recolte && @fields.cout_prevu_total_prestation_recolte != ' ' && @fields.cout_prevu_total_prestation_recolte >= 0)"
+      "value": "@calc(!!@fields.cout_prevu_total_prestation_recolte && @fields.cout_prevu_total_prestation_recolte != ' ' && @fields.cout_prevu_total_prestation_recolte >= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.valid_cout_prevu_total_prestation_recolte",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.cout_battage"
+      "value": "@global.cout_battage",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_10_2",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/cout_battage_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/cfa.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
       "type": "text",
       "value": "@global.cout_prev_hint",
+      "exclude_from_translation": true,
       "style_list": "@global.hint_style"
     },
     {
@@ -112,37 +157,54 @@
       "name": "cout_prevu_total_battage",
       "value": "@fields.cout_prevu_total_battage",
       "action_list": "changed | set_field : cout_prevu_total_battage: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_cout_prevu_total_battage",
-      "value": "@calc(!!@fields.cout_prevu_total_battage && @fields.cout_prevu_total_battage != ' ' && @fields.cout_prevu_total_battage >= 0)"
+      "value": "@calc(!!@fields.cout_prevu_total_battage && @fields.cout_prevu_total_battage != ' ' && @fields.cout_prevu_total_battage >= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.valid_cout_prevu_total_battage",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.prod_superf_culture"
+      "value": "@global.prod_superf_culture",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_10_3",
       "parameter_list": "variant: button_only;\nsrc: audio/semis/production_graine_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true,
       "style_list": "float: right;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "images/kg.jpg",
+      "exclude_from_translation": true,
       "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0;"
     },
     {
@@ -150,37 +212,62 @@
       "name": "production_prevue",
       "value": "@fields.production_prevue",
       "action_list": "changed | set_field : production_prevue: this.value;",
-      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;"
+      "parameter_list": "number_input: true;\nplaceholder: @global.texte_placeholder;",
+      "exclude_from_translation": true
     },
     {
       "name": "valid_production_prevue",
-      "value": "@calc(!!@fields.production_prevue && @fields.production_prevue != ' ' && @fields.production_prevue >= 0)"
+      "value": "@calc(!!@fields.production_prevue && @fields.production_prevue != ' ' && @fields.production_prevue >= 0)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.valid_production_prevue",
+      "exclude_from_translation": true,
       "style_list": "@global.reponse_style"
     },
     {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
       "name": "completed_enabled",
-      "value": "@local.valid_cout_prevu_total_prestation_recolte && @local.valid_cout_prevu_total_battage"
+      "value": "@local.valid_cout_prevu_total_prestation_recolte && @local.valid_cout_prevu_total_battage",
+      "exclude_from_translation": true
     },
     {
       "name": "cout_prevu_recolte_battage",
-      "value": "@calc(Number(@fields.cout_prevu_total_prestation_recolte || 0) + Number(@fields.cout_prevu_total_battage || 0))"
+      "value": "@calc(Number(@fields.cout_prevu_total_prestation_recolte || 0) + Number(@fields.cout_prevu_total_battage || 0))",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
+      "exclude_from_translation": true,
       "style_list": "padding: 12px 24px;"
     },
     {
       "type": "round_button",
       "name": "page_10_btn_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -188,6 +275,7 @@
       "value": "Continuer",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
@@ -197,10 +285,12 @@
       "action_list": "click | set_field: cout_prevu_recolte_battage : @local.cout_prevu_recolte_battage;\nclick | set_field: cout_prevu_recolte_battage_@fields.culture_label : @local.cout_prevu_recolte_battage;\nclick | set_field: production_prevue_@fields.culture_label : @fields.production_prevue;\n\nclick | set_field: attempt_submit: false;\nclick | emit: completed",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled",
+      "exclude_from_translation": true,
       "style_list": "flex: 1"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

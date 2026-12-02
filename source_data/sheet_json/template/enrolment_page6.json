@@ -5,98 +5,128 @@
   "rows": [
     {
       "type": "title",
-      "value": "@global.activite_primaire"
+      "value": "@global.activite_primaire",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.activite_primaire_label"
+      "value": "@global.activite_primaire_label",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_6_1",
       "parameter_list": "variant: button_only;\nsrc: audio/Enrolement/act_prim_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;\n",
-      "exclude_from_translation": true,
-      "style_list": "float: right;"
+      "style_list": "float: right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group\n"
+      "type": "end_display_group\n",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "radio_button_grid",
       "name": "grid_1",
       "value": "@field.activite",
       "action_list": "changed |set_field: activite: this.value; ",
-      "parameter_list": "answer_list: @data.activite;\nvariant: flex;\nstyle: secondary;\nitem_width: 90px;\ngrid_gap: 8px;"
+      "parameter_list": "answer_list: @data.activite;\nvariant: flex;\nstyle: secondary;\nitem_width: 90px;\ngrid_gap: 8px;",
+      "exclude_from_translation": true
     },
     {
       "name": "v_pri",
-      "value": "@calc(!!@field.activite)"
+      "value": "@calc(!!@field.activite)",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "style:column",
-      "condition": "@field.activite == 'autre1'"
+      "condition": "@field.activite == 'autre1'",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.autre_activite_primaire "
+      "value": "@global.autre_activite_primaire ",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_6_2",
       "parameter_list": "variant: button_only;\nsrc: audio/Enrolement/autre_act_prim_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "exclude_from_translation": true,
-      "style_list": "float: right;"
+      "style_list": "float: right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text_box",
       "value": "@field.autre_activite_primaire",
       "action_list": "changed | set_field: autre_activite_primaire: this.value;",
       "parameter_list": "placeholder: @global.texte_placeholder;",
-      "style_list": "width: 100%; margin-top: 10px;"
+      "style_list": "width: 100%; margin-top: 10px;",
+      "exclude_from_translation": true
     },
     {
       "name": "v_autre_pri",
-      "value": "@calc(!!@field.autre_activite_primaire)"
+      "value": "@calc(!!@field.autre_activite_primaire)",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@local.v_pri && (@field.activite != 'autre1' || @local.v_autre_pri)"
+      "value": "@local.v_pri && (@field.activite != 'autre1' || @local.v_autre_pri)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "@fields.attempt_submit && !@local.completed_enabled",
-      "style_list": "@global.reponse_style"
+      "style_list": "@global.reponse_style",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "parameter_list": "sticky: bottom;",
-      "style_list": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
       "value": "@global.btn_continue",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -104,10 +134,12 @@
       "action_list": "click | set_field: activite_primaire: @calc(@field.autre_activite_primaire ?? @field.activite); \nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }

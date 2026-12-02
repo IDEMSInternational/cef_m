@@ -5,79 +5,103 @@
   "rows": [
     {
       "name": "attempt_submit",
-      "value": "@fields.attempt_submit"
+      "value": "@fields.attempt_submit",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.enfant_scolarise"
+      "value": "@global.enfant_scolarise",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_5_2",
       "parameter_list": "variant: button_only;\nsrc: audio/depensesRevenus/on_education_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
-      "style_list": "float: right;"
+      "style_list": "float: right;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.enfants_scolarise_oui_hint ",
-      "style_list": "@global.hint_style"
+      "style_list": "@global.hint_style",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_radio_list",
       "name": "enfants_scolarise_oui",
       "value": "@fields.enfants_scolarise_oui",
-      "action_list": "changed | set_field : enfants_scolarise_oui: this.value;"
+      "action_list": "changed | set_field : enfants_scolarise_oui: this.value;",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
-      "value": "@data.oui_non"
+      "value": "@data.oui_non",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_radio_list"
+      "type": "end_radio_list",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@fields.enfants_scolarise_oui && @fields.attempt_submit",
-      "style_list": "@reponse_style"
+      "style_list": "@reponse_style",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "condition": "@fields.enfants_scolarise_oui == 'oui'"
+      "condition": "@fields.enfants_scolarise_oui == 'oui'",
+      "exclude_from_translation": true
     },
     {
       "type": "subtitle",
-      "value": "@global.niveau_scolaire_enfant"
+      "value": "@global.niveau_scolaire_enfant",
+      "exclude_from_translation": true
     },
     {
       "type": "audio",
       "name": "audio_5_3",
-      "parameter_list": "variant: button_only;\nsrc: audio/depensesRevenus/select_niveaux_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;"
+      "parameter_list": "variant: button_only;\nsrc: audio/depensesRevenus/select_niveaux_fr.mp3;\nplay_icon_asset: images/icons/audio/Speaker_Icon.svg;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_data_items",
       "value": "@data.niveau_scolaire",
-      "condition": "@fields.enfants_scolarise_oui == 'oui'"
+      "condition": "@fields.enfants_scolarise_oui == 'oui'",
+      "exclude_from_translation": true
     },
     {
-      "type": "begin_display_group"
+      "type": "begin_display_group",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "@item.image",
-      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0"
+      "style_list": "width:100px; height:100px; object-fit:contain; flex-shrink:0",
+      "exclude_from_translation": true
     },
     {
       "type": "simple_checkbox",
@@ -85,55 +109,85 @@
       "value": "@fields.@item.name",
       "action_list": "changed | set_field: @item.name: !@fields.@item.name;",
       "parameter_list": "label_text: @item.text;",
-      "style_list": "margin-bottom: 10px;"
+      "style_list": "margin-bottom: 10px;",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_data_items"
+      "type": "end_data_items",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "valid_type_scolarite",
-      "value": "@calc(@fields.premier_cycle || @fields.second_cycle || @fields.lycee_professionnelle || @fields.universite)"
+      "value": "@calc(@fields.premier_cycle || @fields.second_cycle || @fields.lycee_professionnelle || @fields.universite)",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
       "value": "@global.reponse_obligatoire",
       "condition": "!@local.valid_type_scolarite && @fields.attempt_submit",
-      "style_list": "@global.hint_style"
+      "style_list": "@global.hint_style",
+      "exclude_from_translation": true
     },
     {
       "name": "select_niveau_scolaire",
-      "value": "@calc([@fields.premier_cycle ? 'premier_cycle' : null,@fields.second_cycle ? 'second_cycle' : null,@fields.lycee_professionnelle ? 'lycee_professionnelle' : null,@fields.universite ? 'universite' : null].filter(v => v !== null).join(','))"
+      "value": "@calc([@fields.premier_cycle ? 'premier_cycle' : null,@fields.second_cycle ? 'second_cycle' : null,@fields.lycee_professionnelle ? 'lycee_professionnelle' : null,@fields.universite ? 'universite' : null].filter(v => v !== null).join(','))",
+      "exclude_from_translation": true
     },
     {
       "name": "select_niveau_scolaire_count",
-      "value": "@calc([@fields.premier_cycle,@fields.second_cycle,@fields.lycee_professionnelle,@fields.universite].filter(v=>!!v).length)"
+      "value": "@calc([@fields.premier_cycle,@fields.second_cycle,@fields.lycee_professionnelle,@fields.universite].filter(v=>!!v).length)",
+      "exclude_from_translation": true
     },
     {
       "name": "niveau_scolaire_loop_idx",
-      "value": "@calc(Number(0))"
+      "value": "@calc(Number(0))",
+      "exclude_from_translation": true
     },
     {
       "name": "current_niveau_scolaire",
-      "value": "@calc([@fields.premier_cycle ? 'premier_cycle' : null,@fields.second_cycle ? 'second_cycle' : null,@fields.lycee_professionnelle ? 'lycee_professionnelle' : null,@fields.universite ? 'universite' : null].filter(v => v !== null).at(Number(@local.niveau_scolaire_loop_idx)) || '')"
+      "value": "@calc([@fields.premier_cycle ? 'premier_cycle' : null,@fields.second_cycle ? 'second_cycle' : null,@fields.lycee_professionnelle ? 'lycee_professionnelle' : null,@fields.universite ? 'universite' : null].filter(v => v !== null).at(Number(@local.niveau_scolaire_loop_idx)) || '')",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "name": "completed_enabled",
-      "value": "@fields.enfants_scolarise_oui && valid_type_scolarite"
+      "value": "@fields.enfants_scolarise_oui && valid_type_scolarite",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
       "value": " ",
       "parameter_list": "sticky: bottom;",
-      "style_list": "padding: 12px 24px;"
+      "style_list": "padding: 12px 24px;",
+      "exclude_from_translation": true
     },
     {
       "type": "round_button",
       "name": "page_5_btn_back",
       "action_list": "click | emit: uncompleted",
-      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;"
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -141,7 +195,8 @@
       "value": "@global.btn_continue",
       "action_list": "click | set_field: attempt_submit: true;",
       "condition": "!@local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -150,7 +205,8 @@
       "action_list": "click | set_field: select_niveau_scolaire: @local.select_niveau_scolaire;\nclick | set_field: select_niveau_scolaire_count: @local.select_niveau_scolaire_count;\nclick | set_field: niveau_scolaire_loop_idx: @local.niveau_scolaire_loop_idx;\nclick | set_field: current_niveau_scolaire: @local.current_niveau_scolaire;\n\nclick | set_field: attempt_submit: false;\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled && @fields.enfants_scolarise_oui == 'oui'",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
       "type": "button",
@@ -159,10 +215,12 @@
       "action_list": "click | set_field: select_niveau_scolaire: @local.select_niveau_scolaire;\nclick | set_field: select_niveau_scolaire_count: @local.select_niveau_scolaire_count;\nclick | set_field: niveau_scolaire_loop_idx: @local.niveau_scolaire_loop_idx;\nclick | set_field: current_niveau_scolaire: @local.current_niveau_scolaire;\n\nclick | set_data | _list_id: depenses_settings_pages, _index: 5, completed: true;\nclick | set_data | _list_id: depenses_settings_pages, _index: 6, completed: true;\nclick | set_data | _list_id: depenses_settings_pages, _index: 7, completed: true;\nclick | set_data | _list_id: depenses_settings_pages, _index: 8, completed: true;\n",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@fields.enfants_scolarise_oui == 'non' && @local.completed_enabled",
-      "style_list": "flex: 1"
+      "style_list": "flex: 1",
+      "exclude_from_translation": true
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     },
     {
       "parameter_list": "\n\n"
