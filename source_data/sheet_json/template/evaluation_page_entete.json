@@ -5,32 +5,39 @@
   "rows": [
     {
       "name": "page_id",
-      "value": "id"
+      "value": "id",
+      "exclude_from_translation": true
     },
     {
-      "name": "image_path"
+      "name": "image_path",
+      "exclude_from_translation": true
     },
     {
-      "name": "title"
+      "name": "title",
+      "exclude_from_translation": true
     },
     {
-      "name": "background_colour"
+      "name": "background_colour",
+      "exclude_from_translation": true
     },
     {
       "type": "data_items",
       "name": "pick_values",
       "value": "@data.evaluation_pages",
       "action_list": "data_changed | set_local: image_path: @items[0]?.image_path;\ndata_changed | set_local: title: @items[0]?.page_title;\ndata_changed | set_local: background_colour: @items[0]?.colour;",
-      "parameter_list": "filter: (@item.id == @local.page_id)"
+      "parameter_list": "filter: (@item.id == @local.page_id)",
+      "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
-      "style_list": "display: flex; align-items: center; gap: 5px; width: calc(100% + 32px); height: 100px; background-color: @local.background_colour; margin-left: -16px; margin-right: -16px; margin-top: -24px; padding-top: 24px; box-sizing: border-box;\n"
+      "style_list": "display: flex; align-items: center; gap: 5px; width: calc(100% + 32px); height: 100px; background-color: @local.background_colour; margin-left: -16px; margin-right: -16px; margin-top: -24px; padding-top: 24px; box-sizing: border-box;\n",
+      "exclude_from_translation": true
     },
     {
       "type": "image",
       "value": "@local.image_path",
-      "style_list": "width: 150px; height: 150px; object-fit: contain;"
+      "style_list": "width: 150px; height: 150px; object-fit: contain;",
+      "exclude_from_translation": true
     },
     {
       "type": "text",
@@ -38,7 +45,8 @@
       "style_list": "font-size: 20px; text-align: left;"
     },
     {
-      "type": "end_display_group"
+      "type": "end_display_group",
+      "exclude_from_translation": true
     }
   ]
 }
