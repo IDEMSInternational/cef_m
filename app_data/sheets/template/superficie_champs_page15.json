@@ -5,7 +5,7 @@
   "rows": [
     {
       "type": "title",
-      "value": "@global.tittle_page15",
+      "value": "@global.title_page15",
       "_translations": {
         "value": {}
       },
@@ -14,15 +14,15 @@
       "_dynamicFields": {
         "value": [
           {
-            "fullExpression": "@global.tittle_page15",
-            "matchedExpression": "@global.tittle_page15",
+            "fullExpression": "@global.title_page15",
+            "matchedExpression": "@global.title_page15",
             "type": "global",
-            "fieldName": "tittle_page15"
+            "fieldName": "title_page15"
           }
         ]
       },
       "_dynamicDependencies": {
-        "@global.tittle_page15": [
+        "@global.title_page15": [
           "value"
         ]
       }
@@ -112,175 +112,10 @@
       }
     },
     {
-      "type": "text_box",
-      "name": "superficie_geo",
-      "value": "@fields.superficie_parcelle",
-      "_translations": {
-        "value": {}
-      },
-      "exclude_from_translation": true,
-      "_nested_name": "superficie_geo",
-      "_dynamicFields": {
-        "value": [
-          {
-            "fullExpression": "@fields.superficie_parcelle",
-            "matchedExpression": "@fields.superficie_parcelle",
-            "type": "fields",
-            "fieldName": "superficie_parcelle"
-          }
-        ]
-      },
-      "_dynamicDependencies": {
-        "@fields.superficie_parcelle": [
-          "value"
-        ]
-      }
-    },
-    {
-      "type": "data_items",
-      "value": "@data.Parcelles",
-      "condition": false,
-      "exclude_from_translation": true,
-      "rows": [
-        {
-          "type": "text",
-          "value": "parcelle: @item.numero_parcelle",
-          "_translations": {
-            "value": {}
-          },
-          "name": "text_1_@item.id",
-          "_nested_name": "data_items_8.text_1_@item.id",
-          "_dynamicFields": {
-            "value": [
-              {
-                "fullExpression": "parcelle: @item.numero_parcelle",
-                "matchedExpression": "@item.numero_parcelle",
-                "type": "item",
-                "fieldName": "numero_parcelle"
-              }
-            ],
-            "name": [
-              {
-                "fullExpression": "text_1_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ],
-            "_nested_name": [
-              {
-                "fullExpression": "data_items_8.text_1_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ]
-          },
-          "_dynamicDependencies": {
-            "@item.numero_parcelle": [
-              "value"
-            ],
-            "@item.id": [
-              "name",
-              "_nested_name"
-            ]
-          }
-        },
-        {
-          "type": "text",
-          "value": "@item.trace_superficie",
-          "_translations": {
-            "value": {}
-          },
-          "name": "text_2_@item.id",
-          "_nested_name": "data_items_8.text_2_@item.id",
-          "_dynamicFields": {
-            "value": [
-              {
-                "fullExpression": "@item.trace_superficie",
-                "matchedExpression": "@item.trace_superficie",
-                "type": "item",
-                "fieldName": "trace_superficie"
-              }
-            ],
-            "name": [
-              {
-                "fullExpression": "text_2_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ],
-            "_nested_name": [
-              {
-                "fullExpression": "data_items_8.text_2_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ]
-          },
-          "_dynamicDependencies": {
-            "@item.trace_superficie": [
-              "value"
-            ],
-            "@item.id": [
-              "name",
-              "_nested_name"
-            ]
-          }
-        }
-      ],
-      "name": "data_items_8",
-      "_nested_name": "data_items_8",
-      "_dynamicFields": {
-        "value": [
-          {
-            "fullExpression": "@data.Parcelles",
-            "matchedExpression": "@data.Parcelles",
-            "type": "data",
-            "fieldName": "Parcelles"
-          }
-        ]
-      },
-      "_dynamicDependencies": {
-        "@data.Parcelles": [
-          "value"
-        ]
-      }
-    },
-    {
-      "name": "Mali_lon",
-      "value": "-5.54",
-      "_translations": {
-        "value": {}
-      },
       "exclude_from_translation": true,
       "type": "set_variable",
-      "_nested_name": "Mali_lon"
-    },
-    {
-      "name": "Mali_lat",
-      "value": "12.55",
-      "_translations": {
-        "value": {}
-      },
-      "exclude_from_translation": true,
-      "type": "set_variable",
-      "_nested_name": "Mali_lat"
-    },
-    {
-      "name": "zoom",
-      "value": 15,
-      "exclude_from_translation": true,
-      "type": "set_variable",
-      "_nested_name": "zoom"
-    },
-    {
-      "exclude_from_translation": true,
-      "type": "set_variable",
-      "name": "set_variable_13",
-      "_nested_name": "set_variable_13"
+      "name": "set_variable_7",
+      "_nested_name": "set_variable_7"
     },
     {
       "type": "map",
@@ -288,50 +123,77 @@
       "parameter_list": {
         "data_list": "test_map_data",
         "geometry_field_name": "trace_superficie",
-        "center_lon": "@local.Mali_lon",
-        "center_lat": "@local.Mali_lat",
-        "zoom": "@local.zoom",
-        "editable": "false"
+        "filter": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle",
+        "save_values": "upa_code=@fields.upa_code, numero_parcelle=@fields.num_parcelle",
+        "center_lon": "-5.54",
+        "center_lat": "12.55",
+        "zoom": "15",
+        "editable": "true"
       },
+      "style_list": [
+        "height: 400px",
+        "width: 100%"
+      ],
       "exclude_from_translation": true,
       "_nested_name": "test_map",
       "_dynamicFields": {
         "parameter_list": {
-          "center_lon": [
+          "filter": [
             {
-              "fullExpression": "@local.Mali_lon",
-              "matchedExpression": "@local.Mali_lon",
-              "type": "local",
-              "fieldName": "Mali_lon"
+              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle",
+              "matchedExpression": "@item.upa_code",
+              "type": "item",
+              "fieldName": "upa_code"
+            },
+            {
+              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle",
+              "matchedExpression": "@fields.upa_code",
+              "type": "fields",
+              "fieldName": "upa_code"
+            },
+            {
+              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle",
+              "matchedExpression": "@item.numero_parcelle",
+              "type": "item",
+              "fieldName": "numero_parcelle"
+            },
+            {
+              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle",
+              "matchedExpression": "@fields.num_parcelle",
+              "type": "fields",
+              "fieldName": "num_parcelle"
             }
           ],
-          "center_lat": [
+          "save_values": [
             {
-              "fullExpression": "@local.Mali_lat",
-              "matchedExpression": "@local.Mali_lat",
-              "type": "local",
-              "fieldName": "Mali_lat"
-            }
-          ],
-          "zoom": [
+              "fullExpression": "upa_code=@fields.upa_code, numero_parcelle=@fields.num_parcelle",
+              "matchedExpression": "@fields.upa_code",
+              "type": "fields",
+              "fieldName": "upa_code"
+            },
             {
-              "fullExpression": "@local.zoom",
-              "matchedExpression": "@local.zoom",
-              "type": "local",
-              "fieldName": "zoom"
+              "fullExpression": "upa_code=@fields.upa_code, numero_parcelle=@fields.num_parcelle",
+              "matchedExpression": "@fields.num_parcelle",
+              "type": "fields",
+              "fieldName": "num_parcelle"
             }
           ]
         }
       },
       "_dynamicDependencies": {
-        "@local.Mali_lon": [
-          "parameter_list.center_lon"
+        "@item.upa_code": [
+          "parameter_list.filter"
         ],
-        "@local.Mali_lat": [
-          "parameter_list.center_lat"
+        "@fields.upa_code": [
+          "parameter_list.filter",
+          "parameter_list.save_values"
         ],
-        "@local.zoom": [
-          "parameter_list.zoom"
+        "@item.numero_parcelle": [
+          "parameter_list.filter"
+        ],
+        "@fields.num_parcelle": [
+          "parameter_list.filter",
+          "parameter_list.save_values"
         ]
       }
     },
@@ -386,7 +248,7 @@
             "variant": "no-background"
           },
           "exclude_from_translation": true,
-          "_nested_name": "display_group_16.page15_button_back"
+          "_nested_name": "display_group_10.page15_button_back"
         },
         {
           "type": "button",
@@ -398,24 +260,6 @@
             }
           },
           "action_list": [
-            {
-              "trigger": "click",
-              "action_id": "set_field",
-              "args": [
-                "superficie_geo",
-                "@fields.superficie_parcelle"
-              ],
-              "_raw": "click | set_field: superficie_geo: @fields.superficie_parcelle"
-            },
-            {
-              "trigger": "click",
-              "action_id": "set_field",
-              "args": [
-                "@calc('superficie_geo_parcelle_N' + @fields.num_parcelle)",
-                "@fields.superficie_geo"
-              ],
-              "_raw": "click | set_field: @calc('superficie_geo_parcelle_N' + @fields.num_parcelle) : @fields.superficie_geo"
-            },
             {
               "trigger": "click",
               "action_id": "emit",
@@ -432,70 +276,8 @@
             "flex: 1"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_16.page15_button_continue",
+          "_nested_name": "display_group_10.page15_button_continue",
           "_dynamicFields": {
-            "action_list": {
-              "0": {
-                "args": {
-                  "1": [
-                    {
-                      "fullExpression": "@fields.superficie_parcelle",
-                      "matchedExpression": "@fields.superficie_parcelle",
-                      "type": "fields",
-                      "fieldName": "superficie_parcelle"
-                    }
-                  ]
-                },
-                "_raw": [
-                  {
-                    "fullExpression": "click | set_field: superficie_geo: @fields.superficie_parcelle",
-                    "matchedExpression": "@fields.superficie_parcelle",
-                    "type": "fields",
-                    "fieldName": "superficie_parcelle"
-                  }
-                ]
-              },
-              "1": {
-                "args": {
-                  "0": [
-                    {
-                      "fullExpression": "@calc('superficie_geo_parcelle_N' + @fields.num_parcelle)",
-                      "matchedExpression": "@fields.num_parcelle",
-                      "type": "fields",
-                      "fieldName": "num_parcelle"
-                    },
-                    {
-                      "fullExpression": "@calc('superficie_geo_parcelle_N' + @fields.num_parcelle)",
-                      "matchedExpression": "@calc('superficie_geo_parcelle_N' + @fields.num_parcelle)",
-                      "type": "calc",
-                      "fieldName": "'superficie_geo_parcelle_N' + @fields.num_parcelle"
-                    }
-                  ],
-                  "1": [
-                    {
-                      "fullExpression": "@fields.superficie_geo",
-                      "matchedExpression": "@fields.superficie_geo",
-                      "type": "fields",
-                      "fieldName": "superficie_geo"
-                    }
-                  ]
-                },
-                "_raw": [
-                  {
-                    "fullExpression": "click | set_field: @calc('superficie_geo_parcelle_N' + @fields.num_parcelle) : @fields.superficie_geo",
-                    "matchedExpression": "@fields.num_parcelle",
-                    "type": "fields",
-                    "fieldName": "num_parcelle"
-                  },
-                  {
-                    "fullExpression": "click | set_field: @calc('superficie_geo_parcelle_N' + @fields.num_parcelle) : @fields.superficie_geo",
-                    "matchedExpression": "@fields.superficie_geo",
-                    "type": "fields",
-                    "fieldName": "superficie_geo"
-                  }
-                ]
-              }
-            },
             "parameter_list": {
               "disabled": [
                 {
@@ -508,29 +290,14 @@
             }
           },
           "_dynamicDependencies": {
-            "@fields.superficie_parcelle": [
-              "action_list.0.args.1",
-              "action_list.0._raw"
-            ],
-            "@fields.num_parcelle": [
-              "action_list.1.args.0",
-              "action_list.1._raw"
-            ],
-            "@calc('superficie_geo_parcelle_N' + @fields.num_parcelle)": [
-              "action_list.1.args.0"
-            ],
-            "@fields.superficie_geo": [
-              "action_list.1.args.1",
-              "action_list.1._raw"
-            ],
             "!@local.completed_enabled": [
               "parameter_list.disabled"
             ]
           }
         }
       ],
-      "name": "display_group_16",
-      "_nested_name": "display_group_16"
+      "name": "display_group_10",
+      "_nested_name": "display_group_10"
     }
   ],
   "_source": {

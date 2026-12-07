@@ -174,42 +174,59 @@
       }
     },
     {
-      "type": "button",
-      "value": "@global.btn_continue",
-      "_translations": {
-        "value": {}
-      },
-      "action_list": [
-        {
-          "trigger": "click",
-          "action_id": "go_to",
-          "args": [
-            "section_screen"
-          ],
-          "_raw": "click | go_to: section_screen"
-        }
-      ],
+      "type": "display_group",
       "exclude_from_translation": true,
       "style_list": [
-        "flex: 1"
+        "display: flex",
+        "justify-content: center",
+        "align-items: center",
+        "width: 100%",
+        "flex-direction: column",
+        "margin-top: 10px"
       ],
-      "name": "button_8",
-      "_nested_name": "button_8",
-      "_dynamicFields": {
-        "value": [
-          {
-            "fullExpression": "@global.btn_continue",
-            "matchedExpression": "@global.btn_continue",
-            "type": "global",
-            "fieldName": "btn_continue"
+      "rows": [
+        {
+          "type": "button",
+          "value": "@global.text_scan",
+          "action_list": [
+            {
+              "trigger": "click",
+              "action_id": "go_to",
+              "args": [
+                "section_screen"
+              ],
+              "_raw": "click | go_to: section_screen"
+            }
+          ],
+          "parameter_list": {
+            "variant": "card-portrait",
+            "image_asset": "images/qr_code.jpg",
+            "button_align": "centre",
+            "style": "flexible"
+          },
+          "exclude_from_translation": true,
+          "rows": [],
+          "name": "button_1",
+          "_nested_name": "display_group_8.button_1",
+          "_dynamicFields": {
+            "value": [
+              {
+                "fullExpression": "@global.text_scan",
+                "matchedExpression": "@global.text_scan",
+                "type": "global",
+                "fieldName": "text_scan"
+              }
+            ]
+          },
+          "_dynamicDependencies": {
+            "@global.text_scan": [
+              "value"
+            ]
           }
-        ]
-      },
-      "_dynamicDependencies": {
-        "@global.btn_continue": [
-          "value"
-        ]
-      }
+        }
+      ],
+      "name": "display_group_8",
+      "_nested_name": "display_group_8"
     }
   ],
   "_source": {
