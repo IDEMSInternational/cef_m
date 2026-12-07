@@ -13,6 +13,7 @@
           "_translations": {
             "value": {}
           },
+          "exclude_from_translation": true,
           "name": "title_1",
           "_nested_name": "display_group_2.title_1",
           "_dynamicFields": {
@@ -73,6 +74,7 @@
           "_translations": {
             "value": {}
           },
+          "exclude_from_translation": true,
           "name": "text_1",
           "_nested_name": "display_group_5.text_1",
           "_dynamicFields": {
@@ -107,6 +109,7 @@
                 "value": {}
               },
               "condition": "@item.number ==  @fields.nb_parcelles",
+              "exclude_from_translation": true,
               "_nested_name": "display_group_5.data_items_2.superficie_totale",
               "_dynamicFields": {
                 "value": [
@@ -303,6 +306,36 @@
                   "condition"
                 ]
               }
+            },
+            {
+              "exclude_from_translation": true,
+              "name": "undefined_2_@item.id",
+              "type": "set_variable",
+              "_nested_name": "display_group_5.data_items_2.undefined_2_@item.id",
+              "_dynamicFields": {
+                "name": [
+                  {
+                    "fullExpression": "undefined_2_@item.id",
+                    "matchedExpression": "@item.id",
+                    "type": "item",
+                    "fieldName": "id"
+                  }
+                ],
+                "_nested_name": [
+                  {
+                    "fullExpression": "display_group_5.data_items_2.undefined_2_@item.id",
+                    "matchedExpression": "@item.id",
+                    "type": "item",
+                    "fieldName": "id"
+                  }
+                ]
+              },
+              "_dynamicDependencies": {
+                "@item.id": [
+                  "name",
+                  "_nested_name"
+                ]
+              }
             }
           ],
           "name": "data_items_2",
@@ -328,6 +361,12 @@
       ],
       "name": "display_group_5",
       "_nested_name": "display_group_5"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_7",
+      "_nested_name": "set_variable_7"
     },
     {
       "name": "completed_enabled",
@@ -365,7 +404,7 @@
             "variant": "no-background"
           },
           "exclude_from_translation": true,
-          "_nested_name": "display_group_7.page18_button_back"
+          "_nested_name": "display_group_8.page18_button_back"
         },
         {
           "type": "button",
@@ -390,11 +429,11 @@
             "flex: 1"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_7.page18_button_continue"
+          "_nested_name": "display_group_8.page18_button_continue"
         }
       ],
-      "name": "display_group_7",
-      "_nested_name": "display_group_7"
+      "name": "display_group_8",
+      "_nested_name": "display_group_8"
     }
   ],
   "_source": {

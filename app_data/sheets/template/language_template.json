@@ -4,14 +4,29 @@
   "status": "released",
   "rows": [
     {
-      "type": "title",
-      "value": "Choix de langue:",
+      "type": "text",
+      "value": "@global.choix_langue",
       "_translations": {
         "value": {}
       },
       "exclude_from_translation": true,
-      "name": "title_2",
-      "_nested_name": "title_2"
+      "name": "text_2",
+      "_nested_name": "text_2",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@global.choix_langue",
+            "matchedExpression": "@global.choix_langue",
+            "type": "global",
+            "fieldName": "choix_langue"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@global.choix_langue": [
+          "value"
+        ]
+      }
     },
     {
       "name": "language_select_options",
@@ -148,9 +163,9 @@
           "trigger": "click",
           "action_id": "go_to",
           "args": [
-            "home_screen"
+            "section_screen"
           ],
-          "_raw": "click | go_to: home_screen"
+          "_raw": "click | go_to: section_screen"
         }
       ],
       "exclude_from_translation": true,

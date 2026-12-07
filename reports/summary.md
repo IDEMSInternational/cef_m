@@ -4,32 +4,31 @@
 | type | count |
 | --- | --- |
 | audio | 347 |
-| button | 224 |
-| data_items | 103 |
+| button | 226 |
+| data_items | 102 |
 | date_time_picker | 12 |
 | display_grid | 1 |
 | display_group | 858 |
 | end | 1 |
 | html | 3 |
 | image | 375 |
-| map | 3 |
-| plh_bottom_nav | 1 |
+| map | 7 |
 | plh_module_list_item | 10 |
 | radio_button_grid | 26 |
 | radio_group | 1 |
 | radio_list | 25 |
 | round_button | 148 |
 | set_field | 32 |
-| set_variable | 1506 |
+| set_variable | 1531 |
 | simple_checkbox | 10 |
 | subtitle | 175 |
 | task_card | 3 |
 | task_progress_bar | 10 |
-| template | 25 |
-| text | 1146 |
+| template | 26 |
+| text | 1169 |
 | text_area | 10 |
-| text_box | 238 |
-| title | 130 |
+| text_box | 237 |
+| title | 136 |
 </details>
 
 <details >
@@ -43,10 +42,10 @@
 | emit: force_reprocess | 3 |
 | emit: set_language | 1 |
 | emit: uncompleted | 144 |
-| go_to | 48 |
+| go_to | 47 |
 | set_data | 74 |
-| set_field | 770 |
-| set_local | 25 |
+| set_field | 768 |
+| set_local | 28 |
 </details>
 
 <details open>
@@ -54,8 +53,8 @@
 
 | assets | KB | MB |
 | --- | --- | --- |
-| total | 46116 KB | 46.1 MB |
-| unused | 186231 KB | 186.2 MB |
+| total | 46112 KB | 46.1 MB |
+| unused | 186235 KB | 186.2 MB |
 </details>
 
 <details open>
@@ -670,7 +669,11 @@ Assets that appear in app-data but do not have references within sheets
 | images/home.jpg | 6.9 |
 | images/home.png | 26.6 |
 | images/icons/audio/icon-speaker.jpg | 54.3 |
+| images/icons/lock_icon.svg | 1 |
 | images/icons/record_video.svg | 8.3 |
+| images/icons/scan.svg | 1.4 |
+| images/icons/speaker_Icon.svg | 0.5 |
+| images/icons/white-home.svg | 1.3 |
 | images/inclinaison.jpg | 67.7 |
 | images/info_icon.jpg | 8.3 |
 | images/insecticide.jpg | 3 |
@@ -1247,8 +1250,8 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/arbre.jpg | 4.8 | 1 |
 | images/association.jpg | 6.5 | 1 |
 | images/autre_act.jpg | 21.9 | 1 |
-| images/autre_cult_1.jpg | 4.1 | 9 |
-| images/autre_cult_2.jpg | 4.1 | 8 |
+| images/autre_cult_1.jpg | 4.1 | 8 |
+| images/autre_cult_2.jpg | 4.1 | 7 |
 | images/autre_depense.jpg | 140.3 | 2 |
 | images/autre_fumure.jpg | 31.4 | 1 |
 | images/autre_mat.jpg | 26.8 | 1 |
@@ -1258,7 +1261,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/besoin_upa.jpg | 13.5 | 1 |
 | images/besoins  planifiés.png | 1986.7 | 1 |
 | images/bienvenue.png | 1173.8 | 1 |
-| images/bissap.jpg | 17.3 | 5 |
+| images/bissap.jpg | 17.3 | 4 |
 | images/boeuf_labour.jpg | 14.2 | 1 |
 | images/boeufs_labour.jpg | 16.7 | 1 |
 | images/botte.jpg | 5.2 | 1 |
@@ -1300,7 +1303,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/femme_adult.jpg | 21 | 1 |
 | images/fertilite.jpg | 72.1 | 1 |
 | images/flacon.jpg | 4 | 3 |
-| images/fonio.jpg | 18 | 5 |
+| images/fonio.jpg | 18 | 4 |
 | images/fourrage.jpg | 3.6 | 5 |
 | images/fumure.jpg | 6.6 | 1 |
 | images/genisse.jpg | 17.8 | 1 |
@@ -1314,14 +1317,12 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/herbicide_cfa.jpg | 13.1 | 2 |
 | images/herse.jpg | 17.4 | 1 |
 | images/homme_adult.jpg | 19 | 1 |
+| images/icons/Ensign_of_France.svg.webp | 0.1 | 1 |
+| images/icons/Flag_of_Mali.svg.webp | 0.3 | 1 |
 | images/icons/audio/Speaker_Icon.svg | 0.5 | 347 |
 | images/icons/expand_circle_right.png | 4 | 10 |
-| images/icons/lock_icon.svg | 1 | 1 |
 | images/icons/photo-svgrepo-com.svg | 0.8 | 6 |
-| images/icons/scan.svg | 1.4 | 4 |
 | images/icons/screen-recorder-svgrepo-com.svg | 1.3 | 6 |
-| images/icons/speaker_Icon.svg | 0.5 | 1 |
-| images/icons/white-home.svg | 1.3 | 1 |
 | images/kg.jpg | 3.8 | 7 |
 | images/lapin.jpg | 18.3 | 1 |
 | images/localisation.jpg | 16.4 | 1 |
@@ -1347,7 +1348,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/op_coton.jpg | 29.1 | 4 |
 | images/oui.jpg | 4.9 | 1 |
 | images/pas_observ.jpg | 13.7 | 1 |
-| images/patate_douce.jpg | 4.1 | 5 |
+| images/patate_douce.jpg | 4.1 | 4 |
 | images/pente.jpg | 3.1 | 1 |
 | images/photo.jpg | 4.6 | 1 |
 | images/pigeon.jpg | 17.1 | 1 |
@@ -1360,7 +1361,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/ratio_membre_terre.jpg | 60.2 | 2 |
 | images/ratio_travailleur_terre.jpg | 19.8 | 1 |
 | images/reste_ovins.jpg | 15.4 | 1 |
-| images/rice.jpg | 6.1 | 4 |
+| images/rice.jpg | 6.1 | 3 |
 | images/riz.jpg | 19.9 | 3 |
 | images/rotation.jpg | 127.2 | 1 |
 | images/sac.jpg | 3.1 | 25 |
@@ -1373,7 +1374,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/sarclage_cfa.jpg | 15.9 | 1 |
 | images/seeding.png | 41.2 | 1 |
 | images/semoir.jpg | 21 | 1 |
-| images/sesame.jpg | 21.9 | 5 |
+| images/sesame.jpg | 21.9 | 4 |
 | images/soil_type.jpg | 5.9 | 1 |
 | images/soins_veto.jpg | 35.5 | 1 |
 | images/soja.jpg | 22.1 | 2 |
@@ -1411,7 +1412,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/vieille.jpg | 23.5 | 1 |
 | images/vieux.jpg | 17.4 | 1 |
 | images/vocal.jpg | 4.2 | 10 |
-| images/wouandzou.jpg | 22.6 | 5 |
+| images/wouandzou.jpg | 22.6 | 4 |
 </details>
 
 <details >
@@ -1419,7 +1420,8 @@ Assets that are used within sheets and also can be found in the synced asset dat
 
 | type | subtype | total |
 | --- | --- | --- |
-| data_list |  | 77 |
+| data_list |  | 76 |
+| data_list | app_config_language_list | 1 |
 | global |  | 13 |
 | template |  | 184 |
 </details>

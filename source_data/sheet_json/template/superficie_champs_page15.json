@@ -5,7 +5,7 @@
   "rows": [
     {
       "type": "title",
-      "value": "@global.tittle_page15"
+      "value": "@global.title_page15"
     },
     {
       "type": "begin_display_group",
@@ -37,51 +37,13 @@
       "style_list": "color: red;"
     },
     {
-      "type": "text_box",
-      "name": "superficie_geo",
-      "value": "@fields.superficie_parcelle",
-      "exclude_from_translation": true
-    },
-    {
-      "type": "begin_data_items",
-      "value": "@data.Parcelles",
-      "condition": false,
-      "exclude_from_translation": true
-    },
-    {
-      "type": "text",
-      "value": "parcelle: @item.numero_parcelle"
-    },
-    {
-      "type": "text",
-      "value": "@item.trace_superficie"
-    },
-    {
-      "type": "end_data_items",
-      "exclude_from_translation": true
-    },
-    {
-      "name": "Mali_lon",
-      "value": "-5.54",
-      "exclude_from_translation": true
-    },
-    {
-      "name": "Mali_lat",
-      "value": "12.55",
-      "exclude_from_translation": true
-    },
-    {
-      "name": "zoom",
-      "value": 15,
-      "exclude_from_translation": true
-    },
-    {
       "exclude_from_translation": true
     },
     {
       "type": "map",
       "name": "test_map",
-      "parameter_list": "data_list: test_map_data;\ngeometry_field_name:trace_superficie; \ncenter_lon: @local.Mali_lon;\ncenter_lat: @local.Mali_lat;\nzoom: @local.zoom;\neditable: false;",
+      "parameter_list": "data_list: test_map_data;\ngeometry_field_name: trace_superficie;\nfilter: @item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle;\nsave_values: upa_code=@fields.upa_code, numero_parcelle=@fields.num_parcelle;\ncenter_lon: -5.54;\ncenter_lat: 12.55;\nzoom: 15;\neditable: true;",
+      "style_list": "height: 400px; width: 100%;",
       "exclude_from_translation": true
     },
     {
@@ -106,7 +68,7 @@
       "type": "button",
       "name": "page15_button_continue",
       "value": "Continuer",
-      "action_list": "click | set_field: superficie_geo: @fields.superficie_parcelle;\nclick | set_field: @calc('superficie_geo_parcelle_N' + @fields.num_parcelle) : @fields.superficie_geo;\nclick | emit: completed;",
+      "action_list": "click | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
       "style_list": "flex: 1",
       "exclude_from_translation": true
