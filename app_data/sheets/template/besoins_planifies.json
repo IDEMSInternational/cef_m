@@ -244,16 +244,68 @@
       }
     },
     {
+      "name": "annee_a_donnees",
+      "value": "@calc(Object.values(@data.besoins_pour_cereales_humains || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+      "_translations": {
+        "value": {}
+      },
       "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_14",
-      "_nested_name": "set_variable_14"
+      "_nested_name": "annee_a_donnees",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@calc(Object.values(@data.besoins_pour_cereales_humains || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+            "matchedExpression": "@data.besoins_pour_cereales_humains",
+            "type": "data",
+            "fieldName": "besoins_pour_cereales_humains"
+          },
+          {
+            "fullExpression": "@calc(Object.values(@data.besoins_pour_cereales_humains || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+            "matchedExpression": "@fields.upa_code",
+            "type": "fields",
+            "fieldName": "upa_code"
+          },
+          {
+            "fullExpression": "@calc(Object.values(@data.besoins_pour_cereales_humains || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+            "matchedExpression": "@local.annee_choisie",
+            "type": "local",
+            "fieldName": "annee_choisie"
+          },
+          {
+            "fullExpression": "@calc(Object.values(@data.besoins_pour_cereales_humains || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+            "matchedExpression": "@calc(Object.values(@data.besoins_pour_cereales_humains || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+            "type": "calc",
+            "fieldName": "Object.values(@data.besoins_pour_cereales_humains || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie))"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@data.besoins_pour_cereales_humains": [
+          "value"
+        ],
+        "@fields.upa_code": [
+          "value"
+        ],
+        "@local.annee_choisie": [
+          "value"
+        ],
+        "@calc(Object.values(@data.besoins_pour_cereales_humains || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))": [
+          "value"
+        ]
+      }
     },
     {
       "exclude_from_translation": true,
       "type": "set_variable",
       "name": "set_variable_15",
       "_nested_name": "set_variable_15"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_16",
+      "_nested_name": "set_variable_16"
     },
     {
       "type": "task_card",
@@ -278,7 +330,7 @@
               ],
               "exclude_from_translation": true,
               "name": "title_1",
-              "_nested_name": "task_card_16.display_group_1.title_1",
+              "_nested_name": "task_card_17.display_group_1.title_1",
               "_dynamicFields": {
                 "value": [
                   {
@@ -327,7 +379,7 @@
                       ],
                       "exclude_from_translation": true,
                       "name": "text_1",
-                      "_nested_name": "task_card_16.display_group_1.display_group_2.display_group_1.text_1",
+                      "_nested_name": "task_card_17.display_group_1.display_group_2.display_group_1.text_1",
                       "_dynamicFields": {
                         "value": [
                           {
@@ -356,7 +408,7 @@
                       ],
                       "exclude_from_translation": true,
                       "name": "text_2",
-                      "_nested_name": "task_card_16.display_group_1.display_group_2.display_group_1.text_2",
+                      "_nested_name": "task_card_17.display_group_1.display_group_2.display_group_1.text_2",
                       "_dynamicFields": {
                         "value": [
                           {
@@ -375,7 +427,7 @@
                     }
                   ],
                   "name": "display_group_1",
-                  "_nested_name": "task_card_16.display_group_1.display_group_2.display_group_1"
+                  "_nested_name": "task_card_17.display_group_1.display_group_2.display_group_1"
                 },
                 {
                   "type": "display_group",
@@ -397,7 +449,7 @@
                       ],
                       "exclude_from_translation": true,
                       "name": "text_1",
-                      "_nested_name": "task_card_16.display_group_1.display_group_2.display_group_2.text_1",
+                      "_nested_name": "task_card_17.display_group_1.display_group_2.display_group_2.text_1",
                       "_dynamicFields": {
                         "value": [
                           {
@@ -427,7 +479,7 @@
                       ],
                       "exclude_from_translation": true,
                       "name": "text_2",
-                      "_nested_name": "task_card_16.display_group_1.display_group_2.display_group_2.text_2",
+                      "_nested_name": "task_card_17.display_group_1.display_group_2.display_group_2.text_2",
                       "_dynamicFields": {
                         "value": [
                           {
@@ -446,19 +498,19 @@
                     }
                   ],
                   "name": "display_group_2",
-                  "_nested_name": "task_card_16.display_group_1.display_group_2.display_group_2"
+                  "_nested_name": "task_card_17.display_group_1.display_group_2.display_group_2"
                 }
               ],
               "name": "display_group_2",
-              "_nested_name": "task_card_16.display_group_1.display_group_2"
+              "_nested_name": "task_card_17.display_group_1.display_group_2"
             }
           ],
           "name": "display_group_1",
-          "_nested_name": "task_card_16.display_group_1"
+          "_nested_name": "task_card_17.display_group_1"
         }
       ],
-      "name": "task_card_16",
-      "_nested_name": "task_card_16",
+      "name": "task_card_17",
+      "_nested_name": "task_card_17",
       "_dynamicFields": {
         "condition": [
           {
@@ -478,8 +530,8 @@
     {
       "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_18",
-      "_nested_name": "set_variable_18"
+      "name": "set_variable_19",
+      "_nested_name": "set_variable_19"
     },
     {
       "name": "animal_totals",
@@ -546,8 +598,8 @@
     {
       "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_20",
-      "_nested_name": "set_variable_20"
+      "name": "set_variable_21",
+      "_nested_name": "set_variable_21"
     },
     {
       "value": "@calc(Object.keys(Object.values(@data.alimentation_anim_cat_join || {})[0] || {}).join(' | '))",
@@ -556,8 +608,8 @@
       },
       "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_21",
-      "_nested_name": "set_variable_21",
+      "name": "set_variable_22",
+      "_nested_name": "set_variable_22",
       "_dynamicFields": {
         "value": [
           {
@@ -586,8 +638,8 @@
     {
       "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_22",
-      "_nested_name": "set_variable_22"
+      "name": "set_variable_23",
+      "_nested_name": "set_variable_23"
     },
     {
       "type": "task_card",
@@ -615,7 +667,7 @@
               ],
               "exclude_from_translation": true,
               "name": "title_1",
-              "_nested_name": "task_card_23.display_group_1.title_1",
+              "_nested_name": "task_card_24.display_group_1.title_1",
               "_dynamicFields": {
                 "value": [
                   {
@@ -656,11 +708,11 @@
                       "exclude_from_translation": true,
                       "type": "set_variable",
                       "name": "set_variable_1",
-                      "_nested_name": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.set_variable_1",
+                      "_nested_name": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.set_variable_1",
                       "_dynamicFields": {
                         "_nested_name": [
                           {
-                            "fullExpression": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.set_variable_1",
+                            "fullExpression": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.set_variable_1",
                             "matchedExpression": "@item.id.set_variable_1",
                             "type": "item",
                             "fieldName": "id"
@@ -686,7 +738,7 @@
                       ],
                       "exclude_from_translation": true,
                       "name": "text_2",
-                      "_nested_name": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.text_2",
+                      "_nested_name": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.text_2",
                       "_dynamicFields": {
                         "value": [
                           {
@@ -698,7 +750,7 @@
                         ],
                         "_nested_name": [
                           {
-                            "fullExpression": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.text_2",
+                            "fullExpression": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.text_2",
                             "matchedExpression": "@item.id.text_2",
                             "type": "item",
                             "fieldName": "id"
@@ -718,11 +770,11 @@
                       "exclude_from_translation": true,
                       "type": "set_variable",
                       "name": "set_variable_3",
-                      "_nested_name": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.set_variable_3",
+                      "_nested_name": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.set_variable_3",
                       "_dynamicFields": {
                         "_nested_name": [
                           {
-                            "fullExpression": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.set_variable_3",
+                            "fullExpression": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.set_variable_3",
                             "matchedExpression": "@item.id.set_variable_3",
                             "type": "item",
                             "fieldName": "id"
@@ -749,7 +801,7 @@
                       ],
                       "exclude_from_translation": true,
                       "name": "text_4",
-                      "_nested_name": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.text_4",
+                      "_nested_name": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.text_4",
                       "_dynamicFields": {
                         "value": [
                           {
@@ -767,7 +819,7 @@
                         ],
                         "_nested_name": [
                           {
-                            "fullExpression": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.text_4",
+                            "fullExpression": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.text_4",
                             "matchedExpression": "@item.id.text_4",
                             "type": "item",
                             "fieldName": "id"
@@ -790,11 +842,11 @@
                       "exclude_from_translation": true,
                       "type": "set_variable",
                       "name": "set_variable_5",
-                      "_nested_name": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.set_variable_5",
+                      "_nested_name": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.set_variable_5",
                       "_dynamicFields": {
                         "_nested_name": [
                           {
-                            "fullExpression": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.set_variable_5",
+                            "fullExpression": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.set_variable_5",
                             "matchedExpression": "@item.id.set_variable_5",
                             "type": "item",
                             "fieldName": "id"
@@ -811,11 +863,11 @@
                       "exclude_from_translation": true,
                       "type": "set_variable",
                       "name": "set_variable_6",
-                      "_nested_name": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.set_variable_6",
+                      "_nested_name": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.set_variable_6",
                       "_dynamicFields": {
                         "_nested_name": [
                           {
-                            "fullExpression": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id.set_variable_6",
+                            "fullExpression": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id.set_variable_6",
                             "matchedExpression": "@item.id.set_variable_6",
                             "type": "item",
                             "fieldName": "id"
@@ -830,7 +882,7 @@
                     }
                   ],
                   "name": "display_group_1_@item.id",
-                  "_nested_name": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id",
+                  "_nested_name": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id",
                   "_dynamicFields": {
                     "condition": [
                       {
@@ -856,7 +908,7 @@
                     ],
                     "_nested_name": [
                       {
-                        "fullExpression": "task_card_23.display_group_1.data_items_2.display_group_1_@item.id",
+                        "fullExpression": "task_card_24.display_group_1.data_items_2.display_group_1_@item.id",
                         "matchedExpression": "@item.id",
                         "type": "item",
                         "fieldName": "id"
@@ -878,7 +930,7 @@
                 }
               ],
               "name": "data_items_2",
-              "_nested_name": "task_card_23.display_group_1.data_items_2",
+              "_nested_name": "task_card_24.display_group_1.data_items_2",
               "_dynamicFields": {
                 "value": [
                   {
@@ -899,19 +951,19 @@
               "exclude_from_translation": true,
               "type": "set_variable",
               "name": "set_variable_3",
-              "_nested_name": "task_card_23.display_group_1.set_variable_3"
+              "_nested_name": "task_card_24.display_group_1.set_variable_3"
             },
             {
               "exclude_from_translation": true,
               "type": "set_variable",
               "name": "set_variable_4",
-              "_nested_name": "task_card_23.display_group_1.set_variable_4"
+              "_nested_name": "task_card_24.display_group_1.set_variable_4"
             },
             {
               "exclude_from_translation": true,
               "type": "set_variable",
               "name": "set_variable_5",
-              "_nested_name": "task_card_23.display_group_1.set_variable_5"
+              "_nested_name": "task_card_24.display_group_1.set_variable_5"
             },
             {
               "name": "son_tourteau_total",
@@ -922,7 +974,7 @@
               "condition": "@local.annee_choisie",
               "exclude_from_translation": true,
               "type": "set_variable",
-              "_nested_name": "task_card_23.display_group_1.son_tourteau_total",
+              "_nested_name": "task_card_24.display_group_1.son_tourteau_total",
               "_dynamicFields": {
                 "value": [
                   {
@@ -984,7 +1036,7 @@
               "condition": "@local.annee_choisie",
               "exclude_from_translation": true,
               "type": "set_variable",
-              "_nested_name": "task_card_23.display_group_1.besoin_animaux_upa",
+              "_nested_name": "task_card_24.display_group_1.besoin_animaux_upa",
               "_dynamicFields": {
                 "value": [
                   {
@@ -1041,7 +1093,7 @@
               "exclude_from_translation": true,
               "type": "set_variable",
               "name": "set_variable_8",
-              "_nested_name": "task_card_23.display_group_1.set_variable_8"
+              "_nested_name": "task_card_24.display_group_1.set_variable_8"
             },
             {
               "type": "display_group",
@@ -1059,7 +1111,7 @@
                   ],
                   "exclude_from_translation": true,
                   "name": "text_1",
-                  "_nested_name": "task_card_23.display_group_1.display_group_9.text_1",
+                  "_nested_name": "task_card_24.display_group_1.display_group_9.text_1",
                   "_dynamicFields": {
                     "value": [
                       {
@@ -1089,7 +1141,7 @@
                   ],
                   "exclude_from_translation": true,
                   "name": "text_2",
-                  "_nested_name": "task_card_23.display_group_1.display_group_9.text_2",
+                  "_nested_name": "task_card_24.display_group_1.display_group_9.text_2",
                   "_dynamicFields": {
                     "value": [
                       {
@@ -1117,13 +1169,13 @@
                 }
               ],
               "name": "display_group_9",
-              "_nested_name": "task_card_23.display_group_1.display_group_9"
+              "_nested_name": "task_card_24.display_group_1.display_group_9"
             },
             {
               "exclude_from_translation": true,
               "type": "set_variable",
               "name": "set_variable_10",
-              "_nested_name": "task_card_23.display_group_1.set_variable_10"
+              "_nested_name": "task_card_24.display_group_1.set_variable_10"
             },
             {
               "type": "data_items",
@@ -1148,11 +1200,11 @@
                       "exclude_from_translation": true,
                       "type": "set_variable",
                       "name": "set_variable_1",
-                      "_nested_name": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id.set_variable_1",
+                      "_nested_name": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id.set_variable_1",
                       "_dynamicFields": {
                         "_nested_name": [
                           {
-                            "fullExpression": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id.set_variable_1",
+                            "fullExpression": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id.set_variable_1",
                             "matchedExpression": "@item.id.set_variable_1",
                             "type": "item",
                             "fieldName": "id"
@@ -1178,7 +1230,7 @@
                       ],
                       "exclude_from_translation": true,
                       "name": "text_2",
-                      "_nested_name": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id.text_2",
+                      "_nested_name": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id.text_2",
                       "_dynamicFields": {
                         "value": [
                           {
@@ -1190,7 +1242,7 @@
                         ],
                         "_nested_name": [
                           {
-                            "fullExpression": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id.text_2",
+                            "fullExpression": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id.text_2",
                             "matchedExpression": "@item.id.text_2",
                             "type": "item",
                             "fieldName": "id"
@@ -1210,11 +1262,11 @@
                       "exclude_from_translation": true,
                       "type": "set_variable",
                       "name": "set_variable_3",
-                      "_nested_name": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id.set_variable_3",
+                      "_nested_name": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id.set_variable_3",
                       "_dynamicFields": {
                         "_nested_name": [
                           {
-                            "fullExpression": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id.set_variable_3",
+                            "fullExpression": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id.set_variable_3",
                             "matchedExpression": "@item.id.set_variable_3",
                             "type": "item",
                             "fieldName": "id"
@@ -1241,7 +1293,7 @@
                       ],
                       "exclude_from_translation": true,
                       "name": "text_4",
-                      "_nested_name": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id.text_4",
+                      "_nested_name": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id.text_4",
                       "_dynamicFields": {
                         "value": [
                           {
@@ -1265,7 +1317,7 @@
                         ],
                         "_nested_name": [
                           {
-                            "fullExpression": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id.text_4",
+                            "fullExpression": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id.text_4",
                             "matchedExpression": "@item.id.text_4",
                             "type": "item",
                             "fieldName": "id"
@@ -1291,11 +1343,11 @@
                       "exclude_from_translation": true,
                       "type": "set_variable",
                       "name": "set_variable_5",
-                      "_nested_name": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id.set_variable_5",
+                      "_nested_name": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id.set_variable_5",
                       "_dynamicFields": {
                         "_nested_name": [
                           {
-                            "fullExpression": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id.set_variable_5",
+                            "fullExpression": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id.set_variable_5",
                             "matchedExpression": "@item.id.set_variable_5",
                             "type": "item",
                             "fieldName": "id"
@@ -1310,7 +1362,7 @@
                     }
                   ],
                   "name": "display_group_1_@item.id",
-                  "_nested_name": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id",
+                  "_nested_name": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id",
                   "_dynamicFields": {
                     "name": [
                       {
@@ -1322,7 +1374,7 @@
                     ],
                     "_nested_name": [
                       {
-                        "fullExpression": "task_card_23.display_group_1.data_items_11.display_group_1_@item.id",
+                        "fullExpression": "task_card_24.display_group_1.data_items_11.display_group_1_@item.id",
                         "matchedExpression": "@item.id",
                         "type": "item",
                         "fieldName": "id"
@@ -1338,7 +1390,7 @@
                 }
               ],
               "name": "data_items_11",
-              "_nested_name": "task_card_23.display_group_1.data_items_11",
+              "_nested_name": "task_card_24.display_group_1.data_items_11",
               "_dynamicFields": {
                 "value": [
                   {
@@ -1357,11 +1409,11 @@
             }
           ],
           "name": "display_group_1",
-          "_nested_name": "task_card_23.display_group_1"
+          "_nested_name": "task_card_24.display_group_1"
         }
       ],
-      "name": "task_card_23",
-      "_nested_name": "task_card_23",
+      "name": "task_card_24",
+      "_nested_name": "task_card_24",
       "_dynamicFields": {
         "condition": [
           {
@@ -1399,12 +1451,6 @@
     {
       "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_25",
-      "_nested_name": "set_variable_25"
-    },
-    {
-      "exclude_from_translation": true,
-      "type": "set_variable",
       "name": "set_variable_26",
       "_nested_name": "set_variable_26"
     },
@@ -1415,8 +1461,14 @@
       "_nested_name": "set_variable_27"
     },
     {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_28",
+      "_nested_name": "set_variable_28"
+    },
+    {
       "type": "display_group",
-      "condition": "!@local.last_upa_entry && @local.annee_choisie",
+      "condition": "@local.annee_choisie && !@local.annee_a_donnees",
       "style_list": [
         "padding: 22px 16px",
         "margin: 10px 12px",
@@ -1427,6 +1479,7 @@
       "rows": [
         {
           "type": "text",
+          "name": "no_data",
           "value": "@global.no_data_text",
           "_translations": {
             "value": {}
@@ -1437,8 +1490,7 @@
             "font-size: 15px"
           ],
           "exclude_from_translation": true,
-          "name": "text_1",
-          "_nested_name": "display_group_28.text_1",
+          "_nested_name": "display_group_29.no_data",
           "_dynamicFields": {
             "value": [
               {
@@ -1456,38 +1508,32 @@
           }
         }
       ],
-      "name": "display_group_28",
-      "_nested_name": "display_group_28",
+      "name": "display_group_29",
+      "_nested_name": "display_group_29",
       "_dynamicFields": {
         "condition": [
           {
-            "fullExpression": "!@local.last_upa_entry && @local.annee_choisie",
-            "matchedExpression": "!@local.last_upa_entry",
-            "type": "local",
-            "fieldName": "last_upa_entry"
-          },
-          {
-            "fullExpression": "!@local.last_upa_entry && @local.annee_choisie",
+            "fullExpression": "@local.annee_choisie && !@local.annee_a_donnees",
             "matchedExpression": "@local.annee_choisie",
             "type": "local",
             "fieldName": "annee_choisie"
+          },
+          {
+            "fullExpression": "@local.annee_choisie && !@local.annee_a_donnees",
+            "matchedExpression": "!@local.annee_a_donnees",
+            "type": "local",
+            "fieldName": "annee_a_donnees"
           }
         ]
       },
       "_dynamicDependencies": {
-        "!@local.last_upa_entry": [
+        "@local.annee_choisie": [
           "condition"
         ],
-        "@local.annee_choisie": [
+        "!@local.annee_a_donnees": [
           "condition"
         ]
       }
-    },
-    {
-      "exclude_from_translation": true,
-      "type": "set_variable",
-      "name": "set_variable_30",
-      "_nested_name": "set_variable_30"
     }
   ],
   "_source": {

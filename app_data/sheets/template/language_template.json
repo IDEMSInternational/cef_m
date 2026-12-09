@@ -9,6 +9,13 @@
       "_translations": {
         "value": {}
       },
+      "style_list": [
+        "text-align: center",
+        "font-size: 20px",
+        "font-weight: bold",
+        "color: #3a1a08",
+        "margin: 8px 0 16px 0"
+      ],
       "exclude_from_translation": true,
       "name": "text_2",
       "_nested_name": "text_2",
@@ -153,39 +160,59 @@
       "_nested_name": "set_variable_8"
     },
     {
-      "type": "button",
-      "value": "@global.btn_continue",
-      "_translations": {
-        "value": {}
+      "type": "display_group",
+      "parameter_list": {
+        "sticky": "bottom"
       },
-      "action_list": [
-        {
-          "trigger": "click",
-          "action_id": "go_to",
-          "args": [
-            "section_screen"
-          ],
-          "_raw": "click | go_to: section_screen"
-        }
+      "style_list": [
+        "position: fixed",
+        "bottom: 80px",
+        "left: 0",
+        "width: 100%",
+        "box-sizing: border-box",
+        "padding: 12px 24px",
+        "z-index: 100"
       ],
       "exclude_from_translation": true,
-      "name": "button_9",
-      "_nested_name": "button_9",
-      "_dynamicFields": {
-        "value": [
-          {
-            "fullExpression": "@global.btn_continue",
-            "matchedExpression": "@global.btn_continue",
-            "type": "global",
-            "fieldName": "btn_continue"
+      "rows": [
+        {
+          "type": "button",
+          "value": "@global.btn_continue",
+          "_translations": {
+            "value": {}
+          },
+          "action_list": [
+            {
+              "trigger": "click",
+              "action_id": "go_to",
+              "args": [
+                "bienvenue_page"
+              ],
+              "_raw": "click | go_to: bienvenue_page"
+            }
+          ],
+          "exclude_from_translation": true,
+          "name": "button_1",
+          "_nested_name": "display_group_9.button_1",
+          "_dynamicFields": {
+            "value": [
+              {
+                "fullExpression": "@global.btn_continue",
+                "matchedExpression": "@global.btn_continue",
+                "type": "global",
+                "fieldName": "btn_continue"
+              }
+            ]
+          },
+          "_dynamicDependencies": {
+            "@global.btn_continue": [
+              "value"
+            ]
           }
-        ]
-      },
-      "_dynamicDependencies": {
-        "@global.btn_continue": [
-          "value"
-        ]
-      }
+        }
+      ],
+      "name": "display_group_9",
+      "_nested_name": "display_group_9"
     }
   ],
   "_source": {
