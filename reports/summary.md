@@ -4,31 +4,30 @@
 | type | count |
 | --- | --- |
 | audio | 347 |
-| button | 226 |
-| data_items | 102 |
+| button | 227 |
+| data_items | 105 |
 | date_time_picker | 12 |
-| display_grid | 1 |
-| display_group | 858 |
-| end | 1 |
+| display_grid | 3 |
+| display_group | 873 |
 | html | 3 |
-| image | 375 |
-| map | 7 |
+| image | 382 |
+| map | 4 |
 | plh_module_list_item | 10 |
 | radio_button_grid | 26 |
 | radio_group | 1 |
 | radio_list | 25 |
-| round_button | 148 |
+| round_button | 149 |
 | set_field | 32 |
-| set_variable | 1531 |
+| set_variable | 1549 |
 | simple_checkbox | 10 |
 | subtitle | 175 |
-| task_card | 3 |
+| task_card | 5 |
 | task_progress_bar | 10 |
-| template | 26 |
-| text | 1169 |
+| template | 25 |
+| text | 1153 |
 | text_area | 10 |
 | text_box | 237 |
-| title | 136 |
+| title | 131 |
 </details>
 
 <details >
@@ -37,14 +36,15 @@
 | type | count |
 | --- | --- |
 | add_data | 4 |
+| carte_superficie_totale | 1 |
 | emit: completed | 137 |
 | emit: force_reload | 1 |
 | emit: force_reprocess | 3 |
 | emit: set_language | 1 |
 | emit: uncompleted | 144 |
-| go_to | 47 |
+| go_to | 50 |
 | set_data | 74 |
-| set_field | 768 |
+| set_field | 773 |
 | set_local | 28 |
 </details>
 
@@ -53,8 +53,8 @@
 
 | assets | KB | MB |
 | --- | --- | --- |
-| total | 46112 KB | 46.1 MB |
-| unused | 186235 KB | 186.2 MB |
+| total | 45998 KB | 46 MB |
+| unused | 185668 KB | 185.7 MB |
 </details>
 
 <details open>
@@ -249,13 +249,9 @@ Assets that appear in app-data but do not have references within sheets
 | audio/Superficie/Alimentation humaine/total_besoin_bm.mp3 | 50.6 |
 | audio/Superficie/Alimentation humaine/total_besoin_fr.mp3 | 38.7 |
 | audio/Superficie/Recap_sup_est_bm(1).mp3 | 112.7 |
-| audio/Superficie/Recap_sup_est_bm.mp3 | 112.7 |
 | audio/Superficie/Recap_sup_est_fr(1).mp3 | 112.7 |
-| audio/Superficie/Recap_sup_est_fr.mp3 | 112.7 |
 | audio/Superficie/Recap_sup_mes_bm(1).mp3 | 125.4 |
-| audio/Superficie/Recap_sup_mes_bm.mp3 | 125.4 |
 | audio/Superficie/Recap_sup_mes_fr(1).mp3 | 132.2 |
-| audio/Superficie/Recap_sup_mes_fr.mp3 | 132.2 |
 | audio/Superficie/Type_variete_bm.mp3 | 46.3 |
 | audio/Superficie/Type_variete_fr.mp3 | 39.5 |
 | audio/Superficie/annee_saison_bm.mp3 | 20.6 |
@@ -658,7 +654,7 @@ Assets that appear in app-data but do not have references within sheets
 | images/cycle3_.jpg | 59.7 |
 | images/cycle4_.jpg | 60.4 |
 | images/cycle5_.jpg | 62.9 |
-| images/desherbage.jpg | 16.8 |
+| images/desherbage.jpg | 4 |
 | images/embouche_bovine.jpg | 18.4 |
 | images/embouche_ovine.jpg | 18.1 |
 | images/farming.png | 16.3 |
@@ -678,7 +674,7 @@ Assets that appear in app-data but do not have references within sheets
 | images/info_icon.jpg | 8.3 |
 | images/insecticide.jpg | 3 |
 | images/istockphoto.jpg | 14.7 |
-| images/labour.jpg | 4.5 |
+| images/labour.jpg | 23.1 |
 | images/logout.png | 14.8 |
 | images/mohamed.jpeg | 36.1 |
 | images/npk.jpg | 4.3 |
@@ -698,7 +694,6 @@ Assets that appear in app-data but do not have references within sheets
 | images/superficie.jpg | 4.2 |
 | images/transhumance.jpg | 65.3 |
 | images/type_fumure (2).jpg | 88.2 |
-| images/type_sol.jpg | 90.3 |
 | images/uree.jpg | 4.4 |
 | images/volume.png | 14.4 |
 | images/welcome_farmer.jpg | 89.6 |
@@ -1261,11 +1256,11 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/besoin_upa.jpg | 13.5 | 1 |
 | images/besoins  planifiés.png | 1986.7 | 1 |
 | images/bienvenue.png | 1173.8 | 1 |
-| images/bissap.jpg | 17.3 | 4 |
+| images/bissap.jpg | 5.3 | 4 |
 | images/boeuf_labour.jpg | 14.2 | 1 |
 | images/boeufs_labour.jpg | 16.7 | 1 |
 | images/botte.jpg | 5.2 | 1 |
-| images/bottom_image.svg | 6.8 | 1 |
+| images/bottom_image.svg | 6.8 | 2 |
 | images/bovin_embouche.jpg | 235.6 | 1 |
 | images/buttage_cfa.jpg | 15.2 | 1 |
 | images/butter.jpg | 20.1 | 1 |
@@ -1301,20 +1296,20 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/eye.png | 13.5 | 1 |
 | images/female.jpg | 16.5 | 1 |
 | images/femme_adult.jpg | 21 | 1 |
-| images/fertilite.jpg | 72.1 | 1 |
+| images/fertilite.jpg | 72.1 | 2 |
 | images/flacon.jpg | 4 | 3 |
-| images/fonio.jpg | 18 | 4 |
-| images/fourrage.jpg | 3.6 | 5 |
+| images/fonio.jpg | 6.1 | 4 |
+| images/fourrage.jpg | 22 | 5 |
 | images/fumure.jpg | 6.6 | 1 |
 | images/genisse.jpg | 17.8 | 1 |
 | images/gps_local.jpg | 17.5 | 1 |
 | images/grenier.jpg | 250.8 | 1 |
 | images/groupe_a.jpg | 87.4 | 2 |
-| images/groupe_b.jpg | 288.2 | 2 |
+| images/groupe_b.jpg | 88.6 | 2 |
 | images/groupe_c.jpg | 82.5 | 2 |
 | images/groupe_d.jpg | 68.3 | 2 |
 | images/groupe_m.jpg | 361.7 | 1 |
-| images/herbicide_cfa.jpg | 13.1 | 2 |
+| images/herbicide_cfa.jpg | 13.4 | 2 |
 | images/herse.jpg | 17.4 | 1 |
 | images/homme_adult.jpg | 19 | 1 |
 | images/icons/Ensign_of_France.svg.webp | 0.1 | 1 |
@@ -1349,7 +1344,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/oui.jpg | 4.9 | 1 |
 | images/pas_observ.jpg | 13.7 | 1 |
 | images/patate_douce.jpg | 4.1 | 4 |
-| images/pente.jpg | 3.1 | 1 |
+| images/pente.jpg | 3.1 | 3 |
 | images/photo.jpg | 4.6 | 1 |
 | images/pigeon.jpg | 17.1 | 1 |
 | images/pintade.jpg | 15.6 | 1 |
@@ -1389,7 +1384,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/sup_riz.jpg | 16.8 | 1 |
 | images/sup_sorgho.jpg | 4.8 | 1 |
 | images/sup_tot.jpg | 6.8 | 2 |
-| images/superf_champ.jpg | 4 | 2 |
+| images/superf_champ.jpg | 4 | 4 |
 | images/superf_fumure.jpg | 17.7 | 1 |
 | images/superf_geoloca.jpg | 4.4 | 1 |
 | images/superf_unit.jpg | 2.9 | 12 |
@@ -1401,6 +1396,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/traitement.jpg | 12.7 | 1 |
 | images/transport_fumure.jpg | 132.2 | 1 |
 | images/travailleurs.jpg | 40.2 | 1 |
+| images/type_sol.jpg | 90.3 | 1 |
 | images/unit_fumure.jpg | 21.1 | 5 |
 | images/universite.jpg | 114.6 | 1 |
 | images/vache_lait.jpg | 17.4 | 1 |
@@ -1420,7 +1416,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 
 | type | subtype | total |
 | --- | --- | --- |
-| data_list |  | 76 |
+| data_list |  | 75 |
 | data_list | app_config_language_list | 1 |
 | global |  | 13 |
 | template |  | 184 |

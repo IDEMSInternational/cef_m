@@ -1,0 +1,244 @@
+{
+  "flow_type": "template",
+  "flow_name": "carte_parcelles",
+  "status": "released",
+  "rows": [
+    {
+      "type": "set_variable",
+      "name": "selected_numero_champ",
+      "value": 1,
+      "exclude_from_translation": true
+    },
+    {
+      "type": "set_variable",
+      "name": "selected_numero_parcelle",
+      "value": 1,
+      "exclude_from_translation": true
+    },
+    {
+      "type": "set_variable",
+      "name": "nom_champ",
+      "value": 1,
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "text",
+      "value": "@global.choix_parcelle",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_grid",
+      "parameter_list": "item_width: 90px; item_border: none; grid_width: 100%; grid_gap: 3px",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_data_items",
+      "value": "@data.parcelles_champs",
+      "parameter_list": "filter: @item.upa_code == @fields.upa_code && @item.year == @fields.annee_choisie",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "button",
+      "value": "@item.nom @item.numero_parcelle",
+      "action_list": "click | set_local: selected_numero_parcelle: @item.numero_parcelle;\nclick | set_local: selected_numero_champ: @item.champ_id;\nclick | set_local: nom_champ: @item.nom;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_data_items",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_grid",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "map",
+      "name": "filtered_map",
+      "parameter_list": "data_list: parcelles_champs; geometry_field_name: trace_superficie; editable: false; filter: @item.numero_parcelle == @local.selected_numero_parcelle && @item.upa_code == @fields.upa_code && @item.year == @fields.annee_choisie && @item.champ_id == @local.selected_numero_champ; center_lon: @fields.mali_lon; center_lat: @fields.mali_lat; zoom: 5;",
+      "style_list": "height: 400px",
+      "exclude_from_translation": true,
+      "comments": "Group c matches nothing, which clears the map rather than leaving the previous shapes on it"
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_task_card",
+      "style_list": "padding-bottom: 50px;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_data_items",
+      "value": "@data.parcelles_champs",
+      "parameter_list": "filter: @item.numero_parcelle == @local.selected_numero_parcelle && @item.upa_code == @fields.upa_code && @item.year == @fields.annee_choisie && @item.champ_id == @local.selected_numero_champ",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "title",
+      "value": "@global.carte_parcelle_num",
+      "style_list": "text-align: center;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "parameter_list": "style: column",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "style_list": "align-items: center;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "image",
+      "value": "images/fertilite.jpg",
+      "style_list": "width:60px; height:60px;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "text",
+      "value": "@global.carte_fertilite_sol",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "style_list": "align-items: center;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "image",
+      "value": "images/pente.jpg",
+      "style_list": "width:60px; height:60px;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "text",
+      "value": "@global.carte_nbre_arbre",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "style_list": "align-items: center;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "image",
+      "value": "images/superf_champ.jpg",
+      "style_list": "width:60px; height:60px;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "text",
+      "value": "@global.carte_superficie_parcelle",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "style_list": "align-items: center;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "image",
+      "value": "@calc(['mais','mil','sorgho','coton','arachide','fourrage','fonio','riz','sesame','wouandzou','patate_douce','bissap','soja'].includes((@item.crop_id || '').toLowerCase().trim()) ? 'images/' + @item.crop_id + '.jpg' : 'images/autre.jpeg')",
+      "style_list": "width:60px; height:60px;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "text",
+      "value": "@global.carte_sup_primaire",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "parameter_list": "style:column",
+      "style_list": "align-items: center;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "text",
+      "value": "@global.carte_nom_variete",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "text",
+      "value": "@global.carte_type_variete",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_data_items",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_task_card",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "round_button",
+      "action_list": "click | go_to: carte_champs;",
+      "parameter_list": "icon_src: arrow-back;\nvariant: no-background;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "text",
+      "value": "@global.back",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    }
+  ]
+}

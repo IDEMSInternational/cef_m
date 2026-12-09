@@ -7,9 +7,6 @@
       "exclude_from_translation": true
     },
     {
-      "exclude_from_translation": true
-    },
-    {
       "type": "begin_template",
       "value": "evaluation_page_entete",
       "exclude_from_translation": true
@@ -21,10 +18,6 @@
     },
     {
       "type": "end_template",
-      "exclude_from_translation": true
-    },
-    {
-      "value": "@global.no_data_text",
       "exclude_from_translation": true
     },
     {
@@ -58,56 +51,8 @@
       "exclude_from_translation": true
     },
     {
-      "exclude_from_translation": true
-    },
-    {
-      "exclude_from_translation": true
-    },
-    {
-      "exclude_from_translation": true
-    },
-    {
-      "exclude_from_translation": true
-    },
-    {
-      "exclude_from_translation": true
-    },
-    {
-      "type": "map",
-      "name": "main_map1",
-      "parameter_list": "data_list: map_drawing_data;\ncenter_lon: -3.996166;\ncenter_lat: 17.570692;\nzoom: 5;",
-      "style_list": "height: 400px ",
-      "exclude_from_translation": true
-    },
-    {
-      "exclude_from_translation": true
-    },
-    {
-      "type": "begin_data_items",
-      "value": "@data.map_drawing_data",
-      "exclude_from_translation": true
-    },
-    {
-      "exclude_from_translation": true
-    },
-    {
-      "type": "text",
-      "value": "@calc(JSON.stringify(@item.properties))",
-      "exclude_from_translation": true
-    },
-    {
-      "exclude_from_translation": true
-    },
-    {
-      "type": "text",
-      "value": "@calc(JSON.stringify(@item.geometry))",
-      "exclude_from_translation": true
-    },
-    {
-      "exclude_from_translation": true
-    },
-    {
-      "type": "end_data_items",
+      "name": "annee_a_donnees",
+      "value": "@calc(Object.values(@data.parcelles_champs || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
       "exclude_from_translation": true
     },
     {
@@ -118,18 +63,212 @@
     },
     {
       "type": "begin_display_group",
-      "condition": "@local.annee_choisie",
+      "parameter_list": "style: column",
+      "condition": "@local.annee_choisie && @local.annee_a_donnees",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "set_variable",
+      "name": "selected_numero_champ",
+      "value": 1,
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "name": "mali_lon",
+      "value": "-3.996166",
+      "exclude_from_translation": true
+    },
+    {
+      "name": "mali_lat",
+      "value": "17.570692",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_grid",
+      "parameter_list": "item_width: 130px; item_border: none; grid_width: 80%; grid_gap: 10px",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_data_items",
+      "value": "@data.champs",
+      "parameter_list": "filter: @item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "button",
+      "value": "@item.nom ",
+      "action_list": "click | set_field: selected_numero_champ: @item.id;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_data_items",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_grid",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "map",
+      "name": "filtered_map",
+      "parameter_list": "data_list: parcelles_champs; geometry_field_name: trace_superficie; editable: false; filter: @item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.champ_id == @fields.selected_numero_champ; center_lon: @local.mali_lon; center_lat: @local.mali_lat; zoom: 5;",
+      "style_list": "height: 400px",
+      "exclude_from_translation": true,
+      "comments": "Group c matches nothing, which clears the map rather than leaving the previous shapes on it"
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_task_card",
+      "style_list": "padding-bottom: 50px;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_data_items",
+      "value": "@data.champs",
+      "parameter_list": "filter: @item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.id == @fields.selected_numero_champ",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "title",
+      "value": "@item.nom",
+      "style_list": "text-align: center;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "parameter_list": "style: column",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "style_list": "align-items: center;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "image",
+      "value": "images/type_sol.jpg",
+      "style_list": "width:60px; height:60px;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "text",
+      "value": "@global.carte_type_sol",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "action_list": "carte_superficie_totale",
+      "style_list": "align-items: center;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "image",
+      "value": "images/pente.jpg",
+      "style_list": "width:60px; height:60px;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "text",
+      "value": "@global.carte_pente_sol",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "style_list": "align-items: center;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "image",
+      "value": "images/superf_champ.jpg",
+      "style_list": "width:60px; height:60px;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "text",
+      "value": "@global.carte_superficie_totale",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_data_items",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_task_card",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "button",
+      "value": "@global.affichage_parcelle",
+      "action_list": "click | set_field: selected_numero_champ: @local.selected_numero_champ;\nclick | set_field: mali_lon: @local.mali_lon;\nclick | set_field: mali_lat: @local.mali_lat;\nclick | set_field: annee_choisie: @local.annee_choisie;\n\n\nclick | go_to: carte_parcelles;",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "condition": "@local.annee_choisie && !@local.annee_a_donnees",
       "style_list": "padding: 22px 16px; margin: 10px 12px; background: #fff7ed;text-align: center;",
       "exclude_from_translation": true
     },
     {
       "type": "text",
-      "value": "Les informations du map ne sont pas encore disponible",
+      "name": "no_data",
+      "value": "@global.no_data_text",
       "style_list": "color: #9a3412; font-weight: 700; font-size: 15px;",
       "exclude_from_translation": true
     },
     {
       "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
       "exclude_from_translation": true
     }
   ]

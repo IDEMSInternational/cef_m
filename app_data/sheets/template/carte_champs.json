@@ -10,12 +10,6 @@
       "_nested_name": "set_variable_2"
     },
     {
-      "exclude_from_translation": true,
-      "type": "set_variable",
-      "name": "set_variable_3",
-      "_nested_name": "set_variable_3"
-    },
-    {
       "type": "template",
       "value": "evaluation_page_entete",
       "exclude_from_translation": true,
@@ -35,41 +29,16 @@
       "_nested_name": "evaluation_page_entete"
     },
     {
-      "value": "@global.no_data_text",
-      "_translations": {
-        "value": {}
-      },
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_5",
+      "_nested_name": "set_variable_5"
+    },
+    {
       "exclude_from_translation": true,
       "type": "set_variable",
       "name": "set_variable_6",
-      "_nested_name": "set_variable_6",
-      "_dynamicFields": {
-        "value": [
-          {
-            "fullExpression": "@global.no_data_text",
-            "matchedExpression": "@global.no_data_text",
-            "type": "global",
-            "fieldName": "no_data_text"
-          }
-        ]
-      },
-      "_dynamicDependencies": {
-        "@global.no_data_text": [
-          "value"
-        ]
-      }
-    },
-    {
-      "exclude_from_translation": true,
-      "type": "set_variable",
-      "name": "set_variable_7",
-      "_nested_name": "set_variable_7"
-    },
-    {
-      "exclude_from_translation": true,
-      "type": "set_variable",
-      "name": "set_variable_8",
-      "_nested_name": "set_variable_8"
+      "_nested_name": "set_variable_6"
     },
     {
       "type": "text",
@@ -78,8 +47,8 @@
         "value": {}
       },
       "exclude_from_translation": true,
-      "name": "text_9",
-      "_nested_name": "text_9",
+      "name": "text_7",
+      "_nested_name": "text_7",
       "_dynamicFields": {
         "value": [
           {
@@ -119,8 +88,8 @@
         "max": "@calc(now())"
       },
       "exclude_from_translation": true,
-      "name": "date_time_picker_10",
-      "_nested_name": "date_time_picker_10",
+      "name": "date_time_picker_8",
+      "_nested_name": "date_time_picker_8",
       "_dynamicFields": {
         "value": [
           {
@@ -153,14 +122,14 @@
     {
       "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_11",
-      "_nested_name": "set_variable_11"
+      "name": "set_variable_9",
+      "_nested_name": "set_variable_9"
     },
     {
       "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_12",
-      "_nested_name": "set_variable_12"
+      "name": "set_variable_10",
+      "_nested_name": "set_variable_10"
     },
     {
       "name": "annee_choisie",
@@ -218,22 +187,1080 @@
       }
     },
     {
+      "name": "annee_a_donnees",
+      "value": "@calc(Object.values(@data.parcelles_champs || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+      "_translations": {
+        "value": {}
+      },
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "_nested_name": "annee_a_donnees",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@calc(Object.values(@data.parcelles_champs || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+            "matchedExpression": "@data.parcelles_champs",
+            "type": "data",
+            "fieldName": "parcelles_champs"
+          },
+          {
+            "fullExpression": "@calc(Object.values(@data.parcelles_champs || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+            "matchedExpression": "@fields.upa_code",
+            "type": "fields",
+            "fieldName": "upa_code"
+          },
+          {
+            "fullExpression": "@calc(Object.values(@data.parcelles_champs || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+            "matchedExpression": "@local.annee_choisie",
+            "type": "local",
+            "fieldName": "annee_choisie"
+          },
+          {
+            "fullExpression": "@calc(Object.values(@data.parcelles_champs || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+            "matchedExpression": "@calc(Object.values(@data.parcelles_champs || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))",
+            "type": "calc",
+            "fieldName": "Object.values(@data.parcelles_champs || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie))"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@data.parcelles_champs": [
+          "value"
+        ],
+        "@fields.upa_code": [
+          "value"
+        ],
+        "@local.annee_choisie": [
+          "value"
+        ],
+        "@calc(Object.values(@data.parcelles_champs || {}).some(item => String(item.upa_code) === String(@fields.upa_code) && String(item.year) === String(@local.annee_choisie)))": [
+          "value"
+        ]
+      }
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_13",
+      "_nested_name": "set_variable_13"
+    },
+    {
       "exclude_from_translation": true,
       "type": "set_variable",
       "name": "set_variable_14",
       "_nested_name": "set_variable_14"
     },
     {
-      "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_15",
-      "_nested_name": "set_variable_15"
+      "name": "selected_numero_champ",
+      "value": 1,
+      "exclude_from_translation": true,
+      "_nested_name": "selected_numero_champ"
     },
     {
       "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_16",
-      "_nested_name": "set_variable_16"
+      "name": "set_variable_2",
+      "_nested_name": "set_variable_2"
+    },
+    {
+      "name": "mali_lon",
+      "value": "-3.996166",
+      "_translations": {
+        "value": {}
+      },
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "_nested_name": "mali_lon"
+    },
+    {
+      "name": "mali_lat",
+      "value": "17.570692",
+      "_translations": {
+        "value": {}
+      },
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "_nested_name": "mali_lat"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_5",
+      "_nested_name": "set_variable_5"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_8",
+      "_nested_name": "set_variable_8"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_10",
+      "_nested_name": "set_variable_10"
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_11",
+      "_nested_name": "set_variable_11"
+    },
+    {
+      "type": "display_group",
+      "parameter_list": {
+        "style": "column"
+      },
+      "condition": "@local.annee_choisie && @local.annee_a_donnees",
+      "exclude_from_translation": true,
+      "rows": [
+        {
+          "type": "display_grid",
+          "parameter_list": {
+            "item_width": "130px",
+            "item_border": "none",
+            "grid_width": "80%",
+            "grid_gap": "10px"
+          },
+          "exclude_from_translation": true,
+          "rows": [
+            {
+              "type": "data_items",
+              "value": "@data.champs",
+              "parameter_list": {
+                "filter": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie"
+              },
+              "exclude_from_translation": true,
+              "rows": [
+                {
+                  "type": "button",
+                  "value": "@item.nom",
+                  "_translations": {
+                    "value": {}
+                  },
+                  "action_list": [
+                    {
+                      "trigger": "click",
+                      "action_id": "set_field",
+                      "args": [
+                        "selected_numero_champ",
+                        "@item.id"
+                      ],
+                      "_raw": "click | set_field: selected_numero_champ: @item.id"
+                    }
+                  ],
+                  "exclude_from_translation": true,
+                  "name": "button_1_@item.id",
+                  "_nested_name": "display_group_15.display_grid_6.data_items_1.button_1_@item.id",
+                  "_dynamicFields": {
+                    "value": [
+                      {
+                        "fullExpression": "@item.nom",
+                        "matchedExpression": "@item.nom",
+                        "type": "item",
+                        "fieldName": "nom"
+                      }
+                    ],
+                    "action_list": {
+                      "0": {
+                        "args": {
+                          "1": [
+                            {
+                              "fullExpression": "@item.id",
+                              "matchedExpression": "@item.id",
+                              "type": "item",
+                              "fieldName": "id"
+                            }
+                          ]
+                        },
+                        "_raw": [
+                          {
+                            "fullExpression": "click | set_field: selected_numero_champ: @item.id",
+                            "matchedExpression": "@item.id",
+                            "type": "item",
+                            "fieldName": "id"
+                          }
+                        ]
+                      }
+                    },
+                    "name": [
+                      {
+                        "fullExpression": "button_1_@item.id",
+                        "matchedExpression": "@item.id",
+                        "type": "item",
+                        "fieldName": "id"
+                      }
+                    ],
+                    "_nested_name": [
+                      {
+                        "fullExpression": "display_group_15.display_grid_6.data_items_1.button_1_@item.id",
+                        "matchedExpression": "@item.id",
+                        "type": "item",
+                        "fieldName": "id"
+                      }
+                    ]
+                  },
+                  "_dynamicDependencies": {
+                    "@item.nom": [
+                      "value"
+                    ],
+                    "@item.id": [
+                      "action_list.0.args.1",
+                      "action_list.0._raw",
+                      "name",
+                      "_nested_name"
+                    ]
+                  }
+                }
+              ],
+              "name": "data_items_1",
+              "_nested_name": "display_group_15.display_grid_6.data_items_1",
+              "_dynamicFields": {
+                "value": [
+                  {
+                    "fullExpression": "@data.champs",
+                    "matchedExpression": "@data.champs",
+                    "type": "data",
+                    "fieldName": "champs"
+                  }
+                ],
+                "parameter_list": {
+                  "filter": [
+                    {
+                      "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie",
+                      "matchedExpression": "@item.upa_code",
+                      "type": "item",
+                      "fieldName": "upa_code"
+                    },
+                    {
+                      "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie",
+                      "matchedExpression": "@fields.upa_code",
+                      "type": "fields",
+                      "fieldName": "upa_code"
+                    },
+                    {
+                      "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie",
+                      "matchedExpression": "@item.year",
+                      "type": "item",
+                      "fieldName": "year"
+                    },
+                    {
+                      "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie",
+                      "matchedExpression": "@local.annee_choisie",
+                      "type": "local",
+                      "fieldName": "annee_choisie"
+                    }
+                  ]
+                }
+              },
+              "_dynamicDependencies": {
+                "@data.champs": [
+                  "value"
+                ],
+                "@item.upa_code": [
+                  "parameter_list.filter"
+                ],
+                "@fields.upa_code": [
+                  "parameter_list.filter"
+                ],
+                "@item.year": [
+                  "parameter_list.filter"
+                ],
+                "@local.annee_choisie": [
+                  "parameter_list.filter"
+                ]
+              }
+            }
+          ],
+          "name": "display_grid_6",
+          "_nested_name": "display_group_15.display_grid_6"
+        },
+        {
+          "type": "map",
+          "name": "filtered_map",
+          "parameter_list": {
+            "data_list": "parcelles_champs",
+            "geometry_field_name": "trace_superficie",
+            "editable": "false",
+            "filter": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.champ_id == @fields.selected_numero_champ",
+            "center_lon": "@local.mali_lon",
+            "center_lat": "@local.mali_lat",
+            "zoom": "5"
+          },
+          "style_list": [
+            "height: 400px"
+          ],
+          "exclude_from_translation": true,
+          "_nested_name": "display_group_15.filtered_map",
+          "_dynamicFields": {
+            "parameter_list": {
+              "filter": [
+                {
+                  "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.champ_id == @fields.selected_numero_champ",
+                  "matchedExpression": "@item.upa_code",
+                  "type": "item",
+                  "fieldName": "upa_code"
+                },
+                {
+                  "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.champ_id == @fields.selected_numero_champ",
+                  "matchedExpression": "@fields.upa_code",
+                  "type": "fields",
+                  "fieldName": "upa_code"
+                },
+                {
+                  "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.champ_id == @fields.selected_numero_champ",
+                  "matchedExpression": "@item.year",
+                  "type": "item",
+                  "fieldName": "year"
+                },
+                {
+                  "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.champ_id == @fields.selected_numero_champ",
+                  "matchedExpression": "@local.annee_choisie",
+                  "type": "local",
+                  "fieldName": "annee_choisie"
+                },
+                {
+                  "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.champ_id == @fields.selected_numero_champ",
+                  "matchedExpression": "@item.champ_id",
+                  "type": "item",
+                  "fieldName": "champ_id"
+                },
+                {
+                  "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.champ_id == @fields.selected_numero_champ",
+                  "matchedExpression": "@fields.selected_numero_champ",
+                  "type": "fields",
+                  "fieldName": "selected_numero_champ"
+                }
+              ],
+              "center_lon": [
+                {
+                  "fullExpression": "@local.mali_lon",
+                  "matchedExpression": "@local.mali_lon",
+                  "type": "local",
+                  "fieldName": "mali_lon"
+                }
+              ],
+              "center_lat": [
+                {
+                  "fullExpression": "@local.mali_lat",
+                  "matchedExpression": "@local.mali_lat",
+                  "type": "local",
+                  "fieldName": "mali_lat"
+                }
+              ]
+            }
+          },
+          "_dynamicDependencies": {
+            "@item.upa_code": [
+              "parameter_list.filter"
+            ],
+            "@fields.upa_code": [
+              "parameter_list.filter"
+            ],
+            "@item.year": [
+              "parameter_list.filter"
+            ],
+            "@local.annee_choisie": [
+              "parameter_list.filter"
+            ],
+            "@item.champ_id": [
+              "parameter_list.filter"
+            ],
+            "@fields.selected_numero_champ": [
+              "parameter_list.filter"
+            ],
+            "@local.mali_lon": [
+              "parameter_list.center_lon"
+            ],
+            "@local.mali_lat": [
+              "parameter_list.center_lat"
+            ]
+          }
+        },
+        {
+          "type": "task_card",
+          "style_list": [
+            "padding-bottom: 50px"
+          ],
+          "exclude_from_translation": true,
+          "rows": [
+            {
+              "type": "data_items",
+              "value": "@data.champs",
+              "parameter_list": {
+                "filter": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.id == @fields.selected_numero_champ"
+              },
+              "exclude_from_translation": true,
+              "rows": [
+                {
+                  "type": "title",
+                  "value": "@item.nom",
+                  "_translations": {
+                    "value": {}
+                  },
+                  "style_list": [
+                    "text-align: center"
+                  ],
+                  "exclude_from_translation": true,
+                  "name": "title_1_@item.id",
+                  "_nested_name": "display_group_15.task_card_9.data_items_1.title_1_@item.id",
+                  "_dynamicFields": {
+                    "value": [
+                      {
+                        "fullExpression": "@item.nom",
+                        "matchedExpression": "@item.nom",
+                        "type": "item",
+                        "fieldName": "nom"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "fullExpression": "title_1_@item.id",
+                        "matchedExpression": "@item.id",
+                        "type": "item",
+                        "fieldName": "id"
+                      }
+                    ],
+                    "_nested_name": [
+                      {
+                        "fullExpression": "display_group_15.task_card_9.data_items_1.title_1_@item.id",
+                        "matchedExpression": "@item.id",
+                        "type": "item",
+                        "fieldName": "id"
+                      }
+                    ]
+                  },
+                  "_dynamicDependencies": {
+                    "@item.nom": [
+                      "value"
+                    ],
+                    "@item.id": [
+                      "name",
+                      "_nested_name"
+                    ]
+                  }
+                },
+                {
+                  "type": "display_group",
+                  "parameter_list": {
+                    "style": "column"
+                  },
+                  "exclude_from_translation": true,
+                  "rows": [
+                    {
+                      "type": "display_group",
+                      "style_list": [
+                        "align-items: center"
+                      ],
+                      "exclude_from_translation": true,
+                      "rows": [
+                        {
+                          "type": "image",
+                          "value": "images/type_sol.jpg",
+                          "_translations": {
+                            "value": {}
+                          },
+                          "style_list": [
+                            "width:60px",
+                            "height:60px"
+                          ],
+                          "exclude_from_translation": true,
+                          "name": "image_1",
+                          "_nested_name": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_1.image_1",
+                          "_dynamicFields": {
+                            "_nested_name": [
+                              {
+                                "fullExpression": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_1.image_1",
+                                "matchedExpression": "@item.id.display_group_1.image_1",
+                                "type": "item",
+                                "fieldName": "id"
+                              }
+                            ]
+                          },
+                          "_dynamicDependencies": {
+                            "@item.id.display_group_1.image_1": [
+                              "_nested_name"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "value": "@global.carte_type_sol",
+                          "_translations": {
+                            "value": {}
+                          },
+                          "exclude_from_translation": true,
+                          "name": "text_2",
+                          "_nested_name": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_1.text_2",
+                          "_dynamicFields": {
+                            "value": [
+                              {
+                                "fullExpression": "@global.carte_type_sol",
+                                "matchedExpression": "@global.carte_type_sol",
+                                "type": "global",
+                                "fieldName": "carte_type_sol"
+                              }
+                            ],
+                            "_nested_name": [
+                              {
+                                "fullExpression": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_1.text_2",
+                                "matchedExpression": "@item.id.display_group_1.text_2",
+                                "type": "item",
+                                "fieldName": "id"
+                              }
+                            ]
+                          },
+                          "_dynamicDependencies": {
+                            "@global.carte_type_sol": [
+                              "value"
+                            ],
+                            "@item.id.display_group_1.text_2": [
+                              "_nested_name"
+                            ]
+                          }
+                        }
+                      ],
+                      "name": "display_group_1",
+                      "_nested_name": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_1",
+                      "_dynamicFields": {
+                        "_nested_name": [
+                          {
+                            "fullExpression": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_1",
+                            "matchedExpression": "@item.id.display_group_1",
+                            "type": "item",
+                            "fieldName": "id"
+                          }
+                        ]
+                      },
+                      "_dynamicDependencies": {
+                        "@item.id.display_group_1": [
+                          "_nested_name"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "display_group",
+                      "action_list": [
+                        {
+                          "trigger": "click",
+                          "action_id": "carte_superficie_totale",
+                          "args": [],
+                          "_raw": "carte_superficie_totale"
+                        }
+                      ],
+                      "style_list": [
+                        "align-items: center"
+                      ],
+                      "exclude_from_translation": true,
+                      "rows": [
+                        {
+                          "type": "image",
+                          "value": "images/pente.jpg",
+                          "_translations": {
+                            "value": {}
+                          },
+                          "style_list": [
+                            "width:60px",
+                            "height:60px"
+                          ],
+                          "exclude_from_translation": true,
+                          "name": "image_1",
+                          "_nested_name": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_2.image_1",
+                          "_dynamicFields": {
+                            "_nested_name": [
+                              {
+                                "fullExpression": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_2.image_1",
+                                "matchedExpression": "@item.id.display_group_2.image_1",
+                                "type": "item",
+                                "fieldName": "id"
+                              }
+                            ]
+                          },
+                          "_dynamicDependencies": {
+                            "@item.id.display_group_2.image_1": [
+                              "_nested_name"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "value": "@global.carte_pente_sol",
+                          "_translations": {
+                            "value": {}
+                          },
+                          "exclude_from_translation": true,
+                          "name": "text_2",
+                          "_nested_name": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_2.text_2",
+                          "_dynamicFields": {
+                            "value": [
+                              {
+                                "fullExpression": "@global.carte_pente_sol",
+                                "matchedExpression": "@global.carte_pente_sol",
+                                "type": "global",
+                                "fieldName": "carte_pente_sol"
+                              }
+                            ],
+                            "_nested_name": [
+                              {
+                                "fullExpression": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_2.text_2",
+                                "matchedExpression": "@item.id.display_group_2.text_2",
+                                "type": "item",
+                                "fieldName": "id"
+                              }
+                            ]
+                          },
+                          "_dynamicDependencies": {
+                            "@global.carte_pente_sol": [
+                              "value"
+                            ],
+                            "@item.id.display_group_2.text_2": [
+                              "_nested_name"
+                            ]
+                          }
+                        }
+                      ],
+                      "name": "display_group_2",
+                      "_nested_name": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_2",
+                      "_dynamicFields": {
+                        "_nested_name": [
+                          {
+                            "fullExpression": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_2",
+                            "matchedExpression": "@item.id.display_group_2",
+                            "type": "item",
+                            "fieldName": "id"
+                          }
+                        ]
+                      },
+                      "_dynamicDependencies": {
+                        "@item.id.display_group_2": [
+                          "_nested_name"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "display_group",
+                      "style_list": [
+                        "align-items: center"
+                      ],
+                      "exclude_from_translation": true,
+                      "rows": [
+                        {
+                          "type": "image",
+                          "value": "images/superf_champ.jpg",
+                          "_translations": {
+                            "value": {}
+                          },
+                          "style_list": [
+                            "width:60px",
+                            "height:60px"
+                          ],
+                          "exclude_from_translation": true,
+                          "name": "image_1",
+                          "_nested_name": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_3.image_1",
+                          "_dynamicFields": {
+                            "_nested_name": [
+                              {
+                                "fullExpression": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_3.image_1",
+                                "matchedExpression": "@item.id.display_group_3.image_1",
+                                "type": "item",
+                                "fieldName": "id"
+                              }
+                            ]
+                          },
+                          "_dynamicDependencies": {
+                            "@item.id.display_group_3.image_1": [
+                              "_nested_name"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "value": "@global.carte_superficie_totale",
+                          "_translations": {
+                            "value": {}
+                          },
+                          "exclude_from_translation": true,
+                          "name": "text_2",
+                          "_nested_name": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_3.text_2",
+                          "_dynamicFields": {
+                            "value": [
+                              {
+                                "fullExpression": "@global.carte_superficie_totale",
+                                "matchedExpression": "@global.carte_superficie_totale",
+                                "type": "global",
+                                "fieldName": "carte_superficie_totale"
+                              }
+                            ],
+                            "_nested_name": [
+                              {
+                                "fullExpression": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_3.text_2",
+                                "matchedExpression": "@item.id.display_group_3.text_2",
+                                "type": "item",
+                                "fieldName": "id"
+                              }
+                            ]
+                          },
+                          "_dynamicDependencies": {
+                            "@global.carte_superficie_totale": [
+                              "value"
+                            ],
+                            "@item.id.display_group_3.text_2": [
+                              "_nested_name"
+                            ]
+                          }
+                        }
+                      ],
+                      "name": "display_group_3",
+                      "_nested_name": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_3",
+                      "_dynamicFields": {
+                        "_nested_name": [
+                          {
+                            "fullExpression": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.display_group_3",
+                            "matchedExpression": "@item.id.display_group_3",
+                            "type": "item",
+                            "fieldName": "id"
+                          }
+                        ]
+                      },
+                      "_dynamicDependencies": {
+                        "@item.id.display_group_3": [
+                          "_nested_name"
+                        ]
+                      }
+                    },
+                    {
+                      "exclude_from_translation": true,
+                      "type": "set_variable",
+                      "name": "set_variable_4",
+                      "_nested_name": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.set_variable_4",
+                      "_dynamicFields": {
+                        "_nested_name": [
+                          {
+                            "fullExpression": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id.set_variable_4",
+                            "matchedExpression": "@item.id.set_variable_4",
+                            "type": "item",
+                            "fieldName": "id"
+                          }
+                        ]
+                      },
+                      "_dynamicDependencies": {
+                        "@item.id.set_variable_4": [
+                          "_nested_name"
+                        ]
+                      }
+                    }
+                  ],
+                  "name": "display_group_2_@item.id",
+                  "_nested_name": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id",
+                  "_dynamicFields": {
+                    "name": [
+                      {
+                        "fullExpression": "display_group_2_@item.id",
+                        "matchedExpression": "@item.id",
+                        "type": "item",
+                        "fieldName": "id"
+                      }
+                    ],
+                    "_nested_name": [
+                      {
+                        "fullExpression": "display_group_15.task_card_9.data_items_1.display_group_2_@item.id",
+                        "matchedExpression": "@item.id",
+                        "type": "item",
+                        "fieldName": "id"
+                      }
+                    ]
+                  },
+                  "_dynamicDependencies": {
+                    "@item.id": [
+                      "name",
+                      "_nested_name"
+                    ]
+                  }
+                }
+              ],
+              "name": "data_items_1",
+              "_nested_name": "display_group_15.task_card_9.data_items_1",
+              "_dynamicFields": {
+                "value": [
+                  {
+                    "fullExpression": "@data.champs",
+                    "matchedExpression": "@data.champs",
+                    "type": "data",
+                    "fieldName": "champs"
+                  }
+                ],
+                "parameter_list": {
+                  "filter": [
+                    {
+                      "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.id == @fields.selected_numero_champ",
+                      "matchedExpression": "@item.upa_code",
+                      "type": "item",
+                      "fieldName": "upa_code"
+                    },
+                    {
+                      "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.id == @fields.selected_numero_champ",
+                      "matchedExpression": "@fields.upa_code",
+                      "type": "fields",
+                      "fieldName": "upa_code"
+                    },
+                    {
+                      "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.id == @fields.selected_numero_champ",
+                      "matchedExpression": "@item.year",
+                      "type": "item",
+                      "fieldName": "year"
+                    },
+                    {
+                      "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.id == @fields.selected_numero_champ",
+                      "matchedExpression": "@local.annee_choisie",
+                      "type": "local",
+                      "fieldName": "annee_choisie"
+                    },
+                    {
+                      "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.id == @fields.selected_numero_champ",
+                      "matchedExpression": "@item.id",
+                      "type": "item",
+                      "fieldName": "id"
+                    },
+                    {
+                      "fullExpression": "@item.upa_code == @fields.upa_code && @item.year == @local.annee_choisie && @item.id == @fields.selected_numero_champ",
+                      "matchedExpression": "@fields.selected_numero_champ",
+                      "type": "fields",
+                      "fieldName": "selected_numero_champ"
+                    }
+                  ]
+                }
+              },
+              "_dynamicDependencies": {
+                "@data.champs": [
+                  "value"
+                ],
+                "@item.upa_code": [
+                  "parameter_list.filter"
+                ],
+                "@fields.upa_code": [
+                  "parameter_list.filter"
+                ],
+                "@item.year": [
+                  "parameter_list.filter"
+                ],
+                "@local.annee_choisie": [
+                  "parameter_list.filter"
+                ],
+                "@item.id": [
+                  "parameter_list.filter"
+                ],
+                "@fields.selected_numero_champ": [
+                  "parameter_list.filter"
+                ]
+              }
+            },
+            {
+              "exclude_from_translation": true,
+              "type": "set_variable",
+              "name": "set_variable_2",
+              "_nested_name": "display_group_15.task_card_9.set_variable_2"
+            }
+          ],
+          "name": "task_card_9",
+          "_nested_name": "display_group_15.task_card_9"
+        },
+        {
+          "type": "button",
+          "value": "@global.affichage_parcelle",
+          "_translations": {
+            "value": {}
+          },
+          "action_list": [
+            {
+              "trigger": "click",
+              "action_id": "set_field",
+              "args": [
+                "selected_numero_champ",
+                "@local.selected_numero_champ"
+              ],
+              "_raw": "click | set_field: selected_numero_champ: @local.selected_numero_champ"
+            },
+            {
+              "trigger": "click",
+              "action_id": "set_field",
+              "args": [
+                "mali_lon",
+                "@local.mali_lon"
+              ],
+              "_raw": "click | set_field: mali_lon: @local.mali_lon"
+            },
+            {
+              "trigger": "click",
+              "action_id": "set_field",
+              "args": [
+                "mali_lat",
+                "@local.mali_lat"
+              ],
+              "_raw": "click | set_field: mali_lat: @local.mali_lat"
+            },
+            {
+              "trigger": "click",
+              "action_id": "set_field",
+              "args": [
+                "annee_choisie",
+                "@local.annee_choisie"
+              ],
+              "_raw": "click | set_field: annee_choisie: @local.annee_choisie"
+            },
+            {
+              "trigger": "click",
+              "action_id": "go_to",
+              "args": [
+                "carte_parcelles"
+              ],
+              "_raw": "click | go_to: carte_parcelles"
+            }
+          ],
+          "exclude_from_translation": true,
+          "name": "button_12",
+          "_nested_name": "display_group_15.button_12",
+          "_dynamicFields": {
+            "value": [
+              {
+                "fullExpression": "@global.affichage_parcelle",
+                "matchedExpression": "@global.affichage_parcelle",
+                "type": "global",
+                "fieldName": "affichage_parcelle"
+              }
+            ],
+            "action_list": {
+              "0": {
+                "args": {
+                  "1": [
+                    {
+                      "fullExpression": "@local.selected_numero_champ",
+                      "matchedExpression": "@local.selected_numero_champ",
+                      "type": "local",
+                      "fieldName": "selected_numero_champ"
+                    }
+                  ]
+                },
+                "_raw": [
+                  {
+                    "fullExpression": "click | set_field: selected_numero_champ: @local.selected_numero_champ",
+                    "matchedExpression": "@local.selected_numero_champ",
+                    "type": "local",
+                    "fieldName": "selected_numero_champ"
+                  }
+                ]
+              },
+              "1": {
+                "args": {
+                  "1": [
+                    {
+                      "fullExpression": "@local.mali_lon",
+                      "matchedExpression": "@local.mali_lon",
+                      "type": "local",
+                      "fieldName": "mali_lon"
+                    }
+                  ]
+                },
+                "_raw": [
+                  {
+                    "fullExpression": "click | set_field: mali_lon: @local.mali_lon",
+                    "matchedExpression": "@local.mali_lon",
+                    "type": "local",
+                    "fieldName": "mali_lon"
+                  }
+                ]
+              },
+              "2": {
+                "args": {
+                  "1": [
+                    {
+                      "fullExpression": "@local.mali_lat",
+                      "matchedExpression": "@local.mali_lat",
+                      "type": "local",
+                      "fieldName": "mali_lat"
+                    }
+                  ]
+                },
+                "_raw": [
+                  {
+                    "fullExpression": "click | set_field: mali_lat: @local.mali_lat",
+                    "matchedExpression": "@local.mali_lat",
+                    "type": "local",
+                    "fieldName": "mali_lat"
+                  }
+                ]
+              },
+              "3": {
+                "args": {
+                  "1": [
+                    {
+                      "fullExpression": "@local.annee_choisie",
+                      "matchedExpression": "@local.annee_choisie",
+                      "type": "local",
+                      "fieldName": "annee_choisie"
+                    }
+                  ]
+                },
+                "_raw": [
+                  {
+                    "fullExpression": "click | set_field: annee_choisie: @local.annee_choisie",
+                    "matchedExpression": "@local.annee_choisie",
+                    "type": "local",
+                    "fieldName": "annee_choisie"
+                  }
+                ]
+              }
+            }
+          },
+          "_dynamicDependencies": {
+            "@global.affichage_parcelle": [
+              "value"
+            ],
+            "@local.selected_numero_champ": [
+              "action_list.0.args.1",
+              "action_list.0._raw"
+            ],
+            "@local.mali_lon": [
+              "action_list.1.args.1",
+              "action_list.1._raw"
+            ],
+            "@local.mali_lat": [
+              "action_list.2.args.1",
+              "action_list.2._raw"
+            ],
+            "@local.annee_choisie": [
+              "action_list.3.args.1",
+              "action_list.3._raw"
+            ]
+          }
+        }
+      ],
+      "name": "display_group_15",
+      "_nested_name": "display_group_15",
+      "_dynamicFields": {
+        "condition": [
+          {
+            "fullExpression": "@local.annee_choisie && @local.annee_a_donnees",
+            "matchedExpression": "@local.annee_choisie",
+            "type": "local",
+            "fieldName": "annee_choisie"
+          },
+          {
+            "fullExpression": "@local.annee_choisie && @local.annee_a_donnees",
+            "matchedExpression": "@local.annee_a_donnees",
+            "type": "local",
+            "fieldName": "annee_a_donnees"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@local.annee_choisie": [
+          "condition"
+        ],
+        "@local.annee_a_donnees": [
+          "condition"
+        ]
+      }
     },
     {
       "exclude_from_translation": true,
@@ -248,263 +1275,14 @@
       "_nested_name": "set_variable_18"
     },
     {
-      "type": "map",
-      "name": "main_map1",
-      "parameter_list": {
-        "data_list": "map_drawing_data",
-        "center_lon": "-3.996166",
-        "center_lat": "17.570692",
-        "zoom": "5"
-      },
-      "style_list": [
-        "height: 400px"
-      ],
-      "exclude_from_translation": true,
-      "_nested_name": "main_map1"
-    },
-    {
       "exclude_from_translation": true,
       "type": "set_variable",
-      "name": "set_variable_20",
-      "_nested_name": "set_variable_20"
-    },
-    {
-      "type": "data_items",
-      "value": "@data.map_drawing_data",
-      "exclude_from_translation": true,
-      "rows": [
-        {
-          "exclude_from_translation": true,
-          "name": "undefined_1_@item.id",
-          "type": "set_variable",
-          "_nested_name": "data_items_21.undefined_1_@item.id",
-          "_dynamicFields": {
-            "name": [
-              {
-                "fullExpression": "undefined_1_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ],
-            "_nested_name": [
-              {
-                "fullExpression": "data_items_21.undefined_1_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ]
-          },
-          "_dynamicDependencies": {
-            "@item.id": [
-              "name",
-              "_nested_name"
-            ]
-          }
-        },
-        {
-          "type": "text",
-          "value": "@calc(JSON.stringify(@item.properties))",
-          "_translations": {
-            "value": {}
-          },
-          "exclude_from_translation": true,
-          "name": "text_2_@item.id",
-          "_nested_name": "data_items_21.text_2_@item.id",
-          "_dynamicFields": {
-            "value": [
-              {
-                "fullExpression": "@calc(JSON.stringify(@item.properties))",
-                "matchedExpression": "@item.properties",
-                "type": "item",
-                "fieldName": "properties"
-              },
-              {
-                "fullExpression": "@calc(JSON.stringify(@item.properties))",
-                "matchedExpression": "@calc(JSON.stringify(@item.properties))",
-                "type": "calc",
-                "fieldName": "JSON.stringify(@item.properties)"
-              }
-            ],
-            "name": [
-              {
-                "fullExpression": "text_2_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ],
-            "_nested_name": [
-              {
-                "fullExpression": "data_items_21.text_2_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ]
-          },
-          "_dynamicDependencies": {
-            "@item.properties": [
-              "value"
-            ],
-            "@calc(JSON.stringify(@item.properties))": [
-              "value"
-            ],
-            "@item.id": [
-              "name",
-              "_nested_name"
-            ]
-          }
-        },
-        {
-          "exclude_from_translation": true,
-          "name": "undefined_3_@item.id",
-          "type": "set_variable",
-          "_nested_name": "data_items_21.undefined_3_@item.id",
-          "_dynamicFields": {
-            "name": [
-              {
-                "fullExpression": "undefined_3_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ],
-            "_nested_name": [
-              {
-                "fullExpression": "data_items_21.undefined_3_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ]
-          },
-          "_dynamicDependencies": {
-            "@item.id": [
-              "name",
-              "_nested_name"
-            ]
-          }
-        },
-        {
-          "type": "text",
-          "value": "@calc(JSON.stringify(@item.geometry))",
-          "_translations": {
-            "value": {}
-          },
-          "exclude_from_translation": true,
-          "name": "text_4_@item.id",
-          "_nested_name": "data_items_21.text_4_@item.id",
-          "_dynamicFields": {
-            "value": [
-              {
-                "fullExpression": "@calc(JSON.stringify(@item.geometry))",
-                "matchedExpression": "@item.geometry",
-                "type": "item",
-                "fieldName": "geometry"
-              },
-              {
-                "fullExpression": "@calc(JSON.stringify(@item.geometry))",
-                "matchedExpression": "@calc(JSON.stringify(@item.geometry))",
-                "type": "calc",
-                "fieldName": "JSON.stringify(@item.geometry)"
-              }
-            ],
-            "name": [
-              {
-                "fullExpression": "text_4_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ],
-            "_nested_name": [
-              {
-                "fullExpression": "data_items_21.text_4_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ]
-          },
-          "_dynamicDependencies": {
-            "@item.geometry": [
-              "value"
-            ],
-            "@calc(JSON.stringify(@item.geometry))": [
-              "value"
-            ],
-            "@item.id": [
-              "name",
-              "_nested_name"
-            ]
-          }
-        },
-        {
-          "exclude_from_translation": true,
-          "name": "undefined_5_@item.id",
-          "type": "set_variable",
-          "_nested_name": "data_items_21.undefined_5_@item.id",
-          "_dynamicFields": {
-            "name": [
-              {
-                "fullExpression": "undefined_5_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ],
-            "_nested_name": [
-              {
-                "fullExpression": "data_items_21.undefined_5_@item.id",
-                "matchedExpression": "@item.id",
-                "type": "item",
-                "fieldName": "id"
-              }
-            ]
-          },
-          "_dynamicDependencies": {
-            "@item.id": [
-              "name",
-              "_nested_name"
-            ]
-          }
-        }
-      ],
-      "name": "data_items_21",
-      "_nested_name": "data_items_21",
-      "_dynamicFields": {
-        "value": [
-          {
-            "fullExpression": "@data.map_drawing_data",
-            "matchedExpression": "@data.map_drawing_data",
-            "type": "data",
-            "fieldName": "map_drawing_data"
-          }
-        ]
-      },
-      "_dynamicDependencies": {
-        "@data.map_drawing_data": [
-          "value"
-        ]
-      }
-    },
-    {
-      "exclude_from_translation": true,
-      "type": "set_variable",
-      "name": "set_variable_23",
-      "_nested_name": "set_variable_23"
-    },
-    {
-      "exclude_from_translation": true,
-      "type": "set_variable",
-      "name": "set_variable_24",
-      "_nested_name": "set_variable_24"
+      "name": "set_variable_19",
+      "_nested_name": "set_variable_19"
     },
     {
       "type": "display_group",
-      "condition": "@local.annee_choisie",
+      "condition": "@local.annee_choisie && !@local.annee_a_donnees",
       "style_list": [
         "padding: 22px 16px",
         "margin: 10px 12px",
@@ -515,7 +1293,8 @@
       "rows": [
         {
           "type": "text",
-          "value": "Les informations du map ne sont pas encore disponible",
+          "name": "no_data",
+          "value": "@global.no_data_text",
           "_translations": {
             "value": {}
           },
@@ -525,27 +1304,56 @@
             "font-size: 15px"
           ],
           "exclude_from_translation": true,
-          "name": "text_1",
-          "_nested_name": "display_group_25.text_1"
+          "_nested_name": "display_group_20.no_data",
+          "_dynamicFields": {
+            "value": [
+              {
+                "fullExpression": "@global.no_data_text",
+                "matchedExpression": "@global.no_data_text",
+                "type": "global",
+                "fieldName": "no_data_text"
+              }
+            ]
+          },
+          "_dynamicDependencies": {
+            "@global.no_data_text": [
+              "value"
+            ]
+          }
         }
       ],
-      "name": "display_group_25",
-      "_nested_name": "display_group_25",
+      "name": "display_group_20",
+      "_nested_name": "display_group_20",
       "_dynamicFields": {
         "condition": [
           {
-            "fullExpression": "@local.annee_choisie",
+            "fullExpression": "@local.annee_choisie && !@local.annee_a_donnees",
             "matchedExpression": "@local.annee_choisie",
             "type": "local",
             "fieldName": "annee_choisie"
+          },
+          {
+            "fullExpression": "@local.annee_choisie && !@local.annee_a_donnees",
+            "matchedExpression": "!@local.annee_a_donnees",
+            "type": "local",
+            "fieldName": "annee_a_donnees"
           }
         ]
       },
       "_dynamicDependencies": {
         "@local.annee_choisie": [
           "condition"
+        ],
+        "!@local.annee_a_donnees": [
+          "condition"
         ]
       }
+    },
+    {
+      "exclude_from_translation": true,
+      "type": "set_variable",
+      "name": "set_variable_22",
+      "_nested_name": "set_variable_22"
     }
   ],
   "_source": {
