@@ -53,8 +53,8 @@
 
 | assets | KB | MB |
 | --- | --- | --- |
-| total | 45998 KB | 46 MB |
-| unused | 185668 KB | 185.7 MB |
+| total | 46203 KB | 46.2 MB |
+| unused | 186145 KB | 186.1 MB |
 </details>
 
 <details open>
@@ -249,9 +249,13 @@ Assets that appear in app-data but do not have references within sheets
 | audio/Superficie/Alimentation humaine/total_besoin_bm.mp3 | 50.6 |
 | audio/Superficie/Alimentation humaine/total_besoin_fr.mp3 | 38.7 |
 | audio/Superficie/Recap_sup_est_bm(1).mp3 | 112.7 |
+| audio/Superficie/Recap_sup_est_bm.mp3 | 112.7 |
 | audio/Superficie/Recap_sup_est_fr(1).mp3 | 112.7 |
+| audio/Superficie/Recap_sup_est_fr.mp3 | 112.7 |
 | audio/Superficie/Recap_sup_mes_bm(1).mp3 | 125.4 |
+| audio/Superficie/Recap_sup_mes_bm.mp3 | 125.4 |
 | audio/Superficie/Recap_sup_mes_fr(1).mp3 | 132.2 |
+| audio/Superficie/Recap_sup_mes_fr.mp3 | 132.2 |
 | audio/Superficie/Type_variete_bm.mp3 | 46.3 |
 | audio/Superficie/Type_variete_fr.mp3 | 39.5 |
 | audio/Superficie/annee_saison_bm.mp3 | 20.6 |
@@ -654,7 +658,7 @@ Assets that appear in app-data but do not have references within sheets
 | images/cycle3_.jpg | 59.7 |
 | images/cycle4_.jpg | 60.4 |
 | images/cycle5_.jpg | 62.9 |
-| images/desherbage.jpg | 4 |
+| images/desherbage.jpg | 16.8 |
 | images/embouche_bovine.jpg | 18.4 |
 | images/embouche_ovine.jpg | 18.1 |
 | images/farming.png | 16.3 |
@@ -674,7 +678,7 @@ Assets that appear in app-data but do not have references within sheets
 | images/info_icon.jpg | 8.3 |
 | images/insecticide.jpg | 3 |
 | images/istockphoto.jpg | 14.7 |
-| images/labour.jpg | 23.1 |
+| images/labour.jpg | 4.5 |
 | images/logout.png | 14.8 |
 | images/mohamed.jpeg | 36.1 |
 | images/npk.jpg | 4.3 |
@@ -1256,7 +1260,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/besoin_upa.jpg | 13.5 | 1 |
 | images/besoins  planifiés.png | 1986.7 | 1 |
 | images/bienvenue.png | 1173.8 | 1 |
-| images/bissap.jpg | 5.3 | 4 |
+| images/bissap.jpg | 17.3 | 4 |
 | images/boeuf_labour.jpg | 14.2 | 1 |
 | images/boeufs_labour.jpg | 16.7 | 1 |
 | images/botte.jpg | 5.2 | 1 |
@@ -1298,18 +1302,18 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/femme_adult.jpg | 21 | 1 |
 | images/fertilite.jpg | 72.1 | 2 |
 | images/flacon.jpg | 4 | 3 |
-| images/fonio.jpg | 6.1 | 4 |
-| images/fourrage.jpg | 22 | 5 |
+| images/fonio.jpg | 18 | 4 |
+| images/fourrage.jpg | 3.6 | 5 |
 | images/fumure.jpg | 6.6 | 1 |
 | images/genisse.jpg | 17.8 | 1 |
 | images/gps_local.jpg | 17.5 | 1 |
 | images/grenier.jpg | 250.8 | 1 |
 | images/groupe_a.jpg | 87.4 | 2 |
-| images/groupe_b.jpg | 88.6 | 2 |
+| images/groupe_b.jpg | 288.2 | 2 |
 | images/groupe_c.jpg | 82.5 | 2 |
 | images/groupe_d.jpg | 68.3 | 2 |
 | images/groupe_m.jpg | 361.7 | 1 |
-| images/herbicide_cfa.jpg | 13.4 | 2 |
+| images/herbicide_cfa.jpg | 13.1 | 2 |
 | images/herse.jpg | 17.4 | 1 |
 | images/homme_adult.jpg | 19 | 1 |
 | images/icons/Ensign_of_France.svg.webp | 0.1 | 1 |
