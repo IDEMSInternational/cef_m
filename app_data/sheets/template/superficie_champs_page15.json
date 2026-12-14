@@ -256,6 +256,38 @@
           "action_list": [
             {
               "trigger": "click",
+              "action_id": "set_item",
+              "args": [],
+              "_raw": "click | set_item | superficie_mesuree: @calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))",
+              "params": {
+                "superficie_mesuree": "@calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s",
+                "a) => s + (a[(i+1)%a": {
+                  "length][0]-p[0])*Math": {
+                    "PI/180*(2+Math": {
+                      "sin(p[1]*Math": {
+                        "PI/180)+Math": {
+                          "sin(a[(i+1)%a": {
+                            "length][1]*Math": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "0))*6378137*6378137/2/10000)": {}
+              }
+            },
+            {
+              "trigger": "click",
+              "action_id": "set_field",
+              "args": [
+                "superficie_geo",
+                "@calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))"
+              ],
+              "_raw": "click | set_field: superficie_geo: @calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))"
+            },
+            {
+              "trigger": "click",
               "action_id": "emit",
               "args": [
                 "completed"
@@ -272,6 +304,66 @@
           "exclude_from_translation": true,
           "_nested_name": "display_group_9.page15_button_continue",
           "_dynamicFields": {
+            "action_list": {
+              "0": {
+                "_raw": [
+                  {
+                    "fullExpression": "click | set_item | superficie_mesuree: @calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))",
+                    "matchedExpression": "@item.trace_superficie",
+                    "type": "item",
+                    "fieldName": "trace_superficie"
+                  },
+                  {
+                    "fullExpression": "click | set_item | superficie_mesuree: @calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))",
+                    "matchedExpression": "@calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))",
+                    "type": "calc",
+                    "fieldName": "(Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4)"
+                  }
+                ],
+                "params": {
+                  "superficie_mesuree": [
+                    {
+                      "fullExpression": "@calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s",
+                      "matchedExpression": "@item.trace_superficie",
+                      "type": "item",
+                      "fieldName": "trace_superficie"
+                    }
+                  ]
+                }
+              },
+              "1": {
+                "args": {
+                  "1": [
+                    {
+                      "fullExpression": "@calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))",
+                      "matchedExpression": "@item.trace_superficie",
+                      "type": "item",
+                      "fieldName": "trace_superficie"
+                    },
+                    {
+                      "fullExpression": "@calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))",
+                      "matchedExpression": "@calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))",
+                      "type": "calc",
+                      "fieldName": "(Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4)"
+                    }
+                  ]
+                },
+                "_raw": [
+                  {
+                    "fullExpression": "click | set_field: superficie_geo: @calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))",
+                    "matchedExpression": "@item.trace_superficie",
+                    "type": "item",
+                    "fieldName": "trace_superficie"
+                  },
+                  {
+                    "fullExpression": "click | set_field: superficie_geo: @calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))",
+                    "matchedExpression": "@calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))",
+                    "type": "calc",
+                    "fieldName": "(Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4)"
+                  }
+                ]
+              }
+            },
             "parameter_list": {
               "disabled": [
                 {
@@ -284,6 +376,17 @@
             }
           },
           "_dynamicDependencies": {
+            "@item.trace_superficie": [
+              "action_list.0._raw",
+              "action_list.0.params.superficie_mesuree",
+              "action_list.1.args.1",
+              "action_list.1._raw"
+            ],
+            "@calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4))": [
+              "action_list.0._raw",
+              "action_list.1.args.1",
+              "action_list.1._raw"
+            ],
             "!@local.completed_enabled": [
               "parameter_list.disabled"
             ]
