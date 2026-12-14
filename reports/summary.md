@@ -24,7 +24,7 @@
 | task_card | 5 |
 | task_progress_bar | 10 |
 | template | 25 |
-| text | 1153 |
+| text | 1154 |
 | text_area | 10 |
 | text_box | 237 |
 | title | 131 |
@@ -44,7 +44,8 @@
 | emit: uncompleted | 144 |
 | go_to | 50 |
 | set_data | 74 |
-| set_field | 773 |
+| set_field | 774 |
+| set_item | 1 |
 | set_local | 28 |
 </details>
 
@@ -53,8 +54,8 @@
 
 | assets | KB | MB |
 | --- | --- | --- |
-| total | 46203 KB | 46.2 MB |
-| unused | 186145 KB | 186.1 MB |
+| total | 46860 KB | 46.9 MB |
+| unused | 185672 KB | 185.7 MB |
 </details>
 
 <details open>
@@ -249,13 +250,9 @@ Assets that appear in app-data but do not have references within sheets
 | audio/Superficie/Alimentation humaine/total_besoin_bm.mp3 | 50.6 |
 | audio/Superficie/Alimentation humaine/total_besoin_fr.mp3 | 38.7 |
 | audio/Superficie/Recap_sup_est_bm(1).mp3 | 112.7 |
-| audio/Superficie/Recap_sup_est_bm.mp3 | 112.7 |
 | audio/Superficie/Recap_sup_est_fr(1).mp3 | 112.7 |
-| audio/Superficie/Recap_sup_est_fr.mp3 | 112.7 |
 | audio/Superficie/Recap_sup_mes_bm(1).mp3 | 125.4 |
-| audio/Superficie/Recap_sup_mes_bm.mp3 | 125.4 |
 | audio/Superficie/Recap_sup_mes_fr(1).mp3 | 132.2 |
-| audio/Superficie/Recap_sup_mes_fr.mp3 | 132.2 |
 | audio/Superficie/Type_variete_bm.mp3 | 46.3 |
 | audio/Superficie/Type_variete_fr.mp3 | 39.5 |
 | audio/Superficie/annee_saison_bm.mp3 | 20.6 |
@@ -689,7 +686,7 @@ Assets that appear in app-data but do not have references within sheets
 | images/residu_tiges.jpg | 17.5 |
 | images/rotation1.jpg | 164.1 |
 | images/sarclage.jpg | 4.7 |
-| images/semence.jpg | 5.1 |
+| images/semence.jpg | 14.8 |
 | images/sup_sorgho_2.jpg | 9.1 |
 | images/superf_cult.jpg | 4.2 |
 | images/superf_estim.jpg | 4.7 |
@@ -1245,7 +1242,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/adolescent.jpg | 22.3 | 1 |
 | images/agri.jpg | 33.3 | 3 |
 | images/ane.jpg | 18.1 | 2 |
-| images/arachide.jpg | 3.2 | 5 |
+| images/arachide.jpg | 20.8 | 5 |
 | images/arbre.jpg | 4.8 | 1 |
 | images/association.jpg | 6.5 | 1 |
 | images/autre_act.jpg | 21.9 | 1 |
@@ -1275,7 +1272,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/cfa_tot.jpg | 2.9 | 24 |
 | images/champ.jpg | 37.4 | 1 |
 | images/characteristics UPA.png | 2012.4 | 1 |
-| images/charrette.jpg | 4.2 | 4 |
+| images/charrette.jpg | 21.1 | 4 |
 | images/charrue.jpg | 10.6 | 1 |
 | images/chef_travaux.jpg | 3.6 | 1 |
 | images/cheval.jpg | 18.1 | 1 |
@@ -1308,12 +1305,12 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/genisse.jpg | 17.8 | 1 |
 | images/gps_local.jpg | 17.5 | 1 |
 | images/grenier.jpg | 250.8 | 1 |
-| images/groupe_a.jpg | 87.4 | 2 |
+| images/groupe_a.jpg | 322 | 2 |
 | images/groupe_b.jpg | 288.2 | 2 |
-| images/groupe_c.jpg | 82.5 | 2 |
+| images/groupe_c.jpg | 477 | 2 |
 | images/groupe_d.jpg | 68.3 | 2 |
 | images/groupe_m.jpg | 361.7 | 1 |
-| images/herbicide_cfa.jpg | 13.1 | 2 |
+| images/herbicide_cfa.jpg | 13.4 | 2 |
 | images/herse.jpg | 17.4 | 1 |
 | images/homme_adult.jpg | 19 | 1 |
 | images/icons/Ensign_of_France.svg.webp | 0.1 | 1 |
@@ -1347,7 +1344,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/op_coton.jpg | 29.1 | 4 |
 | images/oui.jpg | 4.9 | 1 |
 | images/pas_observ.jpg | 13.7 | 1 |
-| images/patate_douce.jpg | 4.1 | 4 |
+| images/patate_douce.jpg | 14.8 | 4 |
 | images/pente.jpg | 3.1 | 3 |
 | images/photo.jpg | 4.6 | 1 |
 | images/pigeon.jpg | 17.1 | 1 |
@@ -1412,7 +1409,7 @@ Assets that are used within sheets and also can be found in the synced asset dat
 | images/vieille.jpg | 23.5 | 1 |
 | images/vieux.jpg | 17.4 | 1 |
 | images/vocal.jpg | 4.2 | 10 |
-| images/wouandzou.jpg | 22.6 | 4 |
+| images/wouandzou.jpg | 5.4 | 4 |
 </details>
 
 <details >

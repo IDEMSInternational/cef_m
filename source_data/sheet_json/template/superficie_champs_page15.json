@@ -65,7 +65,7 @@
       "type": "button",
       "name": "page15_button_continue",
       "value": "Continuer",
-      "action_list": "click | emit: completed;",
+      "action_list": "click | set_item | superficie_mesuree: @calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4));\nclick | set_field: superficie_geo: @calc((Math.abs(JSON.parse(JSON.stringify(@item.trace_superficie)).coordinates[0].reduce((s,p,i,a) => s + (a[(i+1)%a.length][0]-p[0])*Math.PI/180*(2+Math.sin(p[1]*Math.PI/180)+Math.sin(a[(i+1)%a.length][1]*Math.PI/180)), 0))*6378137*6378137/2/10000).toFixed(4));\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
       "style_list": "flex: 1",
       "exclude_from_translation": true
