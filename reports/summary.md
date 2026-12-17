@@ -5,7 +5,7 @@
 | --- | --- |
 | audio | 347 |
 | button | 227 |
-| data_items | 105 |
+| data_items | 106 |
 | date_time_picker | 12 |
 | display_grid | 3 |
 | display_group | 873 |
@@ -18,13 +18,13 @@
 | radio_list | 25 |
 | round_button | 149 |
 | set_field | 32 |
-| set_variable | 1549 |
+| set_variable | 1550 |
 | simple_checkbox | 10 |
 | subtitle | 175 |
 | task_card | 5 |
 | task_progress_bar | 10 |
 | template | 25 |
-| text | 1154 |
+| text | 1155 |
 | text_area | 10 |
 | text_box | 237 |
 | title | 131 |
@@ -43,9 +43,8 @@
 | emit: set_language | 1 |
 | emit: uncompleted | 144 |
 | go_to | 50 |
-| set_data | 74 |
-| set_field | 774 |
-| set_item | 1 |
+| set_data | 75 |
+| set_field | 773 |
 | set_local | 28 |
 </details>
 
