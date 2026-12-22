@@ -4,6 +4,10 @@
   "status": "released",
   "rows": [
     {
+      "name": "nom_culture",
+      "value": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)"
+    },
+    {
       "type": "title",
       "value": "@global.title_page15"
     },
@@ -46,15 +50,12 @@
     {
       "type": "begin_data_items",
       "value": "@data.test_map_data",
-      "parameter_list": "filter: @item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle;",
+      "parameter_list": "filter: @item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle && @item.trace_superficie.type == 'Polygon'; limit: 1;",
       "exclude_from_translation": true
     },
     {
       "name": "superficie_calc",
-      "value": "@calc((c => Number((Math.abs(c.reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(c[0][1]*Math.PI/180) / 20000).toFixed(3)))((@item.trace_superficie).coordinates[0]))"
-    },
-    {
-      "type": "end_data_items",
+      "value": "@calc((g => g.type === 'Polygon' ? Number((Math.abs(g.coordinates[0].reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(g.coordinates[0][0][1]*Math.PI/180) / 20000).toFixed(2)) : 0)(@item.trace_superficie))",
       "exclude_from_translation": true
     },
     {
@@ -62,12 +63,8 @@
       "value": "@global.sup_mesu"
     },
     {
-      "name": "completed_enabled",
-      "value": "@fields.superficie_parcelle ",
-      "exclude_from_translation": true
-    },
-    {
       "type": "begin_display_group",
+      "name": "last",
       "value": " ",
       "parameter_list": "sticky: bottom;",
       "exclude_from_translation": true
@@ -83,13 +80,16 @@
       "type": "button",
       "name": "page15_button_continue",
       "value": "Continuer",
-      "action_list": "click | set_data | _list_id: test_map_data, _id: @item.id, superficie_mesuree: @local.superficie_calc;\nclick | emit: completed;",
-      "parameter_list": "disabled: !@local.completed_enabled",
+      "action_list": "click | set_data | _list_id: test_map_data, _id: @item.id, superficie_mesuree: @local.superficie_calc;\nclick | set_field: @calc('superficie_mesuree_parcelle_N' + @fields.num_parcelle) : @local.superficie_calc;\nclick | emit: completed;",
       "style_list": "flex: 1",
       "exclude_from_translation": true
     },
     {
       "type": "end_display_group",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_data_items",
       "exclude_from_translation": true
     }
   ]

@@ -4,6 +4,55 @@
   "status": "released",
   "rows": [
     {
+      "name": "nom_culture",
+      "value": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+      "_translations": {
+        "value": {}
+      },
+      "type": "set_variable",
+      "_nested_name": "nom_culture",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.cult_princip",
+            "type": "fields",
+            "fieldName": "cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.cult_princip",
+            "type": "fields",
+            "fieldName": "cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.autre_cult_princip",
+            "type": "fields",
+            "fieldName": "autre_cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "type": "calc",
+            "fieldName": "@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields.cult_princip": [
+          "value",
+          "value"
+        ],
+        "@fields.autre_cult_princip": [
+          "value"
+        ],
+        "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)": [
+          "value"
+        ]
+      }
+    },
+    {
       "type": "title",
       "name": "page_observ",
       "value": "@global.title_page17",
@@ -42,7 +91,7 @@
           ],
           "exclude_from_translation": true,
           "name": "text_1",
-          "_nested_name": "display_group_3.text_1",
+          "_nested_name": "display_group_4.text_1",
           "_dynamicFields": {
             "value": [
               {
@@ -71,11 +120,11 @@
             "float: right"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_3.audio_7_1"
+          "_nested_name": "display_group_4.audio_7_1"
         }
       ],
-      "name": "display_group_3",
-      "_nested_name": "display_group_3"
+      "name": "display_group_4",
+      "_nested_name": "display_group_4"
     },
     {
       "type": "radio_button_grid",
@@ -142,8 +191,8 @@
       "style_list": [
         "color: red"
       ],
-      "name": "text_6",
-      "_nested_name": "text_6",
+      "name": "text_7",
+      "_nested_name": "text_7",
       "_dynamicFields": {
         "value": [
           {
@@ -183,7 +232,7 @@
             "value": {}
           },
           "name": "text_1",
-          "_nested_name": "display_group_7.text_1",
+          "_nested_name": "display_group_8.text_1",
           "_dynamicFields": {
             "value": [
               {
@@ -212,11 +261,11 @@
             "float: right"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_7.audio_7_2"
+          "_nested_name": "display_group_8.audio_7_2"
         }
       ],
-      "name": "display_group_7",
-      "_nested_name": "display_group_7",
+      "name": "display_group_8",
+      "_nested_name": "display_group_8",
       "_dynamicFields": {
         "condition": [
           {
@@ -252,8 +301,8 @@
       ],
       "condition": "@fields.type_observation == \"par_text\"",
       "exclude_from_translation": true,
-      "name": "text_area_9",
-      "_nested_name": "text_area_9",
+      "name": "text_area_10",
+      "_nested_name": "text_area_10",
       "_dynamicFields": {
         "value": [
           {
@@ -293,7 +342,7 @@
           "_translations": {
             "value": {}
           },
-          "_nested_name": "display_group_10.info_video_label",
+          "_nested_name": "display_group_11.info_video_label",
           "_dynamicFields": {
             "value": [
               {
@@ -322,11 +371,11 @@
             "float: right"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_10.audio_7_3"
+          "_nested_name": "display_group_11.audio_7_3"
         }
       ],
-      "name": "display_group_10",
-      "_nested_name": "display_group_10",
+      "name": "display_group_11",
+      "_nested_name": "display_group_11",
       "_dynamicFields": {
         "condition": [
           {
@@ -355,7 +404,7 @@
           "_translations": {
             "value": {}
           },
-          "_nested_name": "display_group_12.info_audio_label",
+          "_nested_name": "display_group_13.info_audio_label",
           "_dynamicFields": {
             "value": [
               {
@@ -384,11 +433,11 @@
             "float: right"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_12.audio_7_4"
+          "_nested_name": "display_group_13.audio_7_4"
         }
       ],
-      "name": "display_group_12",
-      "_nested_name": "display_group_12",
+      "name": "display_group_13",
+      "_nested_name": "display_group_13",
       "_dynamicFields": {
         "condition": [
           {
@@ -417,7 +466,7 @@
           "_translations": {
             "value": {}
           },
-          "_nested_name": "display_group_14.info_image_label",
+          "_nested_name": "display_group_15.info_image_label",
           "_dynamicFields": {
             "value": [
               {
@@ -446,11 +495,11 @@
             "float: right"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_14.audio_7_5"
+          "_nested_name": "display_group_15.audio_7_5"
         }
       ],
-      "name": "display_group_14",
-      "_nested_name": "display_group_14",
+      "name": "display_group_15",
+      "_nested_name": "display_group_15",
       "_dynamicFields": {
         "condition": [
           {
@@ -488,6 +537,129 @@
       },
       "_dynamicDependencies": {
         "@local.type_observation": [
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "sup_mes_cur",
+      "value": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+      "_translations": {
+        "value": {}
+      },
+      "type": "set_variable",
+      "_nested_name": "sup_mes_cur",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N1",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N1"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N2",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N2"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N3",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N3"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N4",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N4"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N5",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N5"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N6",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N6"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N7",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N7"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N8",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N8"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N9",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N9"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N10",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N10"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.num_parcelle",
+            "type": "fields",
+            "fieldName": "num_parcelle"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "type": "calc",
+            "fieldName": "Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields.superficie_mesuree_parcelle_N1": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N2": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N3": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N4": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N5": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N6": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N7": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N8": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N9": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N10": [
+          "value"
+        ],
+        "@fields.num_parcelle": [
+          "value"
+        ],
+        "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)": [
           "value"
         ]
       }
@@ -536,6 +708,39 @@
       }
     },
     {
+      "name": "sup_diff_cur",
+      "value": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2",
+      "_translations": {
+        "value": {}
+      },
+      "type": "set_variable",
+      "_nested_name": "sup_diff_cur",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2",
+            "matchedExpression": "@fields.superficie_parcelle",
+            "type": "fields",
+            "fieldName": "superficie_parcelle"
+          },
+          {
+            "fullExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2",
+            "matchedExpression": "@local.sup_mes_cur",
+            "type": "local",
+            "fieldName": "sup_mes_cur"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields.superficie_parcelle": [
+          "value"
+        ],
+        "@local.sup_mes_cur": [
+          "value"
+        ]
+      }
+    },
+    {
       "type": "display_group",
       "name": "dg_footer",
       "value": "",
@@ -575,6 +780,42 @@
             "value": {}
           },
           "action_list": [
+            {
+              "trigger": "click",
+              "action_id": "add_data",
+              "args": [],
+              "_raw": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+              "params": {
+                "_list_id": "superficie_champs_summary_list",
+                "num_parcelle": "@fields.num_parcelle",
+                "nom_champ": "@fields.nom_champ",
+                "culture": "@local.nom_culture",
+                "fertilite_sol": "@fields.fertilite_sol",
+                "culture_prev": "@fields.culture_prev",
+                "tige_laisse_champ": "@fields.tige_laisse_champ",
+                "variete_semence": "@fields.variete_semence",
+                "type_variete_culture": "@fields.type_variete_culture",
+                "source_semence_culture": "@fields.source_semence_culture",
+                "date_semence": "@fields.date_semence",
+                "quantite_semence": "@fields.quantite_semence",
+                "nombre_arbre": "@fields.nombre_arbre",
+                "nom_arbre": "@fields.nom_arbre",
+                "association_oui_non": "@fields.association_oui_non",
+                "cult_asso": "@fields.cult_asso",
+                "quantite_fumure_organique": "@fields.quantite_fumure_organique",
+                "quantite_npk_coton": "@fields.quantite_npk_coton_14_18_18",
+                "quantite_npk_cereale": "@fields.quantite_npk_cereale_15_15_15",
+                "quantite_uree": "@fields.quantite_uree",
+                "quantite_dap": "@fields.quantite_dap",
+                "production_culture1": "@fields.production_parcelle_culture1",
+                "production_culture2": "@fields.production_parcelle_culture2",
+                "superficie_estimee": "@fields.superficie_parcelle",
+                "superficie_mesuree": "@local.sup_mes_cur",
+                "superficie_diff": "@local.sup_diff_cur",
+                "observation": "@fields.info_text",
+                "type_observation": "@fields.type_observation"
+              }
+            },
             {
               "trigger": "click",
               "action_id": "set_field",
@@ -624,19 +865,19 @@
               "trigger": "click",
               "action_id": "set_field",
               "args": [
-                "cult_prev",
+                "culture_prev",
                 ""
               ],
-              "_raw": "click | set_field: cult_prev:"
+              "_raw": "click | set_field: culture_prev:"
             },
             {
               "trigger": "click",
               "action_id": "set_field",
               "args": [
-                "autre_cult_prev",
+                "autre_culture_prev",
                 ""
               ],
-              "_raw": "click | set_field: autre_cult_prev:"
+              "_raw": "click | set_field: autre_culture_prev:"
             },
             {
               "trigger": "click",
@@ -655,6 +896,15 @@
                 ""
               ],
               "_raw": "click | set_field: autre_cult_princip:"
+            },
+            {
+              "trigger": "click",
+              "action_id": "set_field",
+              "args": [
+                "tige_laisse_champ",
+                ""
+              ],
+              "_raw": "click | set_field: tige_laisse_champ:"
             },
             {
               "trigger": "click",
@@ -706,9 +956,9 @@
               "action_id": "set_field",
               "args": [
                 "date_semence",
-                ""
+                "null"
               ],
-              "_raw": "click | set_field: date_semence:"
+              "_raw": "click | set_field: date_semence: null"
             },
             {
               "trigger": "click",
@@ -903,6 +1153,24 @@
               "trigger": "click",
               "action_id": "set_field",
               "args": [
+                "superficie_mesuree",
+                ""
+              ],
+              "_raw": "click | set_field: superficie_mesuree:"
+            },
+            {
+              "trigger": "click",
+              "action_id": "set_field",
+              "args": [
+                "superficie_calc",
+                ""
+              ],
+              "_raw": "click | set_field: superficie_calc:"
+            },
+            {
+              "trigger": "click",
+              "action_id": "set_field",
+              "args": [
                 "num_parcelle",
                 "@calc(Number(@fields.num_parcelle) + 1)"
               ],
@@ -1080,6 +1348,390 @@
             ],
             "action_list": {
               "0": {
+                "_raw": [
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.num_parcelle",
+                    "type": "fields",
+                    "fieldName": "num_parcelle"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.nom_champ",
+                    "type": "fields",
+                    "fieldName": "nom_champ"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@local.nom_culture",
+                    "type": "local",
+                    "fieldName": "nom_culture"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.fertilite_sol",
+                    "type": "fields",
+                    "fieldName": "fertilite_sol"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.culture_prev",
+                    "type": "fields",
+                    "fieldName": "culture_prev"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.tige_laisse_champ",
+                    "type": "fields",
+                    "fieldName": "tige_laisse_champ"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.variete_semence",
+                    "type": "fields",
+                    "fieldName": "variete_semence"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.type_variete_culture",
+                    "type": "fields",
+                    "fieldName": "type_variete_culture"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.source_semence_culture",
+                    "type": "fields",
+                    "fieldName": "source_semence_culture"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.date_semence",
+                    "type": "fields",
+                    "fieldName": "date_semence"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.quantite_semence",
+                    "type": "fields",
+                    "fieldName": "quantite_semence"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.nombre_arbre",
+                    "type": "fields",
+                    "fieldName": "nombre_arbre"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.nom_arbre",
+                    "type": "fields",
+                    "fieldName": "nom_arbre"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.association_oui_non",
+                    "type": "fields",
+                    "fieldName": "association_oui_non"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.cult_asso",
+                    "type": "fields",
+                    "fieldName": "cult_asso"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.quantite_fumure_organique",
+                    "type": "fields",
+                    "fieldName": "quantite_fumure_organique"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.quantite_npk_coton_14_18_18",
+                    "type": "fields",
+                    "fieldName": "quantite_npk_coton_14_18_18"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.quantite_npk_cereale_15_15_15",
+                    "type": "fields",
+                    "fieldName": "quantite_npk_cereale_15_15_15"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.quantite_uree",
+                    "type": "fields",
+                    "fieldName": "quantite_uree"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.quantite_dap",
+                    "type": "fields",
+                    "fieldName": "quantite_dap"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.production_parcelle_culture1",
+                    "type": "fields",
+                    "fieldName": "production_parcelle_culture1"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.production_parcelle_culture2",
+                    "type": "fields",
+                    "fieldName": "production_parcelle_culture2"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.superficie_parcelle",
+                    "type": "fields",
+                    "fieldName": "superficie_parcelle"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@local.sup_mes_cur",
+                    "type": "local",
+                    "fieldName": "sup_mes_cur"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@local.sup_diff_cur",
+                    "type": "local",
+                    "fieldName": "sup_diff_cur"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.info_text",
+                    "type": "fields",
+                    "fieldName": "info_text"
+                  },
+                  {
+                    "fullExpression": "click | add_data | _list_id: superficie_champs_summary_list, num_parcelle: @fields.num_parcelle, nom_champ: @fields.nom_champ, culture: @local.nom_culture, fertilite_sol: @fields.fertilite_sol, culture_prev: @fields.culture_prev, tige_laisse_champ: @fields.tige_laisse_champ, variete_semence: @fields.variete_semence, type_variete_culture: @fields.type_variete_culture, source_semence_culture: @fields.source_semence_culture, date_semence: @fields.date_semence, quantite_semence: @fields.quantite_semence, nombre_arbre: @fields.nombre_arbre, nom_arbre: @fields.nom_arbre, association_oui_non: @fields.association_oui_non, cult_asso: @fields.cult_asso, quantite_fumure_organique: @fields.quantite_fumure_organique, quantite_npk_coton: @fields.quantite_npk_coton_14_18_18, quantite_npk_cereale: @fields.quantite_npk_cereale_15_15_15, quantite_uree: @fields.quantite_uree, quantite_dap: @fields.quantite_dap, production_culture1: @fields.production_parcelle_culture1, production_culture2: @fields.production_parcelle_culture2, superficie_estimee: @fields.superficie_parcelle, superficie_mesuree: @local.sup_mes_cur, superficie_diff: @local.sup_diff_cur, observation: @fields.info_text, type_observation: @fields.type_observation",
+                    "matchedExpression": "@fields.type_observation",
+                    "type": "fields",
+                    "fieldName": "type_observation"
+                  }
+                ],
+                "params": {
+                  "num_parcelle": [
+                    {
+                      "fullExpression": "@fields.num_parcelle",
+                      "matchedExpression": "@fields.num_parcelle",
+                      "type": "fields",
+                      "fieldName": "num_parcelle"
+                    }
+                  ],
+                  "nom_champ": [
+                    {
+                      "fullExpression": "@fields.nom_champ",
+                      "matchedExpression": "@fields.nom_champ",
+                      "type": "fields",
+                      "fieldName": "nom_champ"
+                    }
+                  ],
+                  "culture": [
+                    {
+                      "fullExpression": "@local.nom_culture",
+                      "matchedExpression": "@local.nom_culture",
+                      "type": "local",
+                      "fieldName": "nom_culture"
+                    }
+                  ],
+                  "fertilite_sol": [
+                    {
+                      "fullExpression": "@fields.fertilite_sol",
+                      "matchedExpression": "@fields.fertilite_sol",
+                      "type": "fields",
+                      "fieldName": "fertilite_sol"
+                    }
+                  ],
+                  "culture_prev": [
+                    {
+                      "fullExpression": "@fields.culture_prev",
+                      "matchedExpression": "@fields.culture_prev",
+                      "type": "fields",
+                      "fieldName": "culture_prev"
+                    }
+                  ],
+                  "tige_laisse_champ": [
+                    {
+                      "fullExpression": "@fields.tige_laisse_champ",
+                      "matchedExpression": "@fields.tige_laisse_champ",
+                      "type": "fields",
+                      "fieldName": "tige_laisse_champ"
+                    }
+                  ],
+                  "variete_semence": [
+                    {
+                      "fullExpression": "@fields.variete_semence",
+                      "matchedExpression": "@fields.variete_semence",
+                      "type": "fields",
+                      "fieldName": "variete_semence"
+                    }
+                  ],
+                  "type_variete_culture": [
+                    {
+                      "fullExpression": "@fields.type_variete_culture",
+                      "matchedExpression": "@fields.type_variete_culture",
+                      "type": "fields",
+                      "fieldName": "type_variete_culture"
+                    }
+                  ],
+                  "source_semence_culture": [
+                    {
+                      "fullExpression": "@fields.source_semence_culture",
+                      "matchedExpression": "@fields.source_semence_culture",
+                      "type": "fields",
+                      "fieldName": "source_semence_culture"
+                    }
+                  ],
+                  "date_semence": [
+                    {
+                      "fullExpression": "@fields.date_semence",
+                      "matchedExpression": "@fields.date_semence",
+                      "type": "fields",
+                      "fieldName": "date_semence"
+                    }
+                  ],
+                  "quantite_semence": [
+                    {
+                      "fullExpression": "@fields.quantite_semence",
+                      "matchedExpression": "@fields.quantite_semence",
+                      "type": "fields",
+                      "fieldName": "quantite_semence"
+                    }
+                  ],
+                  "nombre_arbre": [
+                    {
+                      "fullExpression": "@fields.nombre_arbre",
+                      "matchedExpression": "@fields.nombre_arbre",
+                      "type": "fields",
+                      "fieldName": "nombre_arbre"
+                    }
+                  ],
+                  "nom_arbre": [
+                    {
+                      "fullExpression": "@fields.nom_arbre",
+                      "matchedExpression": "@fields.nom_arbre",
+                      "type": "fields",
+                      "fieldName": "nom_arbre"
+                    }
+                  ],
+                  "association_oui_non": [
+                    {
+                      "fullExpression": "@fields.association_oui_non",
+                      "matchedExpression": "@fields.association_oui_non",
+                      "type": "fields",
+                      "fieldName": "association_oui_non"
+                    }
+                  ],
+                  "cult_asso": [
+                    {
+                      "fullExpression": "@fields.cult_asso",
+                      "matchedExpression": "@fields.cult_asso",
+                      "type": "fields",
+                      "fieldName": "cult_asso"
+                    }
+                  ],
+                  "quantite_fumure_organique": [
+                    {
+                      "fullExpression": "@fields.quantite_fumure_organique",
+                      "matchedExpression": "@fields.quantite_fumure_organique",
+                      "type": "fields",
+                      "fieldName": "quantite_fumure_organique"
+                    }
+                  ],
+                  "quantite_npk_coton": [
+                    {
+                      "fullExpression": "@fields.quantite_npk_coton_14_18_18",
+                      "matchedExpression": "@fields.quantite_npk_coton_14_18_18",
+                      "type": "fields",
+                      "fieldName": "quantite_npk_coton_14_18_18"
+                    }
+                  ],
+                  "quantite_npk_cereale": [
+                    {
+                      "fullExpression": "@fields.quantite_npk_cereale_15_15_15",
+                      "matchedExpression": "@fields.quantite_npk_cereale_15_15_15",
+                      "type": "fields",
+                      "fieldName": "quantite_npk_cereale_15_15_15"
+                    }
+                  ],
+                  "quantite_uree": [
+                    {
+                      "fullExpression": "@fields.quantite_uree",
+                      "matchedExpression": "@fields.quantite_uree",
+                      "type": "fields",
+                      "fieldName": "quantite_uree"
+                    }
+                  ],
+                  "quantite_dap": [
+                    {
+                      "fullExpression": "@fields.quantite_dap",
+                      "matchedExpression": "@fields.quantite_dap",
+                      "type": "fields",
+                      "fieldName": "quantite_dap"
+                    }
+                  ],
+                  "production_culture1": [
+                    {
+                      "fullExpression": "@fields.production_parcelle_culture1",
+                      "matchedExpression": "@fields.production_parcelle_culture1",
+                      "type": "fields",
+                      "fieldName": "production_parcelle_culture1"
+                    }
+                  ],
+                  "production_culture2": [
+                    {
+                      "fullExpression": "@fields.production_parcelle_culture2",
+                      "matchedExpression": "@fields.production_parcelle_culture2",
+                      "type": "fields",
+                      "fieldName": "production_parcelle_culture2"
+                    }
+                  ],
+                  "superficie_estimee": [
+                    {
+                      "fullExpression": "@fields.superficie_parcelle",
+                      "matchedExpression": "@fields.superficie_parcelle",
+                      "type": "fields",
+                      "fieldName": "superficie_parcelle"
+                    }
+                  ],
+                  "superficie_mesuree": [
+                    {
+                      "fullExpression": "@local.sup_mes_cur",
+                      "matchedExpression": "@local.sup_mes_cur",
+                      "type": "local",
+                      "fieldName": "sup_mes_cur"
+                    }
+                  ],
+                  "superficie_diff": [
+                    {
+                      "fullExpression": "@local.sup_diff_cur",
+                      "matchedExpression": "@local.sup_diff_cur",
+                      "type": "local",
+                      "fieldName": "sup_diff_cur"
+                    }
+                  ],
+                  "observation": [
+                    {
+                      "fullExpression": "@fields.info_text",
+                      "matchedExpression": "@fields.info_text",
+                      "type": "fields",
+                      "fieldName": "info_text"
+                    }
+                  ],
+                  "type_observation": [
+                    {
+                      "fullExpression": "@fields.type_observation",
+                      "matchedExpression": "@fields.type_observation",
+                      "type": "fields",
+                      "fieldName": "type_observation"
+                    }
+                  ]
+                }
+              },
+              "1": {
                 "args": {
                   "0": [
                     {
@@ -1119,7 +1771,7 @@
                   }
                 ]
               },
-              "1": {
+              "2": {
                 "args": {
                   "0": [
                     {
@@ -1159,7 +1811,7 @@
                   }
                 ]
               },
-              "36": {
+              "40": {
                 "args": {
                   "1": [
                     {
@@ -1206,30 +1858,132 @@
               "value"
             ],
             "@fields.num_parcelle": [
-              "action_list.0.args.0",
               "action_list.0._raw",
+              "action_list.0.params.num_parcelle",
               "action_list.1.args.0",
               "action_list.1._raw",
-              "action_list.36.args.1",
-              "action_list.36._raw"
+              "action_list.2.args.0",
+              "action_list.2._raw",
+              "action_list.40.args.1",
+              "action_list.40._raw"
             ],
-            "@calc('observation_P' + @fields.num_parcelle)": [
-              "action_list.0.args.0"
+            "@fields.nom_champ": [
+              "action_list.0._raw",
+              "action_list.0.params.nom_champ"
+            ],
+            "@local.nom_culture": [
+              "action_list.0._raw",
+              "action_list.0.params.culture"
+            ],
+            "@fields.fertilite_sol": [
+              "action_list.0._raw",
+              "action_list.0.params.fertilite_sol"
+            ],
+            "@fields.culture_prev": [
+              "action_list.0._raw",
+              "action_list.0.params.culture_prev"
+            ],
+            "@fields.tige_laisse_champ": [
+              "action_list.0._raw",
+              "action_list.0.params.tige_laisse_champ"
+            ],
+            "@fields.variete_semence": [
+              "action_list.0._raw",
+              "action_list.0.params.variete_semence"
+            ],
+            "@fields.type_variete_culture": [
+              "action_list.0._raw",
+              "action_list.0.params.type_variete_culture"
+            ],
+            "@fields.source_semence_culture": [
+              "action_list.0._raw",
+              "action_list.0.params.source_semence_culture"
+            ],
+            "@fields.date_semence": [
+              "action_list.0._raw",
+              "action_list.0.params.date_semence"
+            ],
+            "@fields.quantite_semence": [
+              "action_list.0._raw",
+              "action_list.0.params.quantite_semence"
+            ],
+            "@fields.nombre_arbre": [
+              "action_list.0._raw",
+              "action_list.0.params.nombre_arbre"
+            ],
+            "@fields.nom_arbre": [
+              "action_list.0._raw",
+              "action_list.0.params.nom_arbre"
+            ],
+            "@fields.association_oui_non": [
+              "action_list.0._raw",
+              "action_list.0.params.association_oui_non"
+            ],
+            "@fields.cult_asso": [
+              "action_list.0._raw",
+              "action_list.0.params.cult_asso"
+            ],
+            "@fields.quantite_fumure_organique": [
+              "action_list.0._raw",
+              "action_list.0.params.quantite_fumure_organique"
+            ],
+            "@fields.quantite_npk_coton_14_18_18": [
+              "action_list.0._raw",
+              "action_list.0.params.quantite_npk_coton"
+            ],
+            "@fields.quantite_npk_cereale_15_15_15": [
+              "action_list.0._raw",
+              "action_list.0.params.quantite_npk_cereale"
+            ],
+            "@fields.quantite_uree": [
+              "action_list.0._raw",
+              "action_list.0.params.quantite_uree"
+            ],
+            "@fields.quantite_dap": [
+              "action_list.0._raw",
+              "action_list.0.params.quantite_dap"
+            ],
+            "@fields.production_parcelle_culture1": [
+              "action_list.0._raw",
+              "action_list.0.params.production_culture1"
+            ],
+            "@fields.production_parcelle_culture2": [
+              "action_list.0._raw",
+              "action_list.0.params.production_culture2"
+            ],
+            "@fields.superficie_parcelle": [
+              "action_list.0._raw",
+              "action_list.0.params.superficie_estimee"
+            ],
+            "@local.sup_mes_cur": [
+              "action_list.0._raw",
+              "action_list.0.params.superficie_mesuree"
+            ],
+            "@local.sup_diff_cur": [
+              "action_list.0._raw",
+              "action_list.0.params.superficie_diff"
             ],
             "@fields.info_text": [
-              "action_list.0.args.1",
-              "action_list.0._raw"
-            ],
-            "@calc('type_observation_P' + @fields.num_parcelle)": [
-              "action_list.1.args.0"
-            ],
-            "@fields.type_observation": [
+              "action_list.0._raw",
+              "action_list.0.params.observation",
               "action_list.1.args.1",
               "action_list.1._raw"
             ],
+            "@fields.type_observation": [
+              "action_list.0._raw",
+              "action_list.0.params.type_observation",
+              "action_list.2.args.1",
+              "action_list.2._raw"
+            ],
+            "@calc('observation_P' + @fields.num_parcelle)": [
+              "action_list.1.args.0"
+            ],
+            "@calc('type_observation_P' + @fields.num_parcelle)": [
+              "action_list.2.args.0"
+            ],
             "@calc(Number(@fields.num_parcelle) + 1)": [
-              "action_list.36.args.1",
-              "action_list.36._raw"
+              "action_list.40.args.1",
+              "action_list.40._raw"
             ],
             "@local.last_parcelle": [
               "condition"

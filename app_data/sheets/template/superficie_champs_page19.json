@@ -4,13 +4,62 @@
   "status": "released",
   "rows": [
     {
+      "name": "nom_culture",
+      "value": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+      "_translations": {
+        "value": {}
+      },
+      "type": "set_variable",
+      "_nested_name": "nom_culture",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.cult_princip",
+            "type": "fields",
+            "fieldName": "cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.cult_princip",
+            "type": "fields",
+            "fieldName": "cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.autre_cult_princip",
+            "type": "fields",
+            "fieldName": "autre_cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "type": "calc",
+            "fieldName": "@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields.cult_princip": [
+          "value",
+          "value"
+        ],
+        "@fields.autre_cult_princip": [
+          "value"
+        ],
+        "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)": [
+          "value"
+        ]
+      }
+    },
+    {
       "type": "title",
       "value": "@global.title_page19",
       "_translations": {
         "value": {}
       },
-      "name": "title_2",
-      "_nested_name": "title_2",
+      "name": "title_3",
+      "_nested_name": "title_3",
       "_dynamicFields": {
         "value": [
           {
@@ -38,7 +87,7 @@
           "_translations": {
             "value": {}
           },
-          "_nested_name": "display_group_3.observation_label",
+          "_nested_name": "display_group_4.observation_label",
           "_dynamicFields": {
             "value": [
               {
@@ -67,11 +116,11 @@
             "float: right"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_3.audio_8_1"
+          "_nested_name": "display_group_4.audio_8_1"
         }
       ],
-      "name": "display_group_3",
-      "_nested_name": "display_group_3"
+      "name": "display_group_4",
+      "_nested_name": "display_group_4"
     },
     {
       "type": "image",
@@ -86,8 +135,8 @@
         "flex-shrink:0"
       ],
       "exclude_from_translation": true,
-      "name": "image_5",
-      "_nested_name": "image_5"
+      "name": "image_6",
+      "_nested_name": "image_6"
     },
     {
       "type": "text",
@@ -146,7 +195,7 @@
             "variant": "no-background"
           },
           "exclude_from_translation": true,
-          "_nested_name": "display_group_7.page_19_button_back"
+          "_nested_name": "display_group_8.page_19_button_back"
         },
         {
           "type": "button",
@@ -169,7 +218,7 @@
             "flex: 1"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_7.page_19_button_continue",
+          "_nested_name": "display_group_8.page_19_button_continue",
           "_dynamicFields": {
             "value": [
               {
@@ -187,8 +236,8 @@
           }
         }
       ],
-      "name": "display_group_7",
-      "_nested_name": "display_group_7"
+      "name": "display_group_8",
+      "_nested_name": "display_group_8"
     }
   ],
   "_source": {

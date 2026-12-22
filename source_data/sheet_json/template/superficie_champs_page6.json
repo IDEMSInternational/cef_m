@@ -4,6 +4,10 @@
   "status": "released",
   "rows": [
     {
+      "name": "nom_culture",
+      "value": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)"
+    },
+    {
       "type": "title",
       "value": "@global.title_page6",
       "condition": "@fields.nom_champ"
@@ -45,7 +49,7 @@
     },
     {
       "type": "begin_display_group",
-      "condition": "@fields.cult_princip == 'autre'",
+      "condition": "@fields.cult_princip == 'autre_cult_1'",
       "exclude_from_translation": true
     },
     {
@@ -69,7 +73,7 @@
       "value": "@fields.autre_cult_princip",
       "action_list": "changed | set_field: autre_cult_princip: this.value;",
       "parameter_list": "max_length: 30;\nplaceholder: Entrez le nom de la culture",
-      "condition": "@fields.cult_princip == 'autre'",
+      "condition": "@fields.cult_princip == 'autre_cult_1'",
       "exclude_from_translation": true
     },
     {
@@ -97,7 +101,7 @@
       "value": "Continuer",
       "action_list": "click | set_field: cult_princip: @fields.autre_cult_princip;\nclick | set_field: @calc('cult_princip_parcelle_N' + @fields.num_parcelle) : @fields.cult_princip;\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
-      "condition": "@fields.cult_princip == 'autre' ",
+      "condition": "@fields.cult_princip == 'autre_cult_1' ",
       "style_list": "flex: 1",
       "exclude_from_translation": true
     },
@@ -107,7 +111,7 @@
       "value": "Continuer",
       "action_list": "click | set_field: @calc('cult_princip_parcelle_N' + @fields.num_parcelle) : @fields.cult_princip;\nclick | set_field: @calc('autre_cult_princip_parcelle_N' + @fields.num_parcelle) : @fields.autre_cult_princip;\nclick | emit: completed;",
       "parameter_list": "disabled: !@local.completed_enabled",
-      "condition": "@fields.cult_princip != 'autre' ",
+      "condition": "@fields.cult_princip != 'autre_cult_1' ",
       "style_list": "flex: 1",
       "exclude_from_translation": true
     },

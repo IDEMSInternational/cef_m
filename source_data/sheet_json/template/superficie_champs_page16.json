@@ -4,6 +4,14 @@
   "status": "released",
   "rows": [
     {
+      "name": "nom_culture",
+      "value": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)"
+    },
+    {
+      "name": "superficie_mesuree",
+      "value": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)"
+    },
+    {
       "type": "title",
       "value": "@global.title_page16"
     },
@@ -13,6 +21,7 @@
     },
     {
       "type": "begin_display_group",
+      "name": "d1",
       "exclude_from_translation": true
     },
     {
@@ -30,6 +39,7 @@
     },
     {
       "type": "begin_display_group",
+      "name": "d2",
       "exclude_from_translation": true
     },
     {
@@ -38,8 +48,8 @@
     },
     {
       "type": "text",
-      "name": "superficie_mesuree",
-      "value": "@fields.superficie_mesuree"
+      "name": "superficie_geo",
+      "value": "@local.superficie_mesuree"
     },
     {
       "type": "end_display_group",
@@ -47,11 +57,12 @@
     },
     {
       "name": "superficie_diff",
-      "value": "@calc(Number(@local.superficie_estimee) - Number(@local.superficie_mesuree))",
+      "value": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.superficie_mesuree)).toFixed(2)))",
       "exclude_from_translation": true
     },
     {
       "type": "begin_display_group",
+      "name": "d3",
       "exclude_from_translation": true
     },
     {
@@ -72,7 +83,7 @@
     {
       "type": "text",
       "value": "@global.superficie_score_bien",
-      "condition": "@local.superficie_diff < 0.1 && @local.superficie_diff > -0.1",
+      "condition": "@local.superficie_diff <= 0.1 && @local.superficie_diff >= -0.1",
       "style_list": "color: green;"
     },
     {
@@ -89,15 +100,10 @@
     },
     {
       "type": "begin_display_group",
+      "name": "d4",
       "value": " ",
       "parameter_list": "sticky: bottom;",
       "style_list": "padding: 12px 24px;",
-      "exclude_from_translation": true
-    },
-    {
-      "name": "completed_enabled",
-      "value": "!@local.superficie_diff",
-      "style_list": true,
       "exclude_from_translation": true
     },
     {
@@ -112,7 +118,6 @@
       "name": "page16_button_continue",
       "value": "Continuer",
       "action_list": "click | set_field: @calc('superficie_diff_parcelle_N' + @fields.num_parcelle) : @local.superficie_diff;\nclick | emit: completed;",
-      "parameter_list": "disabled: !@local.completed_enabled",
       "style_list": "flex: 1",
       "exclude_from_translation": true
     },

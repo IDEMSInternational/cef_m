@@ -4,6 +4,10 @@
   "status": "released",
   "rows": [
     {
+      "name": "nom_culture",
+      "value": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)"
+    },
+    {
       "type": "title",
       "value": "@global.title_page5"
     },
@@ -14,7 +18,7 @@
     },
     {
       "name": "v_nom_cult_prev",
-      "value": "@calc(@fields.culture_prev == '999' ? @fields.autre_culture_prev : @fields.culture_prev)",
+      "value": "@calc(@fields.culture_prev == '999' ? (@fields.autre_culture_prev ? @fields.autre_culture_prev : 'autre_cult_1') : (@fields.culture_prev ? @fields.culture_prev : 'autre_cult_1'))",
       "exclude_from_translation": true
     },
     {
@@ -52,8 +56,8 @@
     },
     {
       "type": "image",
-      "value": "images/@local.v_nom_cult_prev.jpg",
-      "style_list": "width: 20%; object-fit: contain;\n",
+      "value": "@calc('images/' + @local.v_nom_cult_prev + '.jpg')",
+      "style_list": "width: 5%; object-fit: contain;",
       "exclude_from_translation": true
     },
     {

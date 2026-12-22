@@ -4,13 +4,185 @@
   "status": "released",
   "rows": [
     {
+      "name": "nom_culture",
+      "value": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+      "_translations": {
+        "value": {}
+      },
+      "type": "set_variable",
+      "_nested_name": "nom_culture",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.cult_princip",
+            "type": "fields",
+            "fieldName": "cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.cult_princip",
+            "type": "fields",
+            "fieldName": "cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.autre_cult_princip",
+            "type": "fields",
+            "fieldName": "autre_cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "type": "calc",
+            "fieldName": "@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields.cult_princip": [
+          "value",
+          "value"
+        ],
+        "@fields.autre_cult_princip": [
+          "value"
+        ],
+        "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)": [
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "superficie_mesuree",
+      "value": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+      "_translations": {
+        "value": {}
+      },
+      "type": "set_variable",
+      "_nested_name": "superficie_mesuree",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N1",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N1"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N2",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N2"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N3",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N3"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N4",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N4"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N5",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N5"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N6",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N6"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N7",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N7"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N8",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N8"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N9",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N9"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.superficie_mesuree_parcelle_N10",
+            "type": "fields",
+            "fieldName": "superficie_mesuree_parcelle_N10"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@fields.num_parcelle",
+            "type": "fields",
+            "fieldName": "num_parcelle"
+          },
+          {
+            "fullExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "matchedExpression": "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)",
+            "type": "calc",
+            "fieldName": "Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields.superficie_mesuree_parcelle_N1": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N2": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N3": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N4": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N5": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N6": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N7": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N8": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N9": [
+          "value"
+        ],
+        "@fields.superficie_mesuree_parcelle_N10": [
+          "value"
+        ],
+        "@fields.num_parcelle": [
+          "value"
+        ],
+        "@calc(Number([@fields.superficie_mesuree_parcelle_N1, @fields.superficie_mesuree_parcelle_N2, @fields.superficie_mesuree_parcelle_N3, @fields.superficie_mesuree_parcelle_N4, @fields.superficie_mesuree_parcelle_N5, @fields.superficie_mesuree_parcelle_N6, @fields.superficie_mesuree_parcelle_N7, @fields.superficie_mesuree_parcelle_N8, @fields.superficie_mesuree_parcelle_N9, @fields.superficie_mesuree_parcelle_N10][Number(@fields.num_parcelle) - 1]) || 0)": [
+          "value"
+        ]
+      }
+    },
+    {
       "type": "title",
       "value": "@global.title_page16",
       "_translations": {
         "value": {}
       },
-      "name": "title_2",
-      "_nested_name": "title_2",
+      "name": "title_4",
+      "_nested_name": "title_4",
       "_dynamicFields": {
         "value": [
           {
@@ -33,8 +205,8 @@
       "_translations": {
         "value": {}
       },
-      "name": "text_3",
-      "_nested_name": "text_3",
+      "name": "text_5",
+      "_nested_name": "text_5",
       "_dynamicFields": {
         "value": [
           {
@@ -53,6 +225,7 @@
     },
     {
       "type": "display_group",
+      "name": "d1",
       "exclude_from_translation": true,
       "rows": [
         {
@@ -62,7 +235,7 @@
             "value": {}
           },
           "name": "text_1",
-          "_nested_name": "display_group_4.text_1",
+          "_nested_name": "d1.text_1",
           "_dynamicFields": {
             "value": [
               {
@@ -86,7 +259,7 @@
           "_translations": {
             "value": {}
           },
-          "_nested_name": "display_group_4.superficie_estimee",
+          "_nested_name": "d1.superficie_estimee",
           "_dynamicFields": {
             "value": [
               {
@@ -104,11 +277,11 @@
           }
         }
       ],
-      "name": "display_group_4",
-      "_nested_name": "display_group_4"
+      "_nested_name": "d1"
     },
     {
       "type": "display_group",
+      "name": "d2",
       "exclude_from_translation": true,
       "rows": [
         {
@@ -118,7 +291,7 @@
             "value": {}
           },
           "name": "text_1",
-          "_nested_name": "display_group_6.text_1",
+          "_nested_name": "d2.text_1",
           "_dynamicFields": {
             "value": [
               {
@@ -137,35 +310,34 @@
         },
         {
           "type": "text",
-          "name": "superficie_mesuree",
-          "value": "@fields.superficie_mesuree",
+          "name": "superficie_geo",
+          "value": "@local.superficie_mesuree",
           "_translations": {
             "value": {}
           },
-          "_nested_name": "display_group_6.superficie_mesuree",
+          "_nested_name": "d2.superficie_geo",
           "_dynamicFields": {
             "value": [
               {
-                "fullExpression": "@fields.superficie_mesuree",
-                "matchedExpression": "@fields.superficie_mesuree",
-                "type": "fields",
+                "fullExpression": "@local.superficie_mesuree",
+                "matchedExpression": "@local.superficie_mesuree",
+                "type": "local",
                 "fieldName": "superficie_mesuree"
               }
             ]
           },
           "_dynamicDependencies": {
-            "@fields.superficie_mesuree": [
+            "@local.superficie_mesuree": [
               "value"
             ]
           }
         }
       ],
-      "name": "display_group_6",
-      "_nested_name": "display_group_6"
+      "_nested_name": "d2"
     },
     {
       "name": "superficie_diff",
-      "value": "@calc(Number(@local.superficie_estimee) - Number(@local.superficie_mesuree))",
+      "value": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.superficie_mesuree)).toFixed(2)))",
       "_translations": {
         "value": {}
       },
@@ -175,39 +347,40 @@
       "_dynamicFields": {
         "value": [
           {
-            "fullExpression": "@calc(Number(@local.superficie_estimee) - Number(@local.superficie_mesuree))",
-            "matchedExpression": "@local.superficie_estimee",
-            "type": "local",
-            "fieldName": "superficie_estimee"
+            "fullExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.superficie_mesuree)).toFixed(2)))",
+            "matchedExpression": "@fields.superficie_parcelle",
+            "type": "fields",
+            "fieldName": "superficie_parcelle"
           },
           {
-            "fullExpression": "@calc(Number(@local.superficie_estimee) - Number(@local.superficie_mesuree))",
+            "fullExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.superficie_mesuree)).toFixed(2)))",
             "matchedExpression": "@local.superficie_mesuree",
             "type": "local",
             "fieldName": "superficie_mesuree"
           },
           {
-            "fullExpression": "@calc(Number(@local.superficie_estimee) - Number(@local.superficie_mesuree))",
-            "matchedExpression": "@calc(Number(@local.superficie_estimee) - Number(@local.superficie_mesuree))",
+            "fullExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.superficie_mesuree)).toFixed(2)))",
+            "matchedExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.superficie_mesuree)).toFixed(2)))",
             "type": "calc",
-            "fieldName": "Number(@local.superficie_estimee) - Number(@local.superficie_mesuree)"
+            "fieldName": "Number((Number(@fields.superficie_parcelle) - Number(@local.superficie_mesuree)).toFixed(2))"
           }
         ]
       },
       "_dynamicDependencies": {
-        "@local.superficie_estimee": [
+        "@fields.superficie_parcelle": [
           "value"
         ],
         "@local.superficie_mesuree": [
           "value"
         ],
-        "@calc(Number(@local.superficie_estimee) - Number(@local.superficie_mesuree))": [
+        "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.superficie_mesuree)).toFixed(2)))": [
           "value"
         ]
       }
     },
     {
       "type": "display_group",
+      "name": "d3",
       "exclude_from_translation": true,
       "rows": [
         {
@@ -218,7 +391,7 @@
           },
           "exclude_from_translation": true,
           "name": "text_1",
-          "_nested_name": "display_group_9.text_1",
+          "_nested_name": "d3.text_1",
           "_dynamicFields": {
             "value": [
               {
@@ -243,7 +416,7 @@
             "value": {}
           },
           "exclude_from_translation": true,
-          "_nested_name": "display_group_9.superficie_diff_value",
+          "_nested_name": "d3.superficie_diff_value",
           "_dynamicFields": {
             "value": [
               {
@@ -261,8 +434,7 @@
           }
         }
       ],
-      "name": "display_group_9",
-      "_nested_name": "display_group_9"
+      "_nested_name": "d3"
     },
     {
       "type": "text",
@@ -270,12 +442,12 @@
       "_translations": {
         "value": {}
       },
-      "condition": "@local.superficie_diff < 0.1 && @local.superficie_diff > -0.1",
+      "condition": "@local.superficie_diff <= 0.1 && @local.superficie_diff >= -0.1",
       "style_list": [
         "color: green"
       ],
-      "name": "text_11",
-      "_nested_name": "text_11",
+      "name": "text_13",
+      "_nested_name": "text_13",
       "_dynamicFields": {
         "value": [
           {
@@ -287,13 +459,13 @@
         ],
         "condition": [
           {
-            "fullExpression": "@local.superficie_diff < 0.1 && @local.superficie_diff > -0.1",
+            "fullExpression": "@local.superficie_diff <= 0.1 && @local.superficie_diff >= -0.1",
             "matchedExpression": "@local.superficie_diff",
             "type": "local",
             "fieldName": "superficie_diff"
           },
           {
-            "fullExpression": "@local.superficie_diff < 0.1 && @local.superficie_diff > -0.1",
+            "fullExpression": "@local.superficie_diff <= 0.1 && @local.superficie_diff >= -0.1",
             "matchedExpression": "@local.superficie_diff",
             "type": "local",
             "fieldName": "superficie_diff"
@@ -320,8 +492,8 @@
       "style_list": [
         "color: red"
       ],
-      "name": "text_12",
-      "_nested_name": "text_12",
+      "name": "text_14",
+      "_nested_name": "text_14",
       "_dynamicFields": {
         "value": [
           {
@@ -359,8 +531,8 @@
       "style_list": [
         "color: red"
       ],
-      "name": "text_13",
-      "_nested_name": "text_13",
+      "name": "text_15",
+      "_nested_name": "text_15",
       "_dynamicFields": {
         "value": [
           {
@@ -389,33 +561,8 @@
       }
     },
     {
-      "name": "completed_enabled",
-      "value": "!@local.superficie_diff",
-      "_translations": {
-        "value": {}
-      },
-      "style_list": true,
-      "exclude_from_translation": true,
-      "type": "set_variable",
-      "_nested_name": "completed_enabled",
-      "_dynamicFields": {
-        "value": [
-          {
-            "fullExpression": "!@local.superficie_diff",
-            "matchedExpression": "!@local.superficie_diff",
-            "type": "local",
-            "fieldName": "superficie_diff"
-          }
-        ]
-      },
-      "_dynamicDependencies": {
-        "!@local.superficie_diff": [
-          "value"
-        ]
-      }
-    },
-    {
       "type": "display_group",
+      "name": "d4",
       "value": "",
       "parameter_list": {
         "sticky": "bottom"
@@ -443,7 +590,7 @@
             "variant": "no-background"
           },
           "exclude_from_translation": true,
-          "_nested_name": "display_group_14.page16_button_back"
+          "_nested_name": "d4.page16_button_back"
         },
         {
           "type": "button",
@@ -473,14 +620,11 @@
               "_raw": "click | emit: completed"
             }
           ],
-          "parameter_list": {
-            "disabled": "!@local.completed_enabled"
-          },
           "style_list": [
             "flex: 1"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_14.page16_button_continue",
+          "_nested_name": "d4.page16_button_continue",
           "_dynamicFields": {
             "action_list": {
               "0": {
@@ -523,16 +667,6 @@
                   }
                 ]
               }
-            },
-            "parameter_list": {
-              "disabled": [
-                {
-                  "fullExpression": "!@local.completed_enabled",
-                  "matchedExpression": "!@local.completed_enabled",
-                  "type": "local",
-                  "fieldName": "completed_enabled"
-                }
-              ]
             }
           },
           "_dynamicDependencies": {
@@ -546,15 +680,11 @@
             "@local.superficie_diff": [
               "action_list.0.args.1",
               "action_list.0._raw"
-            ],
-            "!@local.completed_enabled": [
-              "parameter_list.disabled"
             ]
           }
         }
       ],
-      "name": "display_group_14",
-      "_nested_name": "display_group_14"
+      "_nested_name": "d4"
     }
   ],
   "_source": {

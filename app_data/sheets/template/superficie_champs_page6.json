@@ -4,14 +4,63 @@
   "status": "released",
   "rows": [
     {
+      "name": "nom_culture",
+      "value": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+      "_translations": {
+        "value": {}
+      },
+      "type": "set_variable",
+      "_nested_name": "nom_culture",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.cult_princip",
+            "type": "fields",
+            "fieldName": "cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.cult_princip",
+            "type": "fields",
+            "fieldName": "cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.autre_cult_princip",
+            "type": "fields",
+            "fieldName": "autre_cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "type": "calc",
+            "fieldName": "@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields.cult_princip": [
+          "value",
+          "value"
+        ],
+        "@fields.autre_cult_princip": [
+          "value"
+        ],
+        "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)": [
+          "value"
+        ]
+      }
+    },
+    {
       "type": "title",
       "value": "@global.title_page6",
       "_translations": {
         "value": {}
       },
       "condition": "@fields.nom_champ",
-      "name": "title_2",
-      "_nested_name": "title_2",
+      "name": "title_3",
+      "_nested_name": "title_3",
       "_dynamicFields": {
         "value": [
           {
@@ -51,7 +100,7 @@
             "value": {}
           },
           "name": "text_1",
-          "_nested_name": "display_group_3.text_1",
+          "_nested_name": "display_group_4.text_1",
           "_dynamicFields": {
             "value": [
               {
@@ -80,11 +129,11 @@
             "float : right"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_3.audio_7_1"
+          "_nested_name": "display_group_4.audio_7_1"
         }
       ],
-      "name": "display_group_3",
-      "_nested_name": "display_group_3",
+      "name": "display_group_4",
+      "_nested_name": "display_group_4",
       "_dynamicFields": {
         "condition": [
           {
@@ -198,7 +247,7 @@
     },
     {
       "type": "display_group",
-      "condition": "@fields.cult_princip == 'autre'",
+      "condition": "@fields.cult_princip == 'autre_cult_1'",
       "exclude_from_translation": true,
       "rows": [
         {
@@ -208,7 +257,7 @@
             "value": {}
           },
           "name": "text_1",
-          "_nested_name": "display_group_7.text_1",
+          "_nested_name": "display_group_8.text_1",
           "_dynamicFields": {
             "value": [
               {
@@ -237,15 +286,15 @@
             "float : right"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_7.audio_7_2"
+          "_nested_name": "display_group_8.audio_7_2"
         }
       ],
-      "name": "display_group_7",
-      "_nested_name": "display_group_7",
+      "name": "display_group_8",
+      "_nested_name": "display_group_8",
       "_dynamicFields": {
         "condition": [
           {
-            "fullExpression": "@fields.cult_princip == 'autre'",
+            "fullExpression": "@fields.cult_princip == 'autre_cult_1'",
             "matchedExpression": "@fields.cult_princip",
             "type": "fields",
             "fieldName": "cult_princip"
@@ -280,7 +329,7 @@
         "max_length": "30",
         "placeholder": "Entrez le nom de la culture"
       },
-      "condition": "@fields.cult_princip == 'autre'",
+      "condition": "@fields.cult_princip == 'autre_cult_1'",
       "exclude_from_translation": true,
       "_nested_name": "autre_cult_princip",
       "_dynamicFields": {
@@ -294,7 +343,7 @@
         ],
         "condition": [
           {
-            "fullExpression": "@fields.cult_princip == 'autre'",
+            "fullExpression": "@fields.cult_princip == 'autre_cult_1'",
             "matchedExpression": "@fields.cult_princip",
             "type": "fields",
             "fieldName": "cult_princip"
@@ -364,7 +413,7 @@
             "variant": "no-background"
           },
           "exclude_from_translation": true,
-          "_nested_name": "display_group_11.page7_button_back"
+          "_nested_name": "display_group_12.page7_button_back"
         },
         {
           "type": "button",
@@ -406,12 +455,12 @@
           "parameter_list": {
             "disabled": "!@local.completed_enabled"
           },
-          "condition": "@fields.cult_princip == 'autre'",
+          "condition": "@fields.cult_princip == 'autre_cult_1'",
           "style_list": [
             "flex: 1"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_11.page7_button_continue_condition",
+          "_nested_name": "display_group_12.page7_button_continue_condition",
           "_dynamicFields": {
             "action_list": {
               "0": {
@@ -487,7 +536,7 @@
             },
             "condition": [
               {
-                "fullExpression": "@fields.cult_princip == 'autre'",
+                "fullExpression": "@fields.cult_princip == 'autre_cult_1'",
                 "matchedExpression": "@fields.cult_princip",
                 "type": "fields",
                 "fieldName": "cult_princip"
@@ -556,12 +605,12 @@
           "parameter_list": {
             "disabled": "!@local.completed_enabled"
           },
-          "condition": "@fields.cult_princip != 'autre'",
+          "condition": "@fields.cult_princip != 'autre_cult_1'",
           "style_list": [
             "flex: 1"
           ],
           "exclude_from_translation": true,
-          "_nested_name": "display_group_11.page7_button_continue",
+          "_nested_name": "display_group_12.page7_button_continue",
           "_dynamicFields": {
             "action_list": {
               "0": {
@@ -657,7 +706,7 @@
             },
             "condition": [
               {
-                "fullExpression": "@fields.cult_princip != 'autre'",
+                "fullExpression": "@fields.cult_princip != 'autre_cult_1'",
                 "matchedExpression": "@fields.cult_princip",
                 "type": "fields",
                 "fieldName": "cult_princip"
@@ -692,8 +741,8 @@
           }
         }
       ],
-      "name": "display_group_11",
-      "_nested_name": "display_group_11"
+      "name": "display_group_12",
+      "_nested_name": "display_group_12"
     }
   ],
   "_source": {

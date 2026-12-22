@@ -58,23 +58,40 @@
       "exclude_from_translation": true
     },
     {
-      "name": "upa_geopoint",
-      "value": "gps_geolocalisation",
       "exclude_from_translation": true
     },
     {
       "type": "map",
-      "name": "upa_geop",
-      "parameter_list": "data_list: map_drawing_data;\ncenter_lon: -3.996166;\ncenter_lat: 17.570692;\nzoom: 5;",
+      "name": "geo_localisation_map",
+      "parameter_list": "data_list: map_drawing_data; geometry_field_name: trace_geometry;\ncenter_lon: -3.996166;\ncenter_lat: 17.570692;\nzoom: 5;",
       "style_list": "height: 400px ",
       "exclude_from_translation": true
     },
     {
+      "type": "begin_data_items",
+      "value": "@data.map_drawing_data",
       "exclude_from_translation": true
     },
     {
+      "type": "text",
+      "value": "@calc((@item.trace_geometry || {})[\"coordinates\"])",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_data_items"
+    },
+    {
+      "type": "text",
+      "name": "upa_geop",
+      "value": "@calc((Object.values(@data.map_drawing_data).filter(r => r[\"trace_geometry\"]).pop() || {\"trace_geometry\":{}})[\"trace_geometry\"][\"coordinates\"])"
+    },
+    {
+      "type": "text",
+      "value": "✅ Position enregistrée : @local.upa_geop"
+    },
+    {
       "name": "completed_enabled",
-      "value": "!!@local.upa_geopoint",
+      "value": "!!@local.upa_geop",
       "exclude_from_translation": true
     },
     {
@@ -101,7 +118,7 @@
     {
       "type": "button",
       "value": "@global.btn_continue",
-      "action_list": "click | set_field: attempt_submit: false;\nclick | set_field: upa_geopoint: @local.upa_geop;\n\nclick | emit: completed",
+      "action_list": "click | set_field: attempt_submit: false;\nclick | set_field: upa_geop: @local.upa_geop;\n\nclick | emit: completed",
       "parameter_list": "disabled: !@local.completed_enabled",
       "condition": "@local.completed_enabled",
       "style_list": "flex: 1",
