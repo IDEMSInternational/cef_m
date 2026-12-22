@@ -709,7 +709,7 @@
     },
     {
       "name": "sup_diff_cur",
-      "value": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2",
+      "value": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2)))",
       "_translations": {
         "value": {}
       },
@@ -718,16 +718,22 @@
       "_dynamicFields": {
         "value": [
           {
-            "fullExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2",
+            "fullExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2)))",
             "matchedExpression": "@fields.superficie_parcelle",
             "type": "fields",
             "fieldName": "superficie_parcelle"
           },
           {
-            "fullExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2",
+            "fullExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2)))",
             "matchedExpression": "@local.sup_mes_cur",
             "type": "local",
             "fieldName": "sup_mes_cur"
+          },
+          {
+            "fullExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2)))",
+            "matchedExpression": "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2)))",
+            "type": "calc",
+            "fieldName": "Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2))"
           }
         ]
       },
@@ -736,6 +742,9 @@
           "value"
         ],
         "@local.sup_mes_cur": [
+          "value"
+        ],
+        "@calc(Number((Number(@fields.superficie_parcelle) - Number(@local.sup_mes_cur)).toFixed(2)))": [
           "value"
         ]
       }
