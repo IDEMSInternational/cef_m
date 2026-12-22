@@ -180,20 +180,17 @@
       "_nested_name": "set_variable_11"
     },
     {
-      "name": "upa_geopoint",
-      "value": "gps_geolocalisation",
-      "_translations": {
-        "value": {}
-      },
       "exclude_from_translation": true,
       "type": "set_variable",
-      "_nested_name": "upa_geopoint"
+      "name": "set_variable_12",
+      "_nested_name": "set_variable_12"
     },
     {
       "type": "map",
-      "name": "upa_geop",
+      "name": "geo_localisation_map",
       "parameter_list": {
         "data_list": "map_drawing_data",
+        "geometry_field_name": "trace_geometry",
         "center_lon": "-3.996166",
         "center_lat": "17.570692",
         "zoom": "5"
@@ -202,17 +199,146 @@
         "height: 400px"
       ],
       "exclude_from_translation": true,
-      "_nested_name": "upa_geop"
+      "_nested_name": "geo_localisation_map"
     },
     {
+      "type": "data_items",
+      "value": "@data.map_drawing_data",
       "exclude_from_translation": true,
-      "type": "set_variable",
-      "name": "set_variable_14",
-      "_nested_name": "set_variable_14"
+      "rows": [
+        {
+          "type": "text",
+          "value": "@calc((@item.trace_geometry || {})[\"coordinates\"])",
+          "_translations": {
+            "value": {}
+          },
+          "exclude_from_translation": true,
+          "name": "text_1_@item.id",
+          "_nested_name": "data_items_14.text_1_@item.id",
+          "_dynamicFields": {
+            "value": [
+              {
+                "fullExpression": "@calc((@item.trace_geometry || {})[\"coordinates\"])",
+                "matchedExpression": "@item.trace_geometry",
+                "type": "item",
+                "fieldName": "trace_geometry"
+              },
+              {
+                "fullExpression": "@calc((@item.trace_geometry || {})[\"coordinates\"])",
+                "matchedExpression": "@calc((@item.trace_geometry || {})[\"coordinates\"])",
+                "type": "calc",
+                "fieldName": "(@item.trace_geometry || {})[\"coordinates\"]"
+              }
+            ],
+            "name": [
+              {
+                "fullExpression": "text_1_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ],
+            "_nested_name": [
+              {
+                "fullExpression": "data_items_14.text_1_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ]
+          },
+          "_dynamicDependencies": {
+            "@item.trace_geometry": [
+              "value"
+            ],
+            "@calc((@item.trace_geometry || {})[\"coordinates\"])": [
+              "value"
+            ],
+            "@item.id": [
+              "name",
+              "_nested_name"
+            ]
+          }
+        }
+      ],
+      "name": "data_items_14",
+      "_nested_name": "data_items_14",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@data.map_drawing_data",
+            "matchedExpression": "@data.map_drawing_data",
+            "type": "data",
+            "fieldName": "map_drawing_data"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@data.map_drawing_data": [
+          "value"
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "name": "upa_geop",
+      "value": "@calc((Object.values(@data.map_drawing_data).filter(r => r[\"trace_geometry\"]).pop() || {\"trace_geometry\":{}})[\"trace_geometry\"][\"coordinates\"])",
+      "_translations": {
+        "value": {}
+      },
+      "_nested_name": "upa_geop",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@calc((Object.values(@data.map_drawing_data).filter(r => r[\"trace_geometry\"]).pop() || {\"trace_geometry\":{}})[\"trace_geometry\"][\"coordinates\"])",
+            "matchedExpression": "@data.map_drawing_data",
+            "type": "data",
+            "fieldName": "map_drawing_data"
+          },
+          {
+            "fullExpression": "@calc((Object.values(@data.map_drawing_data).filter(r => r[\"trace_geometry\"]).pop() || {\"trace_geometry\":{}})[\"trace_geometry\"][\"coordinates\"])",
+            "matchedExpression": "@calc((Object.values(@data.map_drawing_data).filter(r => r[\"trace_geometry\"]).pop() || {\"trace_geometry\":{}})[\"trace_geometry\"][\"coordinates\"])",
+            "type": "calc",
+            "fieldName": "(Object.values(@data.map_drawing_data).filter(r => r[\"trace_geometry\"]).pop() || {\"trace_geometry\":{}})[\"trace_geometry\"][\"coordinates\"]"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@data.map_drawing_data": [
+          "value"
+        ],
+        "@calc((Object.values(@data.map_drawing_data).filter(r => r[\"trace_geometry\"]).pop() || {\"trace_geometry\":{}})[\"trace_geometry\"][\"coordinates\"])": [
+          "value"
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "value": "✅ Position enregistrée : @local.upa_geop",
+      "_translations": {
+        "value": {}
+      },
+      "name": "text_17",
+      "_nested_name": "text_17",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "✅ Position enregistrée : @local.upa_geop",
+            "matchedExpression": "@local.upa_geop",
+            "type": "local",
+            "fieldName": "upa_geop"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@local.upa_geop": [
+          "value"
+        ]
+      }
     },
     {
       "name": "completed_enabled",
-      "value": "!!@local.upa_geopoint",
+      "value": "!!@local.upa_geop",
       "_translations": {
         "value": {}
       },
@@ -222,15 +348,15 @@
       "_dynamicFields": {
         "value": [
           {
-            "fullExpression": "!!@local.upa_geopoint",
-            "matchedExpression": "!@local.upa_geopoint",
+            "fullExpression": "!!@local.upa_geop",
+            "matchedExpression": "!@local.upa_geop",
             "type": "local",
-            "fieldName": "upa_geopoint"
+            "fieldName": "upa_geop"
           }
         ]
       },
       "_dynamicDependencies": {
-        "!@local.upa_geopoint": [
+        "!@local.upa_geop": [
           "value"
         ]
       }
@@ -264,7 +390,7 @@
           },
           "exclude_from_translation": true,
           "name": "round_button_1",
-          "_nested_name": "display_group_16.round_button_1"
+          "_nested_name": "display_group_19.round_button_1"
         },
         {
           "type": "button",
@@ -289,7 +415,7 @@
           ],
           "exclude_from_translation": true,
           "name": "button_2",
-          "_nested_name": "display_group_16.button_2",
+          "_nested_name": "display_group_19.button_2",
           "_dynamicFields": {
             "value": [
               {
@@ -337,10 +463,10 @@
               "trigger": "click",
               "action_id": "set_field",
               "args": [
-                "upa_geopoint",
+                "upa_geop",
                 "@local.upa_geop"
               ],
-              "_raw": "click | set_field: upa_geopoint: @local.upa_geop"
+              "_raw": "click | set_field: upa_geop: @local.upa_geop"
             },
             {
               "trigger": "click",
@@ -360,7 +486,7 @@
           ],
           "exclude_from_translation": true,
           "name": "button_3",
-          "_nested_name": "display_group_16.button_3",
+          "_nested_name": "display_group_19.button_3",
           "_dynamicFields": {
             "value": [
               {
@@ -384,7 +510,7 @@
                 },
                 "_raw": [
                   {
-                    "fullExpression": "click | set_field: upa_geopoint: @local.upa_geop",
+                    "fullExpression": "click | set_field: upa_geop: @local.upa_geop",
                     "matchedExpression": "@local.upa_geop",
                     "type": "local",
                     "fieldName": "upa_geop"
@@ -428,8 +554,8 @@
           }
         }
       ],
-      "name": "display_group_16",
-      "_nested_name": "display_group_16"
+      "name": "display_group_19",
+      "_nested_name": "display_group_19"
     }
   ],
   "_source": {

@@ -4,6 +4,10 @@
   "status": "released",
   "rows": [
     {
+      "name": "nom_culture",
+      "value": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)"
+    },
+    {
       "type": "title",
       "value": "@global.title_page8"
     },
@@ -55,7 +59,7 @@
     {
       "type": "image",
       "value": "@item.image",
-      "style_list": "width: 20%; object-fit: contain;\n",
+      "style_list": "width: 10%; object-fit: contain;\n",
       "exclude_from_translation": true
     },
     {
@@ -64,6 +68,21 @@
     },
     {
       "type": "end_data_items",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "begin_display_group",
+      "condition": "@calc(!Object.values(@data.cult_princip || {}).some(item => item.name == @fields.cult_princip))",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "image",
+      "value": "images/autre_cult_1.jpg",
+      "style_list": "width: 10%; object-fit: contain;\n",
+      "exclude_from_translation": true
+    },
+    {
+      "type": "end_display_group",
       "exclude_from_translation": true
     },
     {

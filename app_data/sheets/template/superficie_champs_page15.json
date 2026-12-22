@@ -4,13 +4,62 @@
   "status": "released",
   "rows": [
     {
+      "name": "nom_culture",
+      "value": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+      "_translations": {
+        "value": {}
+      },
+      "type": "set_variable",
+      "_nested_name": "nom_culture",
+      "_dynamicFields": {
+        "value": [
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.cult_princip",
+            "type": "fields",
+            "fieldName": "cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.cult_princip",
+            "type": "fields",
+            "fieldName": "cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@fields.autre_cult_princip",
+            "type": "fields",
+            "fieldName": "autre_cult_princip"
+          },
+          {
+            "fullExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "matchedExpression": "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)",
+            "type": "calc",
+            "fieldName": "@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip"
+          }
+        ]
+      },
+      "_dynamicDependencies": {
+        "@fields.cult_princip": [
+          "value",
+          "value"
+        ],
+        "@fields.autre_cult_princip": [
+          "value"
+        ],
+        "@calc(@fields.cult_princip ? @fields.cult_princip : @fields.autre_cult_princip)": [
+          "value"
+        ]
+      }
+    },
+    {
       "type": "title",
       "value": "@global.title_page15",
       "_translations": {
         "value": {}
       },
-      "name": "title_2",
-      "_nested_name": "title_2",
+      "name": "title_3",
+      "_nested_name": "title_3",
       "_dynamicFields": {
         "value": [
           {
@@ -38,7 +87,7 @@
             "value": {}
           },
           "name": "text_1",
-          "_nested_name": "display_group_3.text_1",
+          "_nested_name": "display_group_4.text_1",
           "_dynamicFields": {
             "value": [
               {
@@ -64,11 +113,11 @@
             "play_icon_asset": "images/icons/audio/Speaker_Icon.svg"
           },
           "exclude_from_translation": true,
-          "_nested_name": "display_group_3.audio_20"
+          "_nested_name": "display_group_4.audio_20"
         }
       ],
-      "name": "display_group_3",
-      "_nested_name": "display_group_3"
+      "name": "display_group_4",
+      "_nested_name": "display_group_4"
     },
     {
       "type": "image",
@@ -81,8 +130,8 @@
         "object-fit: contain"
       ],
       "exclude_from_translation": true,
-      "name": "image_5",
-      "_nested_name": "image_5"
+      "name": "image_6",
+      "_nested_name": "image_6"
     },
     {
       "type": "text",
@@ -93,8 +142,8 @@
       "style_list": [
         "color: red"
       ],
-      "name": "text_6",
-      "_nested_name": "text_6",
+      "name": "text_7",
+      "_nested_name": "text_7",
       "_dynamicFields": {
         "value": [
           {
@@ -195,31 +244,33 @@
       "type": "data_items",
       "value": "@data.test_map_data",
       "parameter_list": {
-        "filter": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle"
+        "filter": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle && @item.trace_superficie.type == 'Polygon'",
+        "limit": "1"
       },
       "exclude_from_translation": true,
       "rows": [
         {
           "name": "superficie_calc",
-          "value": "@calc((c => Number((Math.abs(c.reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(c[0][1]*Math.PI/180) / 20000).toFixed(3)))((@item.trace_superficie).coordinates[0]))",
+          "value": "@calc((g => g.type === 'Polygon' ? Number((Math.abs(g.coordinates[0].reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(g.coordinates[0][0][1]*Math.PI/180) / 20000).toFixed(2)) : 0)(@item.trace_superficie))",
           "_translations": {
             "value": {}
           },
+          "exclude_from_translation": true,
           "type": "set_variable",
-          "_nested_name": "data_items_8.superficie_calc",
+          "_nested_name": "data_items_9.superficie_calc",
           "_dynamicFields": {
             "value": [
               {
-                "fullExpression": "@calc((c => Number((Math.abs(c.reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(c[0][1]*Math.PI/180) / 20000).toFixed(3)))((@item.trace_superficie).coordinates[0]))",
+                "fullExpression": "@calc((g => g.type === 'Polygon' ? Number((Math.abs(g.coordinates[0].reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(g.coordinates[0][0][1]*Math.PI/180) / 20000).toFixed(2)) : 0)(@item.trace_superficie))",
                 "matchedExpression": "@item.trace_superficie",
                 "type": "item",
                 "fieldName": "trace_superficie"
               },
               {
-                "fullExpression": "@calc((c => Number((Math.abs(c.reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(c[0][1]*Math.PI/180) / 20000).toFixed(3)))((@item.trace_superficie).coordinates[0]))",
-                "matchedExpression": "@calc((c => Number((Math.abs(c.reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(c[0][1]*Math.PI/180) / 20000).toFixed(3)))((@item.trace_superficie).coordinates[0]))",
+                "fullExpression": "@calc((g => g.type === 'Polygon' ? Number((Math.abs(g.coordinates[0].reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(g.coordinates[0][0][1]*Math.PI/180) / 20000).toFixed(2)) : 0)(@item.trace_superficie))",
+                "matchedExpression": "@calc((g => g.type === 'Polygon' ? Number((Math.abs(g.coordinates[0].reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(g.coordinates[0][0][1]*Math.PI/180) / 20000).toFixed(2)) : 0)(@item.trace_superficie))",
                 "type": "calc",
-                "fieldName": "(c => Number((Math.abs(c.reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(c[0][1]*Math.PI/180) / 20000).toFixed(3)))((@item.trace_superficie).coordinates[0])"
+                "fieldName": "(g => g.type === 'Polygon' ? Number((Math.abs(g.coordinates[0].reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(g.coordinates[0][0][1]*Math.PI/180) / 20000).toFixed(2)) : 0)(@item.trace_superficie)"
               }
             ]
           },
@@ -227,14 +278,232 @@
             "@item.trace_superficie": [
               "value"
             ],
-            "@calc((c => Number((Math.abs(c.reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(c[0][1]*Math.PI/180) / 20000).toFixed(3)))((@item.trace_superficie).coordinates[0]))": [
+            "@calc((g => g.type === 'Polygon' ? Number((Math.abs(g.coordinates[0].reduce((s, p, i, r) => s + (p[0]-r[0][0])*(r[(i+1)%r.length][1]-r[0][1]) - (r[(i+1)%r.length][0]-r[0][0])*(p[1]-r[0][1]), 0)) * 111320 * 110630 * Math.cos(g.coordinates[0][0][1]*Math.PI/180) / 20000).toFixed(2)) : 0)(@item.trace_superficie))": [
               "value"
             ]
           }
+        },
+        {
+          "type": "text",
+          "value": "@global.sup_mesu",
+          "_translations": {
+            "value": {}
+          },
+          "name": "text_2_@item.id",
+          "_nested_name": "data_items_9.text_2_@item.id",
+          "_dynamicFields": {
+            "value": [
+              {
+                "fullExpression": "@global.sup_mesu",
+                "matchedExpression": "@global.sup_mesu",
+                "type": "global",
+                "fieldName": "sup_mesu"
+              }
+            ],
+            "name": [
+              {
+                "fullExpression": "text_2_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ],
+            "_nested_name": [
+              {
+                "fullExpression": "data_items_9.text_2_@item.id",
+                "matchedExpression": "@item.id",
+                "type": "item",
+                "fieldName": "id"
+              }
+            ]
+          },
+          "_dynamicDependencies": {
+            "@global.sup_mesu": [
+              "value"
+            ],
+            "@item.id": [
+              "name",
+              "_nested_name"
+            ]
+          }
+        },
+        {
+          "type": "display_group",
+          "name": "last",
+          "value": "",
+          "parameter_list": {
+            "sticky": "bottom"
+          },
+          "exclude_from_translation": true,
+          "rows": [
+            {
+              "type": "round_button",
+              "name": "page15_button_back",
+              "action_list": [
+                {
+                  "trigger": "click",
+                  "action_id": "emit",
+                  "args": [
+                    "uncompleted"
+                  ],
+                  "_raw": "click | emit: uncompleted"
+                }
+              ],
+              "parameter_list": {
+                "icon_src": "arrow-back",
+                "variant": "no-background"
+              },
+              "exclude_from_translation": true,
+              "_nested_name": "data_items_9.last.page15_button_back"
+            },
+            {
+              "type": "button",
+              "name": "page15_button_continue",
+              "value": "Continuer",
+              "_translations": {
+                "value": {
+                  "ml_bm": true
+                }
+              },
+              "action_list": [
+                {
+                  "trigger": "click",
+                  "action_id": "set_data",
+                  "args": [],
+                  "_raw": "click | set_data | _list_id: test_map_data, _id: @item.id, superficie_mesuree: @local.superficie_calc",
+                  "params": {
+                    "_list_id": "test_map_data",
+                    "_id": "@item.id",
+                    "superficie_mesuree": "@local.superficie_calc"
+                  }
+                },
+                {
+                  "trigger": "click",
+                  "action_id": "set_field",
+                  "args": [
+                    "@calc('superficie_mesuree_parcelle_N' + @fields.num_parcelle)",
+                    "@local.superficie_calc"
+                  ],
+                  "_raw": "click | set_field: @calc('superficie_mesuree_parcelle_N' + @fields.num_parcelle) : @local.superficie_calc"
+                },
+                {
+                  "trigger": "click",
+                  "action_id": "emit",
+                  "args": [
+                    "completed"
+                  ],
+                  "_raw": "click | emit: completed"
+                }
+              ],
+              "style_list": [
+                "flex: 1"
+              ],
+              "exclude_from_translation": true,
+              "_nested_name": "data_items_9.last.page15_button_continue",
+              "_dynamicFields": {
+                "action_list": {
+                  "0": {
+                    "_raw": [
+                      {
+                        "fullExpression": "click | set_data | _list_id: test_map_data, _id: @item.id, superficie_mesuree: @local.superficie_calc",
+                        "matchedExpression": "@item.id",
+                        "type": "item",
+                        "fieldName": "id"
+                      },
+                      {
+                        "fullExpression": "click | set_data | _list_id: test_map_data, _id: @item.id, superficie_mesuree: @local.superficie_calc",
+                        "matchedExpression": "@local.superficie_calc",
+                        "type": "local",
+                        "fieldName": "superficie_calc"
+                      }
+                    ],
+                    "params": {
+                      "_id": [
+                        {
+                          "fullExpression": "@item.id",
+                          "matchedExpression": "@item.id",
+                          "type": "item",
+                          "fieldName": "id"
+                        }
+                      ],
+                      "superficie_mesuree": [
+                        {
+                          "fullExpression": "@local.superficie_calc",
+                          "matchedExpression": "@local.superficie_calc",
+                          "type": "local",
+                          "fieldName": "superficie_calc"
+                        }
+                      ]
+                    }
+                  },
+                  "1": {
+                    "args": {
+                      "0": [
+                        {
+                          "fullExpression": "@calc('superficie_mesuree_parcelle_N' + @fields.num_parcelle)",
+                          "matchedExpression": "@fields.num_parcelle",
+                          "type": "fields",
+                          "fieldName": "num_parcelle"
+                        },
+                        {
+                          "fullExpression": "@calc('superficie_mesuree_parcelle_N' + @fields.num_parcelle)",
+                          "matchedExpression": "@calc('superficie_mesuree_parcelle_N' + @fields.num_parcelle)",
+                          "type": "calc",
+                          "fieldName": "'superficie_mesuree_parcelle_N' + @fields.num_parcelle"
+                        }
+                      ],
+                      "1": [
+                        {
+                          "fullExpression": "@local.superficie_calc",
+                          "matchedExpression": "@local.superficie_calc",
+                          "type": "local",
+                          "fieldName": "superficie_calc"
+                        }
+                      ]
+                    },
+                    "_raw": [
+                      {
+                        "fullExpression": "click | set_field: @calc('superficie_mesuree_parcelle_N' + @fields.num_parcelle) : @local.superficie_calc",
+                        "matchedExpression": "@fields.num_parcelle",
+                        "type": "fields",
+                        "fieldName": "num_parcelle"
+                      },
+                      {
+                        "fullExpression": "click | set_field: @calc('superficie_mesuree_parcelle_N' + @fields.num_parcelle) : @local.superficie_calc",
+                        "matchedExpression": "@local.superficie_calc",
+                        "type": "local",
+                        "fieldName": "superficie_calc"
+                      }
+                    ]
+                  }
+                }
+              },
+              "_dynamicDependencies": {
+                "@item.id": [
+                  "action_list.0._raw",
+                  "action_list.0.params._id"
+                ],
+                "@local.superficie_calc": [
+                  "action_list.0._raw",
+                  "action_list.0.params.superficie_mesuree",
+                  "action_list.1.args.1",
+                  "action_list.1._raw"
+                ],
+                "@fields.num_parcelle": [
+                  "action_list.1.args.0",
+                  "action_list.1._raw"
+                ],
+                "@calc('superficie_mesuree_parcelle_N' + @fields.num_parcelle)": [
+                  "action_list.1.args.0"
+                ]
+              }
+            }
+          ],
+          "_nested_name": "data_items_9.last"
         }
       ],
-      "name": "data_items_8",
-      "_nested_name": "data_items_8",
+      "name": "data_items_9",
+      "_nested_name": "data_items_9",
       "_dynamicFields": {
         "value": [
           {
@@ -247,28 +516,34 @@
         "parameter_list": {
           "filter": [
             {
-              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle",
+              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle && @item.trace_superficie.type == 'Polygon'",
               "matchedExpression": "@item.upa_code",
               "type": "item",
               "fieldName": "upa_code"
             },
             {
-              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle",
+              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle && @item.trace_superficie.type == 'Polygon'",
               "matchedExpression": "@fields.upa_code",
               "type": "fields",
               "fieldName": "upa_code"
             },
             {
-              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle",
+              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle && @item.trace_superficie.type == 'Polygon'",
               "matchedExpression": "@item.numero_parcelle",
               "type": "item",
               "fieldName": "numero_parcelle"
             },
             {
-              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle",
+              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle && @item.trace_superficie.type == 'Polygon'",
               "matchedExpression": "@fields.num_parcelle",
               "type": "fields",
               "fieldName": "num_parcelle"
+            },
+            {
+              "fullExpression": "@item.upa_code == @fields.upa_code && @item.numero_parcelle == @fields.num_parcelle && @item.trace_superficie.type == 'Polygon'",
+              "matchedExpression": "@item.trace_superficie.type",
+              "type": "item",
+              "fieldName": "trace_superficie"
             }
           ]
         }
@@ -288,189 +563,11 @@
         ],
         "@fields.num_parcelle": [
           "parameter_list.filter"
+        ],
+        "@item.trace_superficie.type": [
+          "parameter_list.filter"
         ]
       }
-    },
-    {
-      "type": "text",
-      "value": "@global.sup_mesu",
-      "_translations": {
-        "value": {}
-      },
-      "name": "text_10",
-      "_nested_name": "text_10",
-      "_dynamicFields": {
-        "value": [
-          {
-            "fullExpression": "@global.sup_mesu",
-            "matchedExpression": "@global.sup_mesu",
-            "type": "global",
-            "fieldName": "sup_mesu"
-          }
-        ]
-      },
-      "_dynamicDependencies": {
-        "@global.sup_mesu": [
-          "value"
-        ]
-      }
-    },
-    {
-      "name": "completed_enabled",
-      "value": "@fields.superficie_parcelle",
-      "_translations": {
-        "value": {}
-      },
-      "exclude_from_translation": true,
-      "type": "set_variable",
-      "_nested_name": "completed_enabled",
-      "_dynamicFields": {
-        "value": [
-          {
-            "fullExpression": "@fields.superficie_parcelle",
-            "matchedExpression": "@fields.superficie_parcelle",
-            "type": "fields",
-            "fieldName": "superficie_parcelle"
-          }
-        ]
-      },
-      "_dynamicDependencies": {
-        "@fields.superficie_parcelle": [
-          "value"
-        ]
-      }
-    },
-    {
-      "type": "display_group",
-      "value": "",
-      "parameter_list": {
-        "sticky": "bottom"
-      },
-      "exclude_from_translation": true,
-      "rows": [
-        {
-          "type": "round_button",
-          "name": "page15_button_back",
-          "action_list": [
-            {
-              "trigger": "click",
-              "action_id": "emit",
-              "args": [
-                "uncompleted"
-              ],
-              "_raw": "click | emit: uncompleted"
-            }
-          ],
-          "parameter_list": {
-            "icon_src": "arrow-back",
-            "variant": "no-background"
-          },
-          "exclude_from_translation": true,
-          "_nested_name": "display_group_12.page15_button_back"
-        },
-        {
-          "type": "button",
-          "name": "page15_button_continue",
-          "value": "Continuer",
-          "_translations": {
-            "value": {
-              "ml_bm": true
-            }
-          },
-          "action_list": [
-            {
-              "trigger": "click",
-              "action_id": "set_data",
-              "args": [],
-              "_raw": "click | set_data | _list_id: test_map_data, _id: @item.id, superficie_mesuree: @local.superficie_calc",
-              "params": {
-                "_list_id": "test_map_data",
-                "_id": "@item.id",
-                "superficie_mesuree": "@local.superficie_calc"
-              }
-            },
-            {
-              "trigger": "click",
-              "action_id": "emit",
-              "args": [
-                "completed"
-              ],
-              "_raw": "click | emit: completed"
-            }
-          ],
-          "parameter_list": {
-            "disabled": "!@local.completed_enabled"
-          },
-          "style_list": [
-            "flex: 1"
-          ],
-          "exclude_from_translation": true,
-          "_nested_name": "display_group_12.page15_button_continue",
-          "_dynamicFields": {
-            "action_list": {
-              "0": {
-                "_raw": [
-                  {
-                    "fullExpression": "click | set_data | _list_id: test_map_data, _id: @item.id, superficie_mesuree: @local.superficie_calc",
-                    "matchedExpression": "@item.id",
-                    "type": "item",
-                    "fieldName": "id"
-                  },
-                  {
-                    "fullExpression": "click | set_data | _list_id: test_map_data, _id: @item.id, superficie_mesuree: @local.superficie_calc",
-                    "matchedExpression": "@local.superficie_calc",
-                    "type": "local",
-                    "fieldName": "superficie_calc"
-                  }
-                ],
-                "params": {
-                  "_id": [
-                    {
-                      "fullExpression": "@item.id",
-                      "matchedExpression": "@item.id",
-                      "type": "item",
-                      "fieldName": "id"
-                    }
-                  ],
-                  "superficie_mesuree": [
-                    {
-                      "fullExpression": "@local.superficie_calc",
-                      "matchedExpression": "@local.superficie_calc",
-                      "type": "local",
-                      "fieldName": "superficie_calc"
-                    }
-                  ]
-                }
-              }
-            },
-            "parameter_list": {
-              "disabled": [
-                {
-                  "fullExpression": "!@local.completed_enabled",
-                  "matchedExpression": "!@local.completed_enabled",
-                  "type": "local",
-                  "fieldName": "completed_enabled"
-                }
-              ]
-            }
-          },
-          "_dynamicDependencies": {
-            "@item.id": [
-              "action_list.0._raw",
-              "action_list.0.params._id"
-            ],
-            "@local.superficie_calc": [
-              "action_list.0._raw",
-              "action_list.0.params.superficie_mesuree"
-            ],
-            "!@local.completed_enabled": [
-              "parameter_list.disabled"
-            ]
-          }
-        }
-      ],
-      "name": "display_group_12",
-      "_nested_name": "display_group_12"
     }
   ],
   "_source": {
